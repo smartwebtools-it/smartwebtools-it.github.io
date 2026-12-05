@@ -99,35 +99,105 @@ details p{color:var(--muted);margin-top:10px}
 .contact a{font-weight:600;font-size:1.1rem}
 h3.center{text-align:center;font-size:1.3rem;margin-bottom:18px}
 
-footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem}
+/* === LAYOUT A SCHEDE (stile GitHub) === */
+.top{position:relative;z-index:60}
+.hero{padding:22px 0 20px;text-align:left}
+.hero-in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hero-brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.hero .logo{width:58px;height:58px;margin:0}
+.hero h1{font-size:clamp(1.7rem,4vw,2.6rem)}
+.hero p{margin:0 0 0 auto;max-width:430px;font-size:1rem;text-align:right}
+nav{position:static;background:var(--bg);backdrop-filter:none}
+.nav-in{height:52px;gap:8px}
+.mini-brand{display:none}
+.links{margin-left:0;gap:2px;height:100%}
+.links a{display:flex;align-items:center;gap:7px;height:100%;border-radius:0;padding:0 14px;border-bottom:2px solid transparent;color:var(--muted)}
+.links a:hover{background:transparent;color:var(--text);border-bottom-color:var(--line)}
+.links a.active{color:var(--text);font-weight:600;border-bottom-color:#f78166}
+.ti{font-size:.95rem}
+select.lang{margin-left:auto}
+section{padding:56px 0 70px;scroll-margin-top:0}
+section.alt{background:transparent}
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* HOME */
+.home-intro{text-align:center;margin-bottom:34px}
+.home-intro .sub{margin-bottom:0}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:34px}
+.mini{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--text);transition:.2s}
+.mini:hover{border-color:var(--blue2);transform:translateY(-2px)}
+.mi{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;flex:none}
+.mini b{display:block;font-size:1.08rem}
+.mini small{color:var(--muted);font-size:.86rem;line-height:1.4;display:block}
+.badge-inline{font-style:normal;background:var(--blue);color:#fff;font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:34px}
+.values div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.values span{font-size:1.6rem;display:block;margin-bottom:6px}
+.values b{display:block}
+.values small{color:var(--muted);font-size:.86rem}
+.teasers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.teaser{display:flex;flex-direction:column;gap:4px;background:linear-gradient(160deg,#1a4fd622,var(--card) 60%);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--text);transition:.2s}
+.teaser:hover{border-color:var(--blue2)}
+.teaser span{font-size:1.5rem}
+.teaser b{font-size:1.08rem}
+.teaser small{color:var(--muted)}
+.teaser em{font-style:normal;color:var(--blue2);font-weight:600;margin-top:6px}
 
 @media(max-width:820px){
-  .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px}
+  .hero{padding:12px 0}
+  .hero-in{gap:10px}
+  .hero .logo{width:40px;height:40px}
+  .hero-brand{gap:10px}
+  .hero h1{font-size:1.2rem;white-space:nowrap}
+  .hero-in{padding-right:128px !important}
+  .hero p{display:none}
+  .hero-in{justify-content:flex-start;padding-right:130px}
+  nav{position:static;background:transparent;border:0;backdrop-filter:none}
+  .nav-in{position:absolute;z-index:5;top:0;right:0;height:64px;padding:0 14px;justify-content:flex-end;max-width:none}
+  select.lang{margin-left:0;background:#ffffff22;border-color:#ffffff44;color:#fff}
+  .burger{display:block;margin-left:4px;color:#fff;font-size:1.7rem}
+  .links{display:none;position:absolute;top:64px;left:auto;right:0;width:100vw;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 0;height:auto;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .links a{white-space:nowrap}
   .links.open{display:flex}
-  .burger{display:block;margin-left:auto}
-  select.lang{margin-left:0}
-  .hero{padding:64px 0 72px}
-  section{padding:60px 0}
-  .panel{padding:22px}
+  .links a{height:auto;padding:14px 22px;border-bottom:0;border-left:3px solid transparent;font-size:1.02rem}
+  .links a.active{border-left-color:#f78166;background:var(--card)}
+  .top{position:relative}
+  section{padding:36px 0 56px}
 }
+
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media(max-width:820px){ .panel{padding:22px} }
 </style>
 </head>
 <body>
 
+<div class="top">
+<header class="hero">
+  <div class="wrap hero-in">
+    <a href="#home" class="hero-brand" aria-label="Smart Web Tools">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <h1>Smart Web Tools</h1>
+    </a>
+    <p data-i="hero_sub"></p>
+  </div>
+</header>
+
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="#home" aria-label="Smart Web Tools">
+    <a class="mini-brand" href="#home" aria-label="Smart Web Tools">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
-      Smart Web Tools
+      <span>Smart Web Tools</span>
     </a>
     <div class="links" id="links">
-      <a href="#home" data-i="nav_home"></a>
-      <a href="#siti" data-i="nav_sites"></a>
-      <a href="#idea" data-i="nav_idea"></a>
-      <a href="#chi-siamo" data-i="nav_about"></a>
-      <a href="#assistenza" data-i="nav_help"></a>
+      <a href="#home"><span class="ti">🏠</span><span data-i="nav_home"></span></a>
+      <a href="#siti"><span class="ti">🧰</span><span data-i="nav_sites"></span></a>
+      <a href="#idea"><span class="ti">💡</span><span data-i="nav_idea"></span></a>
+      <a href="#chi-siamo"><span class="ti">👤</span><span data-i="nav_about"></span></a>
+      <a href="#assistenza"><span class="ti">🛟</span><span data-i="nav_help"></span></a>
     </div>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
     <select class="lang" id="lang" aria-label="Lingua / Language">
       <option value="it">🇮🇹 IT</option>
       <option value="en">🇬🇧 EN</option>
@@ -135,19 +205,38 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       <option value="fr">🇫🇷 FR</option>
       <option value="de">🇩🇪 DE</option>
     </select>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </nav>
+</div>
 
-<header class="hero" id="home">
-  <div class="wrap hero-in">
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
-    <h1>Smart Web Tools</h1>
-    <p data-i="hero_sub"></p>
-    <a class="cta" href="#siti" data-i="hero_cta"></a>
+<main>
+<section id="home" class="view">
+  <div class="wrap">
+    <div class="home-intro">
+      <h2 data-i="home_title"></h2>
+      <p class="sub" data-i="home_sub"></p>
+    </div>
+    <div class="mini-grid">
+      <a class="mini" href="/outfitday/"><span class="mi" style="background:#1a4fd633">👕</span><span><b>OutfitDay</b><small data-i="od_desc"></small></span></a>
+      <a class="mini" href="/easystudy/"><span class="mi" style="background:#f2801a33">📙</span><span><b>EasyStudy <em class="badge-inline" data-i="new"></em></b><small data-i="es_desc"></small></span></a>
+      <a class="mini" href="/easyboard/"><span class="mi" style="background:#1a4fd633">🧑‍🏫</span><span><b>Easyboard</b><small data-i="eb_desc"></small></span></a>
+    </div>
+    <div class="values">
+      <div><span>🆓</span><b data-i="v1_t"></b><small data-i="v1_d"></small></div>
+      <div><span>🔒</span><b data-i="v2_t"></b><small data-i="v2_d"></small></div>
+      <div><span>🌍</span><b data-i="v3_t"></b><small data-i="v3_d"></small></div>
+      <div><span>📱</span><b data-i="v4_t"></b><small data-i="v4_d"></small></div>
+    </div>
+    <div class="teasers">
+      <a class="teaser" href="#idea"><span>💡</span><b data-i="t_idea_t"></b><small data-i="t_idea_d"></small><em data-i="t_go"></em></a>
+      <a class="teaser" href="#chi-siamo"><span>👤</span><b data-i="t_about_t"></b><small data-i="t_about_d"></small><em data-i="t_go"></em></a>
+      <a class="teaser" href="#assistenza"><span>🛟</span><b data-i="t_help_t"></b><small data-i="t_help_d"></small><em data-i="t_go"></em></a>
+    </div>
   </div>
-</header>
+</section>
 
-<section id="siti">
+<section id="siti" class="view">
   <div class="wrap">
     <h2 data-i="sites_title"></h2>
     <p class="sub" data-i="sites_sub"></p>
@@ -157,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
         <h3>OutfitDay</h3>
         <p class="desc" data-i="od_desc"></p>
         <ul><li data-i="od_1"></li><li data-i="od_2"></li><li data-i="od_3"></li><li data-i="od_4"></li></ul>
-        <a class="btn" href="/OutfitDay/" data-i="open"></a>
+        <a class="btn" href="/outfitday/" data-i="open"></a>
       </div>
       <div class="card">
         <span class="badge" data-i="new"></span>
@@ -165,20 +254,20 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
         <h3>EasyStudy</h3>
         <p class="desc" data-i="es_desc"></p>
         <ul><li data-i="es_1"></li><li data-i="es_2"></li><li data-i="es_3"></li><li data-i="es_4"></li></ul>
-        <a class="btn" href="/EasyStudy/" data-i="open"></a>
+        <a class="btn" href="/easystudy/" data-i="open"></a>
       </div>
       <div class="card">
         <div class="ic" style="background:#1a4fd633">🧑‍🏫</div>
         <h3>Easyboard</h3>
         <p class="desc" data-i="eb_desc"></p>
         <ul><li data-i="eb_1"></li><li data-i="eb_2"></li><li data-i="eb_3"></li><li data-i="eb_4"></li></ul>
-        <a class="btn" href="/EasyBoard/" data-i="open"></a>
+        <a class="btn" href="/easyboard/" data-i="open"></a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="idea" class="alt">
+<section id="idea" class="view">
   <div class="wrap">
     <h2 data-i="idea_title"></h2>
     <p class="sub" data-i="idea_sub"></p>
@@ -198,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   </div>
 </section>
 
-<section id="chi-siamo">
+<section id="chi-siamo" class="view">
   <div class="wrap">
     <h2 data-i="about_title"></h2>
     <div class="about">
@@ -210,7 +299,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   </div>
 </section>
 
-<section id="assistenza" class="alt">
+<section id="assistenza" class="view">
   <div class="wrap">
     <h2 data-i="help_title"></h2>
     <p class="sub" data-i="help_sub"></p>
@@ -245,6 +334,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">© <span id="year"></span> Smart Web Tools · <span data-i="footer"></span></div>
 </footer>
@@ -252,6 +342,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <script>
 const T = {
 it:{
+home_title:"Benvenuto su Smart Web Tools",home_sub:"Strumenti web gratuiti, semplici e rispettosi della privacy, pensati per lo studio, il lavoro e la vita di tutti i giorni.",v1_t:"Sempre gratuiti",v1_d:"Nessun abbonamento, nessun costo nascosto.",v2_t:"Privacy al primo posto",v2_d:"I tuoi dati restano tuoi.",v3_t:"In più lingue",v3_d:"Il sito parla la lingua del tuo browser.",v4_t:"Su ogni dispositivo",v4_d:"Computer, telefono e tablet, senza installare nulla.",t_idea_t:"Hai un'idea?",t_idea_d:"Proponi un nuovo strumento o un miglioramento.",t_about_t:"Chi siamo",t_about_d:"Scopri chi c'è dietro Smart Web Tools.",t_help_t:"Serve aiuto?",t_help_d:"Domande frequenti e segnalazione di problemi.",t_go:"Vai →",
 nav_home:"Home",nav_sites:"I nostri siti",nav_idea:"Proponi un'idea",nav_about:"Chi siamo",nav_help:"Assistenza",
 hero_sub:"Strumenti web semplici, gratuiti e accessibili a tutti, pensati per la vita di tutti i giorni.",hero_cta:"Scopri i nostri siti",
 sites_title:"I nostri siti",sites_sub:"Tutti gratuiti, senza installazioni e utilizzabili da qualsiasi dispositivo.",
@@ -283,6 +374,7 @@ meta_desc:"Smart Web Tools: strumenti web gratuiti, semplici e rispettosi della 
 title:"Smart Web Tools – Strumenti web gratuiti e semplici"
 },
 en:{
+home_title:"Welcome to Smart Web Tools",home_sub:"Free, simple, privacy-friendly web tools for studying, working and everyday life.",v1_t:"Always free",v1_d:"No subscriptions, no hidden costs.",v2_t:"Privacy first",v2_d:"Your data stays yours.",v3_t:"Multilingual",v3_d:"The site speaks your browser's language.",v4_t:"On every device",v4_d:"Computer, phone and tablet, nothing to install.",t_idea_t:"Got an idea?",t_idea_d:"Suggest a new tool or an improvement.",t_about_t:"About us",t_about_d:"Find out who is behind Smart Web Tools.",t_help_t:"Need help?",t_help_d:"FAQ and problem reports.",t_go:"Go →",
 nav_home:"Home",nav_sites:"Our sites",nav_idea:"Suggest an idea",nav_about:"About us",nav_help:"Support",
 hero_sub:"Simple, free web tools that anyone can use, designed for everyday life.",hero_cta:"Discover our sites",
 sites_title:"Our sites",sites_sub:"All free, nothing to install, and usable on any device.",
@@ -314,6 +406,7 @@ meta_desc:"Smart Web Tools: free, simple, privacy-friendly web tools created by 
 title:"Smart Web Tools – Free and simple web tools"
 },
 es:{
+home_title:"Bienvenido a Smart Web Tools",home_sub:"Herramientas web gratuitas, sencillas y respetuosas con la privacidad, para estudiar, trabajar y el día a día.",v1_t:"Siempre gratuitas",v1_d:"Sin suscripciones ni costes ocultos.",v2_t:"La privacidad primero",v2_d:"Tus datos siguen siendo tuyos.",v3_t:"En varios idiomas",v3_d:"El sitio habla el idioma de tu navegador.",v4_t:"En cualquier dispositivo",v4_d:"Ordenador, móvil y tableta, sin instalar nada.",t_idea_t:"¿Tienes una idea?",t_idea_d:"Propón una nueva herramienta o una mejora.",t_about_t:"Quiénes somos",t_about_d:"Descubre quién está detrás de Smart Web Tools.",t_help_t:"¿Necesitas ayuda?",t_help_d:"Preguntas frecuentes y aviso de problemas.",t_go:"Ir →",
 nav_home:"Inicio",nav_sites:"Nuestros sitios",nav_idea:"Propón una idea",nav_about:"Quiénes somos",nav_help:"Asistencia",
 hero_sub:"Herramientas web sencillas, gratuitas y accesibles para todos, pensadas para el día a día.",hero_cta:"Descubre nuestros sitios",
 sites_title:"Nuestros sitios",sites_sub:"Todos gratuitos, sin instalaciones y utilizables desde cualquier dispositivo.",
@@ -345,6 +438,7 @@ meta_desc:"Smart Web Tools: herramientas web gratuitas, sencillas y respetuosas 
 title:"Smart Web Tools – Herramientas web gratuitas y sencillas"
 },
 fr:{
+home_title:"Bienvenue sur Smart Web Tools",home_sub:"Des outils web gratuits, simples et respectueux de la vie privée, pour étudier, travailler et le quotidien.",v1_t:"Toujours gratuits",v1_d:"Ni abonnement, ni frais cachés.",v2_t:"La vie privée d'abord",v2_d:"Tes données restent les tiennes.",v3_t:"Multilingue",v3_d:"Le site parle la langue de ton navigateur.",v4_t:"Sur tous les appareils",v4_d:"Ordinateur, téléphone et tablette, sans rien installer.",t_idea_t:"Une idée ?",t_idea_d:"Propose un nouvel outil ou une amélioration.",t_about_t:"Qui sommes-nous",t_about_d:"Découvre qui se cache derrière Smart Web Tools.",t_help_t:"Besoin d'aide ?",t_help_d:"FAQ et signalement de problèmes.",t_go:"Aller →",
 nav_home:"Accueil",nav_sites:"Nos sites",nav_idea:"Proposer une idée",nav_about:"Qui sommes-nous",nav_help:"Assistance",
 hero_sub:"Des outils web simples, gratuits et accessibles à tous, pensés pour la vie de tous les jours.",hero_cta:"Découvrir nos sites",
 sites_title:"Nos sites",sites_sub:"Tous gratuits, sans installation et utilisables depuis n'importe quel appareil.",
@@ -376,6 +470,7 @@ meta_desc:"Smart Web Tools : des outils web gratuits, simples et respectueux de 
 title:"Smart Web Tools – Outils web gratuits et simples"
 },
 de:{
+home_title:"Willkommen bei Smart Web Tools",home_sub:"Kostenlose, einfache und datenschutzfreundliche Web-Tools für Lernen, Arbeit und Alltag.",v1_t:"Immer kostenlos",v1_d:"Kein Abo, keine versteckten Kosten.",v2_t:"Datenschutz zuerst",v2_d:"Deine Daten bleiben deine.",v3_t:"Mehrsprachig",v3_d:"Die Seite spricht die Sprache deines Browsers.",v4_t:"Auf jedem Gerät",v4_d:"Computer, Handy und Tablet, ohne Installation.",t_idea_t:"Eine Idee?",t_idea_d:"Schlag ein neues Tool oder eine Verbesserung vor.",t_about_t:"Über uns",t_about_d:"Erfahre, wer hinter Smart Web Tools steckt.",t_help_t:"Hilfe nötig?",t_help_d:"FAQ und Problemmeldungen.",t_go:"Los →",
 nav_home:"Startseite",nav_sites:"Unsere Seiten",nav_idea:"Idee vorschlagen",nav_about:"Über uns",nav_help:"Hilfe",
 hero_sub:"Einfache, kostenlose und für alle zugängliche Web-Tools für den Alltag.",hero_cta:"Unsere Seiten entdecken",
 sites_title:"Unsere Seiten",sites_sub:"Alle kostenlos, ohne Installation und auf jedem Gerät nutzbar.",
@@ -444,8 +539,10 @@ document.getElementById("lang").addEventListener("change", e => {
 
 /* Mobile menu */
 const links = document.getElementById("links");
-document.getElementById("burger").addEventListener("click", () => links.classList.toggle("open"));
-links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+const burger=document.getElementById("burger");
+burger.addEventListener("click", () => { const o=links.classList.toggle("open"); burger.setAttribute("aria-expanded",o); burger.textContent=o?"✕":"☰"; });
+document.addEventListener("click", e => { if(links.classList.contains("open") && !links.contains(e.target) && e.target!==burger){ links.classList.remove("open"); burger.textContent="☰"; } });
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); burger.textContent="☰"; }));
 
 /* Forms → Google Forms */
 const FORMS = {
@@ -482,6 +579,18 @@ Object.entries(FORMS).forEach(([fid, cfg]) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 apply(pickLang());
+/* Schede: una sezione alla volta */
+const VIEWS=["home","siti","idea","chi-siamo","assistenza"];
+function show(){
+  let id=(location.hash||"#home").slice(1);
+  if(!VIEWS.includes(id)) id="home";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));
+  document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+show();
+
 </script>
 </body>
 </html>
