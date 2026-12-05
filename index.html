@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Web Tools – Strumenti web gratuiti e semplici</title>
+<meta name="description" content="Smart Web Tools: strumenti web gratuiti, semplici e rispettosi della privacy, ideati e sviluppati da Matteo Altamura. EasyStudy, Easyboard, OutfitDay e altri.">
+<meta name="author" content="Matteo Altamura">
+<meta property="og:title" content="Smart Web Tools">
+<meta property="og:description" content="Strumenti web gratuiti, semplici e rispettosi della privacy: EasyStudy, Easyboard, OutfitDay.">
+<meta property="og:url" content="https://smartwebtools.dev/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a4fd6">
+<link rel="canonical" href="https://smartwebtools.dev/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4fd6'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Smart Web Tools","url":"https://smartwebtools.dev/","founder":{"@type":"Person","name":"Matteo Altamura"},"email":"assistenza@smartwebtools.dev"}
+</script>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#151b26; --card:#1a2230; --line:#2a3446;
+  --text:#e8edf5; --muted:#9aa6b8; --blue:#1a4fd6; --blue2:#3b74ff; --blue-soft:#1a4fd633;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;white-space:nowrap}
+.brand svg{width:32px;height:32px;flex:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:.93rem;font-weight:500;padding:8px 12px;border-radius:8px;transition:.15s}
+.links a:hover{color:var(--text);background:var(--card)}
+select.lang{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:inherit;font-size:.88rem;cursor:pointer}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer;padding:4px 8px}
+
+/* BANNER */
+.hero{background:radial-gradient(circle at 20% 0%,#3b74ff 0%,transparent 55%),linear-gradient(135deg,#0f3bb0 0%,#1a4fd6 45%,#0a2a85 100%);padding:90px 0 100px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero-in{position:relative;z-index:1}
+.hero .logo{width:104px;height:104px;margin:0 auto 26px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.05;color:#fff;letter-spacing:.5px}
+.hero p{color:#dbe5ff;font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:640px;margin:18px auto 0}
+.hero .cta{display:inline-block;margin-top:34px;background:#fff;color:var(--blue);font-weight:600;text-decoration:none;padding:14px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.2s}
+.hero .cta:hover{transform:translateY(-2px)}
+
+/* SECTIONS */
+section{padding:80px 0;scroll-margin-top:62px}
+section.alt{background:var(--bg2)}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.5rem);text-align:center;margin-bottom:12px}
+.sub{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 44px}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.2s}
+.card:hover{border-color:var(--blue2);transform:translateY(-3px)}
+.card .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:1.9rem;margin-bottom:16px}
+.card h3{font-size:1.35rem;margin-bottom:6px}
+.card .desc{color:var(--muted);margin-bottom:16px}
+.card ul{list-style:none;margin-bottom:22px;flex:1}
+.card li{padding:5px 0 5px 26px;position:relative;font-size:.95rem}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--blue2);font-weight:700}
+.btn{display:inline-block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-weight:600;transition:.15s}
+.btn:hover{background:var(--blue2)}
+.badge{position:absolute;top:18px;right:18px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+
+/* ABOUT */
+.about{max-width:760px;margin:0 auto;font-size:1.06rem}
+.about p{margin-bottom:18px;color:#cfd7e4}
+.about p:first-child::first-letter{font-family:'Playfair Display',serif;font-size:3.2rem;float:left;line-height:.9;padding:6px 10px 0 0;color:var(--blue2)}
+
+/* FORMS */
+.panel{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px}
+label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 6px}
+label .opt{color:var(--muted);font-weight:400}
+input,textarea,select.f{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:.97rem}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select.f:focus{outline:2px solid var(--blue2);border-color:transparent}
+.panel .btn{margin-top:22px;width:100%}
+.msg{display:none;margin-top:16px;padding:14px;border-radius:10px;text-align:center;font-weight:500}
+.msg.ok{display:block;background:#12391f;color:#8ff0a8}
+.msg.err{display:block;background:#3d1518;color:#ffb3b8}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto 48px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:16px 20px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--blue2);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px}
+.contact{text-align:center;margin-bottom:40px;color:var(--muted)}
+.contact a{font-weight:600;font-size:1.1rem}
+h3.center{text-align:center;font-size:1.3rem;margin-bottom:18px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media(max-width:820px){
+  .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px}
+  .links.open{display:flex}
+  .burger{display:block;margin-left:auto}
+  select.lang{margin-left:0}
+  .hero{padding:64px 0 72px}
+  section{padding:60px 0}
+  .panel{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="Smart Web Tools">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      Smart Web Tools
+    </a>
+    <div class="links" id="links">
+      <a href="#home" data-i="nav_home"></a>
+      <a href="#siti" data-i="nav_sites"></a>
+      <a href="#idea" data-i="nav_idea"></a>
+      <a href="#chi-siamo" data-i="nav_about"></a>
+      <a href="#assistenza" data-i="nav_help"></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <select class="lang" id="lang" aria-label="Lingua / Language">
+      <option value="it">🇮🇹 IT</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap hero-in">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+    <h1>Smart Web Tools</h1>
+    <p data-i="hero_sub"></p>
+    <a class="cta" href="#siti" data-i="hero_cta"></a>
+  </div>
+</header>
+
+<section id="siti">
+  <div class="wrap">
+    <h2 data-i="sites_title"></h2>
+    <p class="sub" data-i="sites_sub"></p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic" style="background:#1a4fd633">👕</div>
+        <h3>OutfitDay</h3>
+        <p class="desc" data-i="od_desc"></p>
+        <ul><li data-i="od_1"></li><li data-i="od_2"></li><li data-i="od_3"></li><li data-i="od_4"></li></ul>
+        <a class="btn" href="/OutfitDay/" data-i="open"></a>
+      </div>
+      <div class="card">
+        <span class="badge" data-i="new"></span>
+        <div class="ic" style="background:#f2801a33">📙</div>
+        <h3>EasyStudy</h3>
+        <p class="desc" data-i="es_desc"></p>
+        <ul><li data-i="es_1"></li><li data-i="es_2"></li><li data-i="es_3"></li><li data-i="es_4"></li></ul>
+        <a class="btn" href="/EasyStudy/" data-i="open"></a>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:#1a4fd633">🧑‍🏫</div>
+        <h3>Easyboard</h3>
+        <p class="desc" data-i="eb_desc"></p>
+        <ul><li data-i="eb_1"></li><li data-i="eb_2"></li><li data-i="eb_3"></li><li data-i="eb_4"></li></ul>
+        <a class="btn" href="/EasyBoard/" data-i="open"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="idea" class="alt">
+  <div class="wrap">
+    <h2 data-i="idea_title"></h2>
+    <p class="sub" data-i="idea_sub"></p>
+    <form class="panel" id="ideaForm">
+      <label for="i_name"><span data-i="f_name"></span> <span class="opt" data-i="optional"></span></label>
+      <input id="i_name" name="entry.1909535111" maxlength="100">
+      <label for="i_title" data-i="f_title"></label>
+      <input id="i_title" name="entry.1939140948" required maxlength="150">
+      <label for="i_desc" data-i="f_desc"></label>
+      <textarea id="i_desc" name="entry.1412051720" required></textarea>
+      <label for="i_use"><span data-i="f_use"></span> <span class="opt" data-i="optional"></span></label>
+      <textarea id="i_use" name="entry.1451912537"></textarea>
+      <input type="hidden" name="entry.1855586208" class="langField">
+      <button class="btn" type="submit" data-i="send_idea"></button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section id="chi-siamo">
+  <div class="wrap">
+    <h2 data-i="about_title"></h2>
+    <div class="about">
+      <p data-i="about_1"></p>
+      <p data-i="about_2"></p>
+      <p data-i="about_3"></p>
+      <p data-i="about_4"></p>
+    </div>
+  </div>
+</section>
+
+<section id="assistenza" class="alt">
+  <div class="wrap">
+    <h2 data-i="help_title"></h2>
+    <p class="sub" data-i="help_sub"></p>
+    <div class="faq">
+      <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+      <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+      <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+      <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+      <details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+    </div>
+    <p class="contact"><span data-i="write_us"></span><br><a href="mailto:assistenza@smartwebtools.dev">assistenza@smartwebtools.dev</a></p>
+    <h3 class="center" data-i="report_title"></h3>
+    <form class="panel" id="bugForm">
+      <label for="b_site" data-i="f_site"></label>
+      <select class="f" id="b_site" name="entry.146510624" required>
+        <option value="" data-i="choose"></option>
+        <option value="OutfitDay">OutfitDay</option>
+        <option value="EasyStudy">EasyStudy</option>
+        <option value="Easyboard">Easyboard</option>
+        <option value="Pagina principale Smart Web Tools" data-i="main_page"></option>
+      </select>
+      <label for="b_desc" data-i="f_problem"></label>
+      <textarea id="b_desc" name="entry.315392666" required></textarea>
+      <label for="b_dev"><span data-i="f_device"></span> <span class="opt" data-i="optional"></span></label>
+      <input id="b_dev" name="entry.1905404831" maxlength="150">
+      <label for="b_mail"><span data-i="f_email"></span> <span class="opt" data-i="optional"></span></label>
+      <input id="b_mail" type="email" name="entry.2062843970" maxlength="150">
+      <input type="hidden" name="entry.1397264830" class="langField">
+      <button class="btn" type="submit" data-i="send_report"></button>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Smart Web Tools · <span data-i="footer"></span></div>
+</footer>
+
+<script>
+const T = {
+it:{
+nav_home:"Home",nav_sites:"I nostri siti",nav_idea:"Proponi un'idea",nav_about:"Chi siamo",nav_help:"Assistenza",
+hero_sub:"Strumenti web semplici, gratuiti e accessibili a tutti, pensati per la vita di tutti i giorni.",hero_cta:"Scopri i nostri siti",
+sites_title:"I nostri siti",sites_sub:"Tutti gratuiti, senza installazioni e utilizzabili da qualsiasi dispositivo.",
+open:"Apri",new:"Nuovo",
+od_desc:"Il tuo armadio digitale che ogni giorno ti propone l'outfit adatto al meteo.",
+od_1:"Carica le foto dei tuoi vestiti",od_2:"Outfit del giorno adatto al meteo",od_3:"Dati protetti con crittografia",od_4:"Disponibile anche come skill Alexa",
+es_desc:"Prendi appunti e organizza lo studio in modo semplice.",
+es_1:"Cartelle per materia create in automatico dal titolo",es_2:"Ricerca veloce in tutti gli appunti",es_3:"Disegna ed evidenzia sopra il testo",es_4:"Correzione ortografica e dettatura vocale",
+eb_desc:"Una lavagna digitale per disegnare, scrivere e spiegare.",
+eb_1:"Lavagna infinita",eb_2:"Disegna e scrivi liberamente",eb_3:"Salva e riapri le tue lavagne",eb_4:"Funziona anche offline",
+idea_title:"Proponi un'idea",idea_sub:"Hai un'idea per un nuovo strumento o per migliorarne uno esistente? Raccontacela: la prossima novità potrebbe nascere da te.",
+f_name:"Il tuo nome",optional:"(facoltativo)",f_title:"Titolo dell'idea",f_desc:"Descrivi la tua idea",f_use:"Come si potrebbe usare nella vita di tutti i giorni?",send_idea:"Invia la proposta",
+about_title:"Chi siamo",
+about_1:"Smart Web Tools è un progetto indipendente ideato e sviluppato da Matteo Altamura, nato dalla passione per l'informatica e dalla convinzione che la tecnologia debba essere al servizio delle persone, non il contrario.",
+about_2:"L'obiettivo è semplice: creare strumenti web utili, intuitivi e completamente gratuiti, accessibili a chiunque da qualsiasi dispositivo, senza installazioni, senza abbonamenti e senza complicazioni. Ogni sito nasce da un'esigenza concreta della vita di tutti i giorni: organizzare lo studio con EasyStudy, spiegare e disegnare con la lavagna digitale Easyboard, scegliere cosa indossare ogni mattina con OutfitDay.",
+about_3:"Alla base di ogni progetto ci sono tre principi: la semplicità, perché uno strumento davvero utile deve essere facile da usare fin dal primo istante; l'accessibilità, perché la tecnologia deve essere a disposizione di tutti, indipendentemente da età, lingua o capacità; e il rispetto della privacy, perché i dati di chi utilizza i nostri siti appartengono solo a loro.",
+about_4:"Smart Web Tools è un progetto in continua evoluzione. Ogni sito viene migliorato costantemente, anche grazie ai suggerimenti di chi lo utilizza ogni giorno. Per questo, se hai un'idea per un nuovo strumento o per migliorarne uno esistente, ti invitiamo a proporla: la prossima novità potrebbe nascere proprio da te.",
+help_title:"Assistenza",help_sub:"Trova una risposta alle domande più frequenti o segnalaci un problema.",
+q1:"I siti sono davvero gratuiti?",a1:"Sì. Tutti i siti di Smart Web Tools sono completamente gratuiti, senza abbonamenti e senza costi nascosti.",
+q2:"Dove vengono salvati i miei dati?",a2:"I tuoi dati restano nel tuo browser, sul tuo dispositivo. Su OutfitDay, se accedi con Google, vengono salvati nel tuo Google Drive, in una cartella riservata che solo tu puoi vedere.",
+q3:"Devo creare un account?",a3:"No. Puoi usare tutti i siti senza registrarti. Su OutfitDay l'accesso con Google è facoltativo e serve solo a non perdere i dati.",
+q4:"Funzionano su telefono e tablet?",a4:"Sì, tutti i siti funzionano su computer, smartphone e tablet, direttamente dal browser.",
+q5:"In quali lingue sono disponibili?",a5:"I siti si aprono automaticamente nella lingua del tuo browser. Le lingue disponibili variano da sito a sito, e se la tua non è presente il sito si apre in inglese.",
+write_us:"Non hai trovato la risposta? Scrivici:",report_title:"Segnala un problema",
+f_site:"Su quale sito hai trovato il problema?",choose:"Scegli un sito…",main_page:"Pagina principale Smart Web Tools",f_problem:"Descrivi il problema",f_device:"Dispositivo e browser che usi",f_email:"La tua email, se vuoi una risposta",send_report:"Invia la segnalazione",
+sending:"Invio in corso…",ok_idea:"Grazie! La tua proposta è stata inviata.",ok_report:"Grazie! La tua segnalazione è stata inviata.",err:"Invio non riuscito. Controlla la connessione e riprova.",
+footer:"Ideato e sviluppato da Matteo Altamura",
+meta_desc:"Smart Web Tools: strumenti web gratuiti, semplici e rispettosi della privacy, ideati e sviluppati da Matteo Altamura. EasyStudy, Easyboard, OutfitDay e altri.",
+title:"Smart Web Tools – Strumenti web gratuiti e semplici"
+},
+en:{
+nav_home:"Home",nav_sites:"Our sites",nav_idea:"Suggest an idea",nav_about:"About us",nav_help:"Support",
+hero_sub:"Simple, free web tools that anyone can use, designed for everyday life.",hero_cta:"Discover our sites",
+sites_title:"Our sites",sites_sub:"All free, nothing to install, and usable on any device.",
+open:"Open",new:"New",
+od_desc:"Your digital wardrobe that suggests a weather-appropriate outfit every day.",
+od_1:"Upload photos of your clothes",od_2:"Outfit of the day based on the weather",od_3:"Data protected with encryption",od_4:"Also available as an Alexa skill",
+es_desc:"Take notes and organise your studies the easy way.",
+es_1:"Subject folders created automatically from the title",es_2:"Fast search across all your notes",es_3:"Draw and highlight over your text",es_4:"Spell check and voice dictation",
+eb_desc:"A digital whiteboard to draw, write and explain.",
+eb_1:"Infinite whiteboard",eb_2:"Draw and write freely",eb_3:"Save and reopen your boards",eb_4:"Works offline too",
+idea_title:"Suggest an idea",idea_sub:"Do you have an idea for a new tool, or to improve an existing one? Tell us: our next feature could come from you.",
+f_name:"Your name",optional:"(optional)",f_title:"Idea title",f_desc:"Describe your idea",f_use:"How could it be used in everyday life?",send_idea:"Send your idea",
+about_title:"About us",
+about_1:"Smart Web Tools is an independent project created and developed by Matteo Altamura. It was born from a passion for computing and from the belief that technology should serve people, not the other way around.",
+about_2:"The goal is simple: to create useful, intuitive and completely free web tools that anyone can use on any device, with no installation, no subscriptions and no hassle. Every site starts from a real everyday need: organising your studies with EasyStudy, drawing and explaining with the Easyboard digital whiteboard, and choosing what to wear each morning with OutfitDay.",
+about_3:"Every project is built on three principles: simplicity, because a truly useful tool should be easy to use from the very first moment; accessibility, because technology should be available to everyone, regardless of age, language or ability; and respect for privacy, because the data of the people who use our sites belongs to them alone.",
+about_4:"Smart Web Tools is constantly evolving. Every site keeps improving, thanks in part to the suggestions of the people who use it every day. So if you have an idea for a new tool or for improving an existing one, we invite you to share it: our next feature could come from you.",
+help_title:"Support",help_sub:"Find answers to frequently asked questions or report a problem.",
+q1:"Are the sites really free?",a1:"Yes. All Smart Web Tools sites are completely free, with no subscriptions and no hidden costs.",
+q2:"Where is my data stored?",a2:"Your data stays in your browser, on your device. On OutfitDay, if you sign in with Google, it is saved in your Google Drive, in a private folder that only you can see.",
+q3:"Do I need an account?",a3:"No. You can use every site without signing up. On OutfitDay, signing in with Google is optional and only helps you keep your data.",
+q4:"Do they work on phones and tablets?",a4:"Yes, all sites work on computers, smartphones and tablets, right in your browser.",
+q5:"Which languages are available?",a5:"The sites open automatically in your browser's language. Available languages vary from site to site; if yours isn't available, the site opens in English.",
+write_us:"Didn't find your answer? Write to us:",report_title:"Report a problem",
+f_site:"Which site has the problem?",choose:"Choose a site…",main_page:"Smart Web Tools main page",f_problem:"Describe the problem",f_device:"Device and browser you use",f_email:"Your email, if you'd like a reply",send_report:"Send report",
+sending:"Sending…",ok_idea:"Thank you! Your idea has been sent.",ok_report:"Thank you! Your report has been sent.",err:"Sending failed. Check your connection and try again.",
+footer:"Created and developed by Matteo Altamura",
+meta_desc:"Smart Web Tools: free, simple, privacy-friendly web tools created by Matteo Altamura. EasyStudy, Easyboard, OutfitDay and more.",
+title:"Smart Web Tools – Free and simple web tools"
+},
+es:{
+nav_home:"Inicio",nav_sites:"Nuestros sitios",nav_idea:"Propón una idea",nav_about:"Quiénes somos",nav_help:"Asistencia",
+hero_sub:"Herramientas web sencillas, gratuitas y accesibles para todos, pensadas para el día a día.",hero_cta:"Descubre nuestros sitios",
+sites_title:"Nuestros sitios",sites_sub:"Todos gratuitos, sin instalaciones y utilizables desde cualquier dispositivo.",
+open:"Abrir",new:"Nuevo",
+od_desc:"Tu armario digital que cada día te propone el outfit adecuado al tiempo.",
+od_1:"Sube las fotos de tu ropa",od_2:"Outfit del día según el tiempo",od_3:"Datos protegidos con cifrado",od_4:"Disponible también como skill de Alexa",
+es_desc:"Toma apuntes y organiza el estudio de forma sencilla.",
+es_1:"Carpetas por asignatura creadas automáticamente a partir del título",es_2:"Búsqueda rápida en todos los apuntes",es_3:"Dibuja y subraya sobre el texto",es_4:"Corrección ortográfica y dictado por voz",
+eb_desc:"Una pizarra digital para dibujar, escribir y explicar.",
+eb_1:"Pizarra infinita",eb_2:"Dibuja y escribe libremente",eb_3:"Guarda y vuelve a abrir tus pizarras",eb_4:"Funciona también sin conexión",
+idea_title:"Propón una idea",idea_sub:"¿Tienes una idea para una nueva herramienta o para mejorar una existente? Cuéntanosla: la próxima novedad podría nacer de ti.",
+f_name:"Tu nombre",optional:"(opcional)",f_title:"Título de la idea",f_desc:"Describe tu idea",f_use:"¿Cómo se podría usar en el día a día?",send_idea:"Enviar la propuesta",
+about_title:"Quiénes somos",
+about_1:"Smart Web Tools es un proyecto independiente ideado y desarrollado por Matteo Altamura, nacido de la pasión por la informática y de la convicción de que la tecnología debe estar al servicio de las personas, y no al revés.",
+about_2:"El objetivo es sencillo: crear herramientas web útiles, intuitivas y completamente gratuitas, accesibles para cualquiera desde cualquier dispositivo, sin instalaciones, sin suscripciones y sin complicaciones. Cada sitio nace de una necesidad concreta del día a día: organizar el estudio con EasyStudy, explicar y dibujar con la pizarra digital Easyboard y elegir qué ponerse cada mañana con OutfitDay.",
+about_3:"Cada proyecto se basa en tres principios: la sencillez, porque una herramienta realmente útil debe ser fácil de usar desde el primer momento; la accesibilidad, porque la tecnología debe estar al alcance de todos, sin importar la edad, el idioma o las capacidades; y el respeto por la privacidad, porque los datos de quienes usan nuestros sitios les pertenecen solo a ellos.",
+about_4:"Smart Web Tools es un proyecto en constante evolución. Cada sitio se mejora continuamente, también gracias a las sugerencias de quienes lo usan cada día. Por eso, si tienes una idea para una nueva herramienta o para mejorar una existente, te invitamos a proponerla: la próxima novedad podría nacer de ti.",
+help_title:"Asistencia",help_sub:"Encuentra respuestas a las preguntas frecuentes o infórmanos de un problema.",
+q1:"¿Los sitios son realmente gratuitos?",a1:"Sí. Todos los sitios de Smart Web Tools son completamente gratuitos, sin suscripciones ni costes ocultos.",
+q2:"¿Dónde se guardan mis datos?",a2:"Tus datos se quedan en tu navegador, en tu dispositivo. En OutfitDay, si inicias sesión con Google, se guardan en tu Google Drive, en una carpeta privada que solo tú puedes ver.",
+q3:"¿Tengo que crear una cuenta?",a3:"No. Puedes usar todos los sitios sin registrarte. En OutfitDay, el inicio de sesión con Google es opcional y solo sirve para no perder los datos.",
+q4:"¿Funcionan en móviles y tabletas?",a4:"Sí, todos los sitios funcionan en ordenadores, smartphones y tabletas, directamente desde el navegador.",
+q5:"¿En qué idiomas están disponibles?",a5:"Los sitios se abren automáticamente en el idioma de tu navegador. Los idiomas disponibles varían según el sitio; si el tuyo no está, el sitio se abre en inglés.",
+write_us:"¿No has encontrado la respuesta? Escríbenos:",report_title:"Informar de un problema",
+f_site:"¿En qué sitio has encontrado el problema?",choose:"Elige un sitio…",main_page:"Página principal de Smart Web Tools",f_problem:"Describe el problema",f_device:"Dispositivo y navegador que usas",f_email:"Tu email, si quieres una respuesta",send_report:"Enviar el aviso",
+sending:"Enviando…",ok_idea:"¡Gracias! Tu propuesta ha sido enviada.",ok_report:"¡Gracias! Tu aviso ha sido enviado.",err:"No se ha podido enviar. Comprueba la conexión e inténtalo de nuevo.",
+footer:"Ideado y desarrollado por Matteo Altamura",
+meta_desc:"Smart Web Tools: herramientas web gratuitas, sencillas y respetuosas con la privacidad, creadas por Matteo Altamura. EasyStudy, Easyboard, OutfitDay y más.",
+title:"Smart Web Tools – Herramientas web gratuitas y sencillas"
+},
+fr:{
+nav_home:"Accueil",nav_sites:"Nos sites",nav_idea:"Proposer une idée",nav_about:"Qui sommes-nous",nav_help:"Assistance",
+hero_sub:"Des outils web simples, gratuits et accessibles à tous, pensés pour la vie de tous les jours.",hero_cta:"Découvrir nos sites",
+sites_title:"Nos sites",sites_sub:"Tous gratuits, sans installation et utilisables depuis n'importe quel appareil.",
+open:"Ouvrir",new:"Nouveau",
+od_desc:"Ta garde-robe numérique qui te propose chaque jour une tenue adaptée à la météo.",
+od_1:"Ajoute les photos de tes vêtements",od_2:"Tenue du jour adaptée à la météo",od_3:"Données protégées par chiffrement",od_4:"Disponible aussi en skill Alexa",
+es_desc:"Prends des notes et organise tes études simplement.",
+es_1:"Dossiers par matière créés automatiquement à partir du titre",es_2:"Recherche rapide dans toutes tes notes",es_3:"Dessine et surligne sur le texte",es_4:"Correction orthographique et dictée vocale",
+eb_desc:"Un tableau numérique pour dessiner, écrire et expliquer.",
+eb_1:"Tableau infini",eb_2:"Dessine et écris librement",eb_3:"Enregistre et rouvre tes tableaux",eb_4:"Fonctionne aussi hors ligne",
+idea_title:"Proposer une idée",idea_sub:"Tu as une idée pour un nouvel outil ou pour en améliorer un existant ? Raconte-la-nous : la prochaine nouveauté pourrait venir de toi.",
+f_name:"Ton prénom",optional:"(facultatif)",f_title:"Titre de l'idée",f_desc:"Décris ton idée",f_use:"Comment pourrait-on l'utiliser au quotidien ?",send_idea:"Envoyer la proposition",
+about_title:"Qui sommes-nous",
+about_1:"Smart Web Tools est un projet indépendant imaginé et développé par Matteo Altamura, né de la passion pour l'informatique et de la conviction que la technologie doit être au service des personnes, et non l'inverse.",
+about_2:"L'objectif est simple : créer des outils web utiles, intuitifs et entièrement gratuits, accessibles à tous depuis n'importe quel appareil, sans installation, sans abonnement et sans complications. Chaque site naît d'un besoin concret du quotidien : organiser ses études avec EasyStudy, expliquer et dessiner avec le tableau numérique Easyboard, choisir quoi porter chaque matin avec OutfitDay.",
+about_3:"Chaque projet repose sur trois principes : la simplicité, car un outil vraiment utile doit être facile à utiliser dès le premier instant ; l'accessibilité, car la technologie doit être à la portée de tous, quels que soient l'âge, la langue ou les capacités ; et le respect de la vie privée, car les données de ceux qui utilisent nos sites n'appartiennent qu'à eux.",
+about_4:"Smart Web Tools est un projet en constante évolution. Chaque site est amélioré en permanence, notamment grâce aux suggestions de ceux qui l'utilisent chaque jour. Alors, si tu as une idée pour un nouvel outil ou pour en améliorer un existant, nous t'invitons à la proposer : la prochaine nouveauté pourrait venir de toi.",
+help_title:"Assistance",help_sub:"Trouve une réponse aux questions fréquentes ou signale-nous un problème.",
+q1:"Les sites sont-ils vraiment gratuits ?",a1:"Oui. Tous les sites de Smart Web Tools sont entièrement gratuits, sans abonnement ni frais cachés.",
+q2:"Où sont enregistrées mes données ?",a2:"Tes données restent dans ton navigateur, sur ton appareil. Sur OutfitDay, si tu te connectes avec Google, elles sont enregistrées dans ton Google Drive, dans un dossier privé que toi seul peux voir.",
+q3:"Dois-je créer un compte ?",a3:"Non. Tu peux utiliser tous les sites sans t'inscrire. Sur OutfitDay, la connexion avec Google est facultative et sert seulement à ne pas perdre tes données.",
+q4:"Fonctionnent-ils sur téléphone et tablette ?",a4:"Oui, tous les sites fonctionnent sur ordinateur, smartphone et tablette, directement depuis le navigateur.",
+q5:"Dans quelles langues sont-ils disponibles ?",a5:"Les sites s'ouvrent automatiquement dans la langue de ton navigateur. Les langues disponibles varient selon le site ; si la tienne n'y est pas, le site s'ouvre en anglais.",
+write_us:"Tu n'as pas trouvé la réponse ? Écris-nous :",report_title:"Signaler un problème",
+f_site:"Sur quel site as-tu rencontré le problème ?",choose:"Choisis un site…",main_page:"Page principale de Smart Web Tools",f_problem:"Décris le problème",f_device:"Appareil et navigateur utilisés",f_email:"Ton e-mail, si tu veux une réponse",send_report:"Envoyer le signalement",
+sending:"Envoi en cours…",ok_idea:"Merci ! Ta proposition a été envoyée.",ok_report:"Merci ! Ton signalement a été envoyé.",err:"L'envoi a échoué. Vérifie ta connexion et réessaie.",
+footer:"Imaginé et développé par Matteo Altamura",
+meta_desc:"Smart Web Tools : des outils web gratuits, simples et respectueux de la vie privée, créés par Matteo Altamura. EasyStudy, Easyboard, OutfitDay et plus.",
+title:"Smart Web Tools – Outils web gratuits et simples"
+},
+de:{
+nav_home:"Startseite",nav_sites:"Unsere Seiten",nav_idea:"Idee vorschlagen",nav_about:"Über uns",nav_help:"Hilfe",
+hero_sub:"Einfache, kostenlose und für alle zugängliche Web-Tools für den Alltag.",hero_cta:"Unsere Seiten entdecken",
+sites_title:"Unsere Seiten",sites_sub:"Alle kostenlos, ohne Installation und auf jedem Gerät nutzbar.",
+open:"Öffnen",new:"Neu",
+od_desc:"Dein digitaler Kleiderschrank, der dir jeden Tag ein wetterpassendes Outfit vorschlägt.",
+od_1:"Lade Fotos deiner Kleidung hoch",od_2:"Outfit des Tages passend zum Wetter",od_3:"Daten durch Verschlüsselung geschützt",od_4:"Auch als Alexa-Skill verfügbar",
+es_desc:"Mach Notizen und organisiere dein Lernen ganz einfach.",
+es_1:"Fächerordner werden automatisch aus dem Titel erstellt",es_2:"Schnelle Suche in allen Notizen",es_3:"Über dem Text zeichnen und markieren",es_4:"Rechtschreibprüfung und Spracheingabe",
+eb_desc:"Eine digitale Tafel zum Zeichnen, Schreiben und Erklären.",
+eb_1:"Unendliche Tafel",eb_2:"Frei zeichnen und schreiben",eb_3:"Tafeln speichern und wieder öffnen",eb_4:"Funktioniert auch offline",
+idea_title:"Idee vorschlagen",idea_sub:"Hast du eine Idee für ein neues Tool oder zur Verbesserung eines bestehenden? Erzähl sie uns: Die nächste Neuheit könnte von dir kommen.",
+f_name:"Dein Name",optional:"(optional)",f_title:"Titel der Idee",f_desc:"Beschreibe deine Idee",f_use:"Wie könnte man sie im Alltag nutzen?",send_idea:"Vorschlag senden",
+about_title:"Über uns",
+about_1:"Smart Web Tools ist ein unabhängiges Projekt, entworfen und entwickelt von Matteo Altamura. Es entstand aus der Leidenschaft für Informatik und aus der Überzeugung, dass Technik den Menschen dienen sollte – nicht umgekehrt.",
+about_2:"Das Ziel ist einfach: nützliche, intuitive und völlig kostenlose Web-Tools zu schaffen, die jeder auf jedem Gerät nutzen kann – ohne Installation, ohne Abo und ohne Umstände. Jede Seite entsteht aus einem konkreten Bedürfnis des Alltags: das Lernen mit EasyStudy organisieren, mit der digitalen Tafel Easyboard zeichnen und erklären, mit OutfitDay jeden Morgen entscheiden, was man anzieht.",
+about_3:"Jedes Projekt beruht auf drei Grundsätzen: Einfachheit, denn ein wirklich nützliches Tool muss vom ersten Moment an leicht zu bedienen sein; Barrierefreiheit, denn Technik soll allen zur Verfügung stehen, unabhängig von Alter, Sprache oder Fähigkeiten; und Respekt vor der Privatsphäre, denn die Daten unserer Nutzer gehören allein ihnen.",
+about_4:"Smart Web Tools entwickelt sich ständig weiter. Jede Seite wird laufend verbessert, auch dank der Vorschläge derer, die sie täglich nutzen. Wenn du also eine Idee für ein neues Tool oder zur Verbesserung eines bestehenden hast, schlag sie uns vor: Die nächste Neuheit könnte von dir kommen.",
+help_title:"Hilfe",help_sub:"Finde Antworten auf häufige Fragen oder melde uns ein Problem.",
+q1:"Sind die Seiten wirklich kostenlos?",a1:"Ja. Alle Seiten von Smart Web Tools sind völlig kostenlos, ohne Abo und ohne versteckte Kosten.",
+q2:"Wo werden meine Daten gespeichert?",a2:"Deine Daten bleiben in deinem Browser, auf deinem Gerät. Bei OutfitDay werden sie, wenn du dich mit Google anmeldest, in deinem Google Drive gespeichert, in einem privaten Ordner, den nur du sehen kannst.",
+q3:"Muss ich ein Konto erstellen?",a3:"Nein. Du kannst alle Seiten ohne Registrierung nutzen. Bei OutfitDay ist die Anmeldung mit Google freiwillig und dient nur dazu, deine Daten nicht zu verlieren.",
+q4:"Funktionieren sie auf Handy und Tablet?",a4:"Ja, alle Seiten funktionieren auf Computer, Smartphone und Tablet, direkt im Browser.",
+q5:"In welchen Sprachen sind sie verfügbar?",a5:"Die Seiten öffnen sich automatisch in der Sprache deines Browsers. Die verfügbaren Sprachen unterscheiden sich je nach Seite; ist deine nicht dabei, öffnet sich die Seite auf Englisch.",
+write_us:"Keine Antwort gefunden? Schreib uns:",report_title:"Problem melden",
+f_site:"Auf welcher Seite ist das Problem aufgetreten?",choose:"Seite auswählen…",main_page:"Hauptseite von Smart Web Tools",f_problem:"Beschreibe das Problem",f_device:"Verwendetes Gerät und Browser",f_email:"Deine E-Mail, falls du eine Antwort möchtest",send_report:"Meldung senden",
+sending:"Wird gesendet…",ok_idea:"Danke! Dein Vorschlag wurde gesendet.",ok_report:"Danke! Deine Meldung wurde gesendet.",err:"Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
+footer:"Entworfen und entwickelt von Matteo Altamura",
+meta_desc:"Smart Web Tools: kostenlose, einfache und datenschutzfreundliche Web-Tools von Matteo Altamura. EasyStudy, Easyboard, OutfitDay und mehr.",
+title:"Smart Web Tools – Kostenlose und einfache Web-Tools"
+}
+};
+
+const SUPPORTED = Object.keys(T);
+let lang = "it";
+
+function pickLang(){
+  let saved = null;
+  try { saved = localStorage.getItem("swt_lang"); } catch(e){}
+  if (saved && SUPPORTED.includes(saved)) return saved;
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  for (const l of list){
+    const code = String(l).slice(0,2).toLowerCase();
+    if (SUPPORTED.includes(code)) return code;
+  }
+  return "en";
+}
+
+function apply(l){
+  lang = l;
+  const d = T[l];
+  document.documentElement.lang = l;
+  document.title = d.title;
+  document.querySelector('meta[name="description"]').setAttribute("content", d.meta_desc);
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const k = el.getAttribute("data-i");
+    if (d[k] !== undefined) el.textContent = d[k];
+  });
+  document.querySelectorAll(".langField").forEach(f => f.value = l);
+  document.getElementById("lang").value = l;
+}
+
+document.getElementById("lang").addEventListener("change", e => {
+  try { localStorage.setItem("swt_lang", e.target.value); } catch(err){}
+  apply(e.target.value);
+});
+
+/* Mobile menu */
+const links = document.getElementById("links");
+document.getElementById("burger").addEventListener("click", () => links.classList.toggle("open"));
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+
+/* Forms → Google Forms */
+const FORMS = {
+  ideaForm: { id: "1FAIpQLSeBeANn5K22BNiOAUaASpadFY0ghkyzzMnfmsu7o_zQV_6Iqg", ok: "ok_idea" },
+  bugForm:  { id: "1FAIpQLSekxv9gCLCdSnpiDzebormKKH3c23O4Vp2_EMQPQUAGelRbIA", ok: "ok_report" }
+};
+Object.entries(FORMS).forEach(([fid, cfg]) => {
+  const form = document.getElementById(fid);
+  const msg = form.querySelector(".msg");
+  const btn = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    form.querySelectorAll(".langField").forEach(f => f.value = lang);
+    const data = new URLSearchParams(new FormData(form));
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = T[lang].sending;
+    msg.className = "msg";
+    try {
+      await fetch(`https://docs.google.com/forms/d/e/${cfg.id}/formResponse`, {
+        method: "POST", mode: "no-cors", body: data
+      });
+      msg.textContent = T[lang][cfg.ok];
+      msg.className = "msg ok";
+      form.reset();
+    } catch(e) {
+      msg.textContent = T[lang].err;
+      msg.className = "msg err";
+    }
+    btn.disabled = false;
+    btn.textContent = label;
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+apply(pickLang());
+</script>
+</body>
+</html>
