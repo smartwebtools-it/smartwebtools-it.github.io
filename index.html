@@ -69,6 +69,11 @@ h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.5re
 .card li::before{content:"✓";position:absolute;left:0;color:var(--blue2);font-weight:700}
 .btn{display:inline-block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-weight:600;transition:.15s}
 .btn:hover{background:var(--blue2)}
+.social{max-width:620px;margin:40px auto 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.social h3{margin-bottom:6px}
+.social p{color:var(--muted);margin-bottom:16px}
+.btn.ig{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(45deg,#f09433,#dc2743 45%,#bc1888)}
+.btn.ig:hover{filter:brightness(1.1)}
 .badge{position:absolute;top:18px;right:18px;background:var(--blue);color:#fff;font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
 
 /* ABOUT */
@@ -233,6 +238,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       <a class="teaser" href="#chi-siamo"><span>👤</span><b data-i="t_about_t"></b><small data-i="t_about_d"></small><em data-i="t_go"></em></a>
       <a class="teaser" href="#assistenza"><span>🛟</span><b data-i="t_help_t"></b><small data-i="t_help_d"></small><em data-i="t_go"></em></a>
     </div>
+    <div class="social home-social">
+      <h3 data-i="social_title"></h3>
+      <p data-i="social_sub"></p>
+      <a class="btn ig" href="https://www.instagram.com/smartwebtools.dev/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+    </div>
   </div>
 </section>
 
@@ -253,14 +263,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
         <div class="ic" style="background:#f2801a33">📙</div>
         <h3>EasyStudy</h3>
         <p class="desc" data-i="es_desc"></p>
-        <ul><li data-i="es_1"></li><li data-i="es_2"></li><li data-i="es_3"></li><li data-i="es_4"></li></ul>
+        <ul><li data-i="es_1"></li><li data-i="es_2"></li><li data-i="es_3"></li><li data-i="es_4"></li><li data-i="es_5"></li></ul>
         <a class="btn" href="/easystudy/" data-i="open"></a>
       </div>
       <div class="card">
         <div class="ic" style="background:#1a4fd633">🧑‍🏫</div>
         <h3>Easyboard</h3>
         <p class="desc" data-i="eb_desc"></p>
-        <ul><li data-i="eb_1"></li><li data-i="eb_2"></li><li data-i="eb_3"></li><li data-i="eb_4"></li></ul>
+        <ul><li data-i="eb_1"></li><li data-i="eb_2"></li><li data-i="eb_3"></li><li data-i="eb_4"></li><li data-i="eb_5"></li></ul>
         <a class="btn" href="/easyboard/" data-i="open"></a>
       </div>
     </div>
@@ -295,6 +305,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       <p data-i="about_2"></p>
       <p data-i="about_3"></p>
       <p data-i="about_4"></p>
+    </div>
+    <div class="social">
+      <h3 data-i="social_title"></h3>
+      <p data-i="social_sub"></p>
+      <a class="btn ig" href="https://www.instagram.com/smartwebtools.dev/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
     </div>
   </div>
 </section>
@@ -350,9 +365,9 @@ open:"Apri",new:"Nuovo",
 od_desc:"Il tuo armadio digitale che ogni giorno ti propone l'outfit adatto al meteo.",
 od_1:"Carica le foto dei tuoi vestiti",od_2:"Outfit del giorno adatto al meteo",od_3:"Dati protetti con crittografia",od_4:"Disponibile anche come skill Alexa",
 es_desc:"Prendi appunti e organizza lo studio in modo semplice.",
-es_1:"Cartelle per materia create in automatico dal titolo",es_2:"Ricerca veloce in tutti gli appunti",es_3:"Disegna ed evidenzia sopra il testo",es_4:"Correzione ortografica e dettatura vocale",
+es_1:"Cartelle per materia create in automatico dal titolo",es_2:"Ricerca veloce in tutti gli appunti",es_3:"Disegna ed evidenzia sopra il testo",es_4:"Correzione ortografica e dettatura vocale",es_5:"Modalità esame per ripassare e metterti alla prova",
 eb_desc:"Una lavagna digitale per disegnare, scrivere e spiegare.",
-eb_1:"Lavagna infinita",eb_2:"Disegna e scrivi liberamente",eb_3:"Salva e riapri le tue lavagne",eb_4:"Funziona anche offline",
+eb_1:"Lavagna infinita",eb_2:"Disegna e scrivi liberamente",eb_3:"Salva e riapri le tue lavagne",eb_4:"Funziona anche offline",eb_5:"Lavagna musicale con il pentagramma",social_title:"Social",social_sub:"Seguici su Instagram per novità e aggiornamenti sui nostri siti.",
 idea_title:"Proponi un'idea",idea_sub:"Hai un'idea per un nuovo strumento o per migliorarne uno esistente? Raccontacela: la prossima novità potrebbe nascere da te.",
 f_name:"Il tuo nome",optional:"(facoltativo)",f_title:"Titolo dell'idea",f_desc:"Descrivi la tua idea",f_use:"Come si potrebbe usare nella vita di tutti i giorni?",send_idea:"Invia la proposta",
 about_title:"Chi siamo",
@@ -382,9 +397,9 @@ open:"Open",new:"New",
 od_desc:"Your digital wardrobe that suggests a weather-appropriate outfit every day.",
 od_1:"Upload photos of your clothes",od_2:"Outfit of the day based on the weather",od_3:"Data protected with encryption",od_4:"Also available as an Alexa skill",
 es_desc:"Take notes and organise your studies the easy way.",
-es_1:"Subject folders created automatically from the title",es_2:"Fast search across all your notes",es_3:"Draw and highlight over your text",es_4:"Spell check and voice dictation",
+es_1:"Subject folders created automatically from the title",es_2:"Fast search across all your notes",es_3:"Draw and highlight over your text",es_4:"Spell check and voice dictation",es_5:"Exam mode to revise and test yourself",
 eb_desc:"A digital whiteboard to draw, write and explain.",
-eb_1:"Infinite whiteboard",eb_2:"Draw and write freely",eb_3:"Save and reopen your boards",eb_4:"Works offline too",
+eb_1:"Infinite whiteboard",eb_2:"Draw and write freely",eb_3:"Save and reopen your boards",eb_4:"Works offline too",eb_5:"Music whiteboard with staff lines",social_title:"Social",social_sub:"Follow us on Instagram for news and updates about our sites.",
 idea_title:"Suggest an idea",idea_sub:"Do you have an idea for a new tool, or to improve an existing one? Tell us: our next feature could come from you.",
 f_name:"Your name",optional:"(optional)",f_title:"Idea title",f_desc:"Describe your idea",f_use:"How could it be used in everyday life?",send_idea:"Send your idea",
 about_title:"About us",
@@ -414,9 +429,9 @@ open:"Abrir",new:"Nuevo",
 od_desc:"Tu armario digital que cada día te propone el outfit adecuado al tiempo.",
 od_1:"Sube las fotos de tu ropa",od_2:"Outfit del día según el tiempo",od_3:"Datos protegidos con cifrado",od_4:"Disponible también como skill de Alexa",
 es_desc:"Toma apuntes y organiza el estudio de forma sencilla.",
-es_1:"Carpetas por asignatura creadas automáticamente a partir del título",es_2:"Búsqueda rápida en todos los apuntes",es_3:"Dibuja y subraya sobre el texto",es_4:"Corrección ortográfica y dictado por voz",
+es_1:"Carpetas por asignatura creadas automáticamente a partir del título",es_2:"Búsqueda rápida en todos los apuntes",es_3:"Dibuja y subraya sobre el texto",es_4:"Corrección ortográfica y dictado por voz",es_5:"Modo examen para repasar y ponerte a prueba",
 eb_desc:"Una pizarra digital para dibujar, escribir y explicar.",
-eb_1:"Pizarra infinita",eb_2:"Dibuja y escribe libremente",eb_3:"Guarda y vuelve a abrir tus pizarras",eb_4:"Funciona también sin conexión",
+eb_1:"Pizarra infinita",eb_2:"Dibuja y escribe libremente",eb_3:"Guarda y vuelve a abrir tus pizarras",eb_4:"Funciona también sin conexión",eb_5:"Pizarra musical con pentagrama",social_title:"Redes sociales",social_sub:"Síguenos en Instagram para novedades y actualizaciones de nuestros sitios.",
 idea_title:"Propón una idea",idea_sub:"¿Tienes una idea para una nueva herramienta o para mejorar una existente? Cuéntanosla: la próxima novedad podría nacer de ti.",
 f_name:"Tu nombre",optional:"(opcional)",f_title:"Título de la idea",f_desc:"Describe tu idea",f_use:"¿Cómo se podría usar en el día a día?",send_idea:"Enviar la propuesta",
 about_title:"Quiénes somos",
@@ -446,9 +461,9 @@ open:"Ouvrir",new:"Nouveau",
 od_desc:"Ta garde-robe numérique qui te propose chaque jour une tenue adaptée à la météo.",
 od_1:"Ajoute les photos de tes vêtements",od_2:"Tenue du jour adaptée à la météo",od_3:"Données protégées par chiffrement",od_4:"Disponible aussi en skill Alexa",
 es_desc:"Prends des notes et organise tes études simplement.",
-es_1:"Dossiers par matière créés automatiquement à partir du titre",es_2:"Recherche rapide dans toutes tes notes",es_3:"Dessine et surligne sur le texte",es_4:"Correction orthographique et dictée vocale",
+es_1:"Dossiers par matière créés automatiquement à partir du titre",es_2:"Recherche rapide dans toutes tes notes",es_3:"Dessine et surligne sur le texte",es_4:"Correction orthographique et dictée vocale",es_5:"Mode examen pour réviser et te tester",
 eb_desc:"Un tableau numérique pour dessiner, écrire et expliquer.",
-eb_1:"Tableau infini",eb_2:"Dessine et écris librement",eb_3:"Enregistre et rouvre tes tableaux",eb_4:"Fonctionne aussi hors ligne",
+eb_1:"Tableau infini",eb_2:"Dessine et écris librement",eb_3:"Enregistre et rouvre tes tableaux",eb_4:"Fonctionne aussi hors ligne",eb_5:"Tableau musical avec portée",social_title:"Réseaux sociaux",social_sub:"Suis-nous sur Instagram pour les nouveautés et mises à jour de nos sites.",
 idea_title:"Proposer une idée",idea_sub:"Tu as une idée pour un nouvel outil ou pour en améliorer un existant ? Raconte-la-nous : la prochaine nouveauté pourrait venir de toi.",
 f_name:"Ton prénom",optional:"(facultatif)",f_title:"Titre de l'idée",f_desc:"Décris ton idée",f_use:"Comment pourrait-on l'utiliser au quotidien ?",send_idea:"Envoyer la proposition",
 about_title:"Qui sommes-nous",
@@ -478,9 +493,9 @@ open:"Öffnen",new:"Neu",
 od_desc:"Dein digitaler Kleiderschrank, der dir jeden Tag ein wetterpassendes Outfit vorschlägt.",
 od_1:"Lade Fotos deiner Kleidung hoch",od_2:"Outfit des Tages passend zum Wetter",od_3:"Daten durch Verschlüsselung geschützt",od_4:"Auch als Alexa-Skill verfügbar",
 es_desc:"Mach Notizen und organisiere dein Lernen ganz einfach.",
-es_1:"Fächerordner werden automatisch aus dem Titel erstellt",es_2:"Schnelle Suche in allen Notizen",es_3:"Über dem Text zeichnen und markieren",es_4:"Rechtschreibprüfung und Spracheingabe",
+es_1:"Fächerordner werden automatisch aus dem Titel erstellt",es_2:"Schnelle Suche in allen Notizen",es_3:"Über dem Text zeichnen und markieren",es_4:"Rechtschreibprüfung und Spracheingabe",es_5:"Prüfungsmodus zum Wiederholen und Selbsttest",
 eb_desc:"Eine digitale Tafel zum Zeichnen, Schreiben und Erklären.",
-eb_1:"Unendliche Tafel",eb_2:"Frei zeichnen und schreiben",eb_3:"Tafeln speichern und wieder öffnen",eb_4:"Funktioniert auch offline",
+eb_1:"Unendliche Tafel",eb_2:"Frei zeichnen und schreiben",eb_3:"Tafeln speichern und wieder öffnen",eb_4:"Funktioniert auch offline",eb_5:"Musiktafel mit Notenlinien",social_title:"Social Media",social_sub:"Folge uns auf Instagram für Neuigkeiten und Updates zu unseren Seiten.",
 idea_title:"Idee vorschlagen",idea_sub:"Hast du eine Idee für ein neues Tool oder zur Verbesserung eines bestehenden? Erzähl sie uns: Die nächste Neuheit könnte von dir kommen.",
 f_name:"Dein Name",optional:"(optional)",f_title:"Titel der Idee",f_desc:"Beschreibe deine Idee",f_use:"Wie könnte man sie im Alltag nutzen?",send_idea:"Vorschlag senden",
 about_title:"Über uns",
