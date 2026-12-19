@@ -61,7 +61,8 @@ h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.5re
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;position:relative;transition:.2s}
 .card:hover{border-color:var(--blue2);transform:translateY(-3px)}
-.card .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:1.9rem;margin-bottom:16px}
+.card .ic{width:58px;height:58px;border-radius:14px;overflow:hidden;display:block;margin-bottom:16px}
+.card .ic img,.mi img{display:block;width:100%;height:100%}
 .card h3{font-size:1.35rem;margin-bottom:6px}
 .card .desc{color:var(--muted);margin-bottom:16px}
 .card ul{list-style:none;margin-bottom:22px;flex:1}
@@ -133,7 +134,7 @@ section.alt{background:transparent}
 .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:34px}
 .mini{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--text);transition:.2s}
 .mini:hover{border-color:var(--blue2);transform:translateY(-2px)}
-.mi{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;flex:none}
+.mi{width:50px;height:50px;border-radius:12px;overflow:hidden;display:block;flex:none}
 .mini b{display:block;font-size:1.08rem}
 .mini small{color:var(--muted);font-size:.86rem;line-height:1.4;display:block}
 .badge-inline{font-style:normal;background:var(--blue);color:#fff;font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:4px}
@@ -197,11 +198,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       <span>Smart Web Tools</span>
     </a>
     <div class="links" id="links">
-      <a href="#home"><span class="ti">🏠</span><span data-i="nav_home"></span></a>
-      <a href="#siti"><span class="ti">🧰</span><span data-i="nav_sites"></span></a>
-      <a href="#idea"><span class="ti">💡</span><span data-i="nav_idea"></span></a>
-      <a href="#chi-siamo"><span class="ti">👤</span><span data-i="nav_about"></span></a>
-      <a href="#assistenza"><span class="ti">🛟</span><span data-i="nav_help"></span></a>
+      <a href="#home"><span data-i="nav_home"></span></a>
+      <a href="#siti"><span data-i="nav_sites"></span></a>
+      <a href="#idea"><span data-i="nav_idea"></span></a>
+      <a href="#chi-siamo"><span data-i="nav_about"></span></a>
+      <a href="#assistenza"><span data-i="nav_help"></span></a>
     </div>
     <select class="lang" id="lang" aria-label="Lingua / Language">
       <option value="it">🇮🇹 IT</option>
@@ -223,9 +224,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       <p class="sub" data-i="home_sub"></p>
     </div>
     <div class="mini-grid">
-      <a class="mini" href="/outfitday/"><span class="mi" style="background:#1a4fd633">👕</span><span><b>OutfitDay</b><small data-i="od_desc"></small></span></a>
-      <a class="mini" href="/easystudy/"><span class="mi" style="background:#f2801a33">📙</span><span><b>EasyStudy <em class="badge-inline" data-i="new"></em></b><small data-i="es_desc"></small></span></a>
-      <a class="mini" href="/easyboard/"><span class="mi" style="background:#1a4fd633">🧑‍🏫</span><span><b>Easyboard</b><small data-i="eb_desc"></small></span></a>
+      <a class="mini" href="/outfitday/"><span class="mi"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6cff'/%3E%3Cstop offset='1' stop-color='%233d8bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpolygon points='36,22 43,26 50,28 57,26 64,22 86,34 78,48 68,43 68,80 32,80 32,43 22,48 14,34' fill='%23fff' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" alt="OutfitDay" width="100%" height="100%"></span><span><b>OutfitDay</b><small data-i="od_desc"></small></span></a>
+      <a class="mini" href="/easystudy/"><span class="mi"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='17' y='49' width='40' height='11' rx='3' fill='%23ffe9d6'/%3E%3Cpath d='M20 52h34M20 56h34' stroke='%23f3c9a6' stroke-width='1.5'/%3E%3Crect x='12' y='4' width='44' height='50' rx='6' fill='%23f97316'/%3E%3Crect x='12' y='4' width='10' height='50' rx='5' fill='%23c2410c'/%3E%3Ctext x='39' y='41' font-family='Segoe UI,Arial,sans-serif' font-size='31' font-weight='900' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" alt="EasyStudy" width="100%" height="100%"></span><span><b>EasyStudy <em class="badge-inline" data-i="new"></em></b><small data-i="es_desc"></small></span></a>
+      <a class="mini" href="/easyboard/"><span class="mi"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNTYzZWIiLz48cmVjdCB4PSI5IiB5PSIxMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjM0IiByeD0iNCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGgxOHY0LjVIMjkuNXY0aDExdjQuNWgtMTF2NEg0MnY0LjVIMjR6IiBmaWxsPSIjMjU2M2ViIi8+PHBhdGggZD0iTTIwIDUybDUtN000NCA1MmwtNS03IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Easyboard" width="100%" height="100%"></span><span><b>Easyboard</b><small data-i="eb_desc"></small></span></a>
     </div>
     <div class="values">
       <div><span>🆓</span><b data-i="v1_t"></b><small data-i="v1_d"></small></div>
@@ -252,7 +253,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
     <p class="sub" data-i="sites_sub"></p>
     <div class="grid">
       <div class="card">
-        <div class="ic" style="background:#1a4fd633">👕</div>
+        <div class="ic"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6cff'/%3E%3Cstop offset='1' stop-color='%233d8bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpolygon points='36,22 43,26 50,28 57,26 64,22 86,34 78,48 68,43 68,80 32,80 32,43 22,48 14,34' fill='%23fff' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" alt="OutfitDay" width="100%" height="100%"></div>
         <h3>OutfitDay</h3>
         <p class="desc" data-i="od_desc"></p>
         <ul><li data-i="od_1"></li><li data-i="od_2"></li><li data-i="od_3"></li><li data-i="od_4"></li></ul>
@@ -260,17 +261,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
       </div>
       <div class="card">
         <span class="badge" data-i="new"></span>
-        <div class="ic" style="background:#f2801a33">📙</div>
+        <div class="ic"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='17' y='49' width='40' height='11' rx='3' fill='%23ffe9d6'/%3E%3Cpath d='M20 52h34M20 56h34' stroke='%23f3c9a6' stroke-width='1.5'/%3E%3Crect x='12' y='4' width='44' height='50' rx='6' fill='%23f97316'/%3E%3Crect x='12' y='4' width='10' height='50' rx='5' fill='%23c2410c'/%3E%3Ctext x='39' y='41' font-family='Segoe UI,Arial,sans-serif' font-size='31' font-weight='900' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" alt="EasyStudy" width="100%" height="100%"></div>
         <h3>EasyStudy</h3>
         <p class="desc" data-i="es_desc"></p>
-        <ul><li data-i="es_1"></li><li data-i="es_2"></li><li data-i="es_3"></li><li data-i="es_4"></li><li data-i="es_5"></li></ul>
+        <ul><li data-i="es_1"></li><li data-i="es_2"></li><li data-i="es_3"></li><li data-i="es_4"></li><li data-i="es_5"></li><li data-i="es_6"></li><li data-i="es_7"></li></ul>
         <a class="btn" href="/easystudy/" data-i="open"></a>
       </div>
       <div class="card">
-        <div class="ic" style="background:#1a4fd633">🧑‍🏫</div>
+        <div class="ic"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNTYzZWIiLz48cmVjdCB4PSI5IiB5PSIxMSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjM0IiByeD0iNCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGgxOHY0LjVIMjkuNXY0aDExdjQuNWgtMTF2NEg0MnY0LjVIMjR6IiBmaWxsPSIjMjU2M2ViIi8+PHBhdGggZD0iTTIwIDUybDUtN000NCA1MmwtNS03IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" alt="Easyboard" width="100%" height="100%"></div>
         <h3>Easyboard</h3>
         <p class="desc" data-i="eb_desc"></p>
-        <ul><li data-i="eb_1"></li><li data-i="eb_2"></li><li data-i="eb_3"></li><li data-i="eb_4"></li><li data-i="eb_5"></li></ul>
+        <ul><li data-i="eb_1"></li><li data-i="eb_2"></li><li data-i="eb_3"></li><li data-i="eb_4"></li><li data-i="eb_5"></li><li data-i="eb_6"></li></ul>
         <a class="btn" href="/easyboard/" data-i="open"></a>
       </div>
     </div>
@@ -365,9 +366,9 @@ open:"Apri",new:"Nuovo",
 od_desc:"Il tuo armadio digitale che ogni giorno ti propone l'outfit adatto al meteo.",
 od_1:"Carica le foto dei tuoi vestiti",od_2:"Outfit del giorno adatto al meteo",od_3:"Dati protetti con crittografia",od_4:"Disponibile anche come skill Alexa",
 es_desc:"Prendi appunti e organizza lo studio in modo semplice.",
-es_1:"Cartelle per materia create in automatico dal titolo",es_2:"Ricerca veloce in tutti gli appunti",es_3:"Disegna ed evidenzia sopra il testo",es_4:"Correzione ortografica e dettatura vocale",es_5:"Modalità esame per ripassare e metterti alla prova",
+es_6:"Study: timer Pomodoro con una foresta di alberi virtuali, pause programmate e fino a tre appunti o libri aperti affiancati",es_7:"Libri: carica i tuoi libri in PDF, sfogliali a schermo intero e prendi appunti di lato o scrivi direttamente sulle pagine",es_1:"Cartelle per materia create in automatico dal titolo",es_2:"Ricerca veloce in tutti gli appunti",es_3:"Disegna ed evidenzia sopra il testo",es_4:"Correzione ortografica e dettatura vocale",es_5:"Modalità esame per ripassare e metterti alla prova",
 eb_desc:"Una lavagna digitale per disegnare, scrivere e spiegare.",
-eb_1:"Lavagna infinita",eb_2:"Disegna e scrivi liberamente",eb_3:"Salva e riapri le tue lavagne",eb_4:"Funziona anche offline",eb_5:"Lavagna musicale con il pentagramma",social_title:"Social",social_sub:"Seguici su Instagram per novità e aggiornamenti sui nostri siti.",
+eb_6:"Lavagna musicale avanzata: terzine, accordi, testo sotto le note, più strumenti, trasporto, metronomo ed esportazione MusicXML",eb_1:"Lavagna infinita",eb_2:"Disegna e scrivi liberamente",eb_3:"Salva e riapri le tue lavagne",eb_4:"Funziona anche offline",eb_5:"Lavagna musicale con il pentagramma",social_title:"Social",social_sub:"Seguici su Instagram per novità e aggiornamenti sui nostri siti.",
 idea_title:"Proponi un'idea",idea_sub:"Hai un'idea per un nuovo strumento o per migliorarne uno esistente? Raccontacela: la prossima novità potrebbe nascere da te.",
 f_name:"Il tuo nome",optional:"(facoltativo)",f_title:"Titolo dell'idea",f_desc:"Descrivi la tua idea",f_use:"Come si potrebbe usare nella vita di tutti i giorni?",send_idea:"Invia la proposta",
 about_title:"Chi siamo",
@@ -397,9 +398,9 @@ open:"Open",new:"New",
 od_desc:"Your digital wardrobe that suggests a weather-appropriate outfit every day.",
 od_1:"Upload photos of your clothes",od_2:"Outfit of the day based on the weather",od_3:"Data protected with encryption",od_4:"Also available as an Alexa skill",
 es_desc:"Take notes and organise your studies the easy way.",
-es_1:"Subject folders created automatically from the title",es_2:"Fast search across all your notes",es_3:"Draw and highlight over your text",es_4:"Spell check and voice dictation",es_5:"Exam mode to revise and test yourself",
+es_6:"Study: Pomodoro timer with a forest of virtual trees, scheduled breaks and up to three notes or books open side by side",es_7:"Books: upload your PDF books, read them full screen and take notes alongside or write right on the pages",es_1:"Subject folders created automatically from the title",es_2:"Fast search across all your notes",es_3:"Draw and highlight over your text",es_4:"Spell check and voice dictation",es_5:"Exam mode to revise and test yourself",
 eb_desc:"A digital whiteboard to draw, write and explain.",
-eb_1:"Infinite whiteboard",eb_2:"Draw and write freely",eb_3:"Save and reopen your boards",eb_4:"Works offline too",eb_5:"Music whiteboard with staff lines",social_title:"Social",social_sub:"Follow us on Instagram for news and updates about our sites.",
+eb_6:"Advanced music whiteboard: triplets, chords, lyrics under the notes, multiple instruments, transpose, metronome and MusicXML export",eb_1:"Infinite whiteboard",eb_2:"Draw and write freely",eb_3:"Save and reopen your boards",eb_4:"Works offline too",eb_5:"Music whiteboard with staff lines",social_title:"Social",social_sub:"Follow us on Instagram for news and updates about our sites.",
 idea_title:"Suggest an idea",idea_sub:"Do you have an idea for a new tool, or to improve an existing one? Tell us: our next feature could come from you.",
 f_name:"Your name",optional:"(optional)",f_title:"Idea title",f_desc:"Describe your idea",f_use:"How could it be used in everyday life?",send_idea:"Send your idea",
 about_title:"About us",
@@ -429,9 +430,9 @@ open:"Abrir",new:"Nuevo",
 od_desc:"Tu armario digital que cada día te propone el outfit adecuado al tiempo.",
 od_1:"Sube las fotos de tu ropa",od_2:"Outfit del día según el tiempo",od_3:"Datos protegidos con cifrado",od_4:"Disponible también como skill de Alexa",
 es_desc:"Toma apuntes y organiza el estudio de forma sencilla.",
-es_1:"Carpetas por asignatura creadas automáticamente a partir del título",es_2:"Búsqueda rápida en todos los apuntes",es_3:"Dibuja y subraya sobre el texto",es_4:"Corrección ortográfica y dictado por voz",es_5:"Modo examen para repasar y ponerte a prueba",
+es_6:"Study: temporizador Pomodoro con un bosque de árboles virtuales, pausas programadas y hasta tres apuntes o libros abiertos uno al lado del otro",es_7:"Libros: sube tus libros en PDF, léelos a pantalla completa y toma apuntes al lado o escribe directamente en las páginas",es_1:"Carpetas por asignatura creadas automáticamente a partir del título",es_2:"Búsqueda rápida en todos los apuntes",es_3:"Dibuja y subraya sobre el texto",es_4:"Corrección ortográfica y dictado por voz",es_5:"Modo examen para repasar y ponerte a prueba",
 eb_desc:"Una pizarra digital para dibujar, escribir y explicar.",
-eb_1:"Pizarra infinita",eb_2:"Dibuja y escribe libremente",eb_3:"Guarda y vuelve a abrir tus pizarras",eb_4:"Funciona también sin conexión",eb_5:"Pizarra musical con pentagrama",social_title:"Redes sociales",social_sub:"Síguenos en Instagram para novedades y actualizaciones de nuestros sitios.",
+eb_6:"Pizarra musical avanzada: tresillos, acordes, letra bajo las notas, varios instrumentos, transposición, metrónomo y exportación MusicXML",eb_1:"Pizarra infinita",eb_2:"Dibuja y escribe libremente",eb_3:"Guarda y vuelve a abrir tus pizarras",eb_4:"Funciona también sin conexión",eb_5:"Pizarra musical con pentagrama",social_title:"Redes sociales",social_sub:"Síguenos en Instagram para novedades y actualizaciones de nuestros sitios.",
 idea_title:"Propón una idea",idea_sub:"¿Tienes una idea para una nueva herramienta o para mejorar una existente? Cuéntanosla: la próxima novedad podría nacer de ti.",
 f_name:"Tu nombre",optional:"(opcional)",f_title:"Título de la idea",f_desc:"Describe tu idea",f_use:"¿Cómo se podría usar en el día a día?",send_idea:"Enviar la propuesta",
 about_title:"Quiénes somos",
@@ -461,9 +462,9 @@ open:"Ouvrir",new:"Nouveau",
 od_desc:"Ta garde-robe numérique qui te propose chaque jour une tenue adaptée à la météo.",
 od_1:"Ajoute les photos de tes vêtements",od_2:"Tenue du jour adaptée à la météo",od_3:"Données protégées par chiffrement",od_4:"Disponible aussi en skill Alexa",
 es_desc:"Prends des notes et organise tes études simplement.",
-es_1:"Dossiers par matière créés automatiquement à partir du titre",es_2:"Recherche rapide dans toutes tes notes",es_3:"Dessine et surligne sur le texte",es_4:"Correction orthographique et dictée vocale",es_5:"Mode examen pour réviser et te tester",
+es_6:"Study : minuteur Pomodoro avec une forêt d'arbres virtuels, pauses programmées et jusqu'à trois notes ou livres ouverts côte à côte",es_7:"Livres : importe tes livres en PDF, lis-les en plein écran et prends des notes à côté ou écris directement sur les pages",es_1:"Dossiers par matière créés automatiquement à partir du titre",es_2:"Recherche rapide dans toutes tes notes",es_3:"Dessine et surligne sur le texte",es_4:"Correction orthographique et dictée vocale",es_5:"Mode examen pour réviser et te tester",
 eb_desc:"Un tableau numérique pour dessiner, écrire et expliquer.",
-eb_1:"Tableau infini",eb_2:"Dessine et écris librement",eb_3:"Enregistre et rouvre tes tableaux",eb_4:"Fonctionne aussi hors ligne",eb_5:"Tableau musical avec portée",social_title:"Réseaux sociaux",social_sub:"Suis-nous sur Instagram pour les nouveautés et mises à jour de nos sites.",
+eb_6:"Tableau musical avancé : triolets, accords, paroles sous les notes, plusieurs instruments, transposition, métronome et export MusicXML",eb_1:"Tableau infini",eb_2:"Dessine et écris librement",eb_3:"Enregistre et rouvre tes tableaux",eb_4:"Fonctionne aussi hors ligne",eb_5:"Tableau musical avec portée",social_title:"Réseaux sociaux",social_sub:"Suis-nous sur Instagram pour les nouveautés et mises à jour de nos sites.",
 idea_title:"Proposer une idée",idea_sub:"Tu as une idée pour un nouvel outil ou pour en améliorer un existant ? Raconte-la-nous : la prochaine nouveauté pourrait venir de toi.",
 f_name:"Ton prénom",optional:"(facultatif)",f_title:"Titre de l'idée",f_desc:"Décris ton idée",f_use:"Comment pourrait-on l'utiliser au quotidien ?",send_idea:"Envoyer la proposition",
 about_title:"Qui sommes-nous",
@@ -493,9 +494,9 @@ open:"Öffnen",new:"Neu",
 od_desc:"Dein digitaler Kleiderschrank, der dir jeden Tag ein wetterpassendes Outfit vorschlägt.",
 od_1:"Lade Fotos deiner Kleidung hoch",od_2:"Outfit des Tages passend zum Wetter",od_3:"Daten durch Verschlüsselung geschützt",od_4:"Auch als Alexa-Skill verfügbar",
 es_desc:"Mach Notizen und organisiere dein Lernen ganz einfach.",
-es_1:"Fächerordner werden automatisch aus dem Titel erstellt",es_2:"Schnelle Suche in allen Notizen",es_3:"Über dem Text zeichnen und markieren",es_4:"Rechtschreibprüfung und Spracheingabe",es_5:"Prüfungsmodus zum Wiederholen und Selbsttest",
+es_6:"Study: Pomodoro-Timer mit einem Wald aus virtuellen Bäumen, geplanten Pausen und bis zu drei Notizen oder Büchern nebeneinander",es_7:"Bücher: lade deine PDF-Bücher hoch, lies sie im Vollbild und mach Notizen daneben oder schreib direkt auf die Seiten",es_1:"Fächerordner werden automatisch aus dem Titel erstellt",es_2:"Schnelle Suche in allen Notizen",es_3:"Über dem Text zeichnen und markieren",es_4:"Rechtschreibprüfung und Spracheingabe",es_5:"Prüfungsmodus zum Wiederholen und Selbsttest",
 eb_desc:"Eine digitale Tafel zum Zeichnen, Schreiben und Erklären.",
-eb_1:"Unendliche Tafel",eb_2:"Frei zeichnen und schreiben",eb_3:"Tafeln speichern und wieder öffnen",eb_4:"Funktioniert auch offline",eb_5:"Musiktafel mit Notenlinien",social_title:"Social Media",social_sub:"Folge uns auf Instagram für Neuigkeiten und Updates zu unseren Seiten.",
+eb_6:"Erweiterte Musiktafel: Triolen, Akkorde, Liedtext unter den Noten, mehrere Instrumente, Transponieren, Metronom und MusicXML-Export",eb_1:"Unendliche Tafel",eb_2:"Frei zeichnen und schreiben",eb_3:"Tafeln speichern und wieder öffnen",eb_4:"Funktioniert auch offline",eb_5:"Musiktafel mit Notenlinien",social_title:"Social Media",social_sub:"Folge uns auf Instagram für Neuigkeiten und Updates zu unseren Seiten.",
 idea_title:"Idee vorschlagen",idea_sub:"Hast du eine Idee für ein neues Tool oder zur Verbesserung eines bestehenden? Erzähl sie uns: Die nächste Neuheit könnte von dir kommen.",
 f_name:"Dein Name",optional:"(optional)",f_title:"Titel der Idee",f_desc:"Beschreibe deine Idee",f_use:"Wie könnte man sie im Alltag nutzen?",send_idea:"Vorschlag senden",
 about_title:"Über uns",
