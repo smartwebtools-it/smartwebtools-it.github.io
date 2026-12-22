@@ -484,7 +484,7 @@ async function relay(s){
  $("prM").textContent=T("wRel");prog(0,s.total);let base=0;
  try{for(let i=0;i<s.its.length;i++){const it=s.its[i],iv=crypto.getRandomValues(new Uint8Array(12));
    const enc=new Blob([await crypto.subtle.encrypt({name:"AES-GCM",iv},s.key,await it.b.arrayBuffer())]);
-   const u=await s.peer.ch.ask("upload-url",{action:"create-upload",fileName:"file.bin"});if(s.over)return;if(!u?.uploadUrl)throw 0;
+   const u=await s.peer.ch.ask("upload-url",{action:"create-upload",fileName:"file.bin",size:enc.size});if(s.over)return;if(!u?.uploadUrl)throw 0;
    await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open("PUT",u.uploadUrl);x.setRequestHeader("Content-Type","application/octet-stream");x.upload.onprogress=e=>{if(s.over)x.abort();else prog(base+e.loaded,s.total)};x.onload=()=>x.status<300?ok():no();x.onerror=x.onabort=no;x.send(enc)});
    if(s.over)return;
    const g=await s.peer.ch.ask("download-url",{action:"get-download-url",key:u.key});if(!g?.downloadUrl)throw 0;
