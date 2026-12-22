@@ -1,620 +1,622 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Easy Transfer – Trasferisci file e testo tra dispositivi | Smart Web Tools</title>
-<meta name="description" content="Easy Transfer: trasferisci file, foto e testo tra telefono e computer sulla stessa rete, oppure con un link temporaneo valido 3 minuti. Gratis, senza registrazione e senza installare app.">
-<meta name="keywords" content="trasferire file, inviare file telefono computer, condividere file, Easy Transfer, Smart Web Tools">
-<meta name="author" content="Matteo Altamura">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0d1117">
-<link rel="canonical" href="https://smartwebtools.dev/EasyTransfer/"><link rel="alternate" hreflang="it" href="https://smartwebtools.dev/EasyTransfer/?lang=it"><link rel="alternate" hreflang="fr" href="https://smartwebtools.dev/EasyTransfer/?lang=fr"><link rel="alternate" hreflang="de" href="https://smartwebtools.dev/EasyTransfer/?lang=de"><link rel="alternate" hreflang="es" href="https://smartwebtools.dev/EasyTransfer/?lang=es"><link rel="alternate" hreflang="x-default" href="https://smartwebtools.dev/EasyTransfer/">
-<link rel="icon" type="image/svg+xml" href="logo.svg">
-<link rel="apple-touch-icon" href="logo.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101512">
+<meta name="description" content="Easy Transfer: trasferisci testo, file e immagini tra dispositivi in modo semplice, senza registrazione.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Smart Web Tools">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Easy Transfer – Trasferisci file e testo tra dispositivi">
-<meta property="og:description" content="Invia file, foto e testo tra telefono e computer sulla stessa rete, oppure con un link temporaneo valido 3 minuti. Gratis e senza registrazione.">
-<meta property="og:url" content="https://smartwebtools.dev/EasyTransfer/">
-<meta property="og:image" content="https://smartwebtools.dev/EasyTransfer/logo.svg">
+<meta property="og:title" content="Easy Transfer">
+<meta property="og:description" content="Trasferisci testo, file e immagini tra dispositivi, senza registrazione.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Easy Transfer – Trasferisci file e testo tra dispositivi">
-<meta name="twitter:description" content="Invia file, foto e testo tra telefono e computer, gratis e senza registrazione.">
-<meta name="twitter:image" content="https://smartwebtools.dev/EasyTransfer/logo.svg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Easy Transfer","url":"https://smartwebtools.dev/EasyTransfer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["it","fr","de","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Smart Web Tools","url":"https://smartwebtools.dev/"}}
-</script>
+<meta name="twitter:title" content="Easy Transfer">
+<meta name="twitter:description" content="Trasferisci testo, file e immagini tra dispositivi, senza registrazione.">
+<title>Easy Transfer — Trasferimenti semplici</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101512'/%3E%3Cpath d='M10 23h34l-8-8m8 8-8 8M54 41H20l8-8m-8 8 8 8' fill='none' stroke='%2378e08f' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <style>
-:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2128;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--blue:#1f6feb;--blue2:#388bfd;--green:#238636;--green2:#2ea043;--red:#f85149;--radius:14px}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-a{color:var(--blue2)}
-.topbar{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-.logo{width:38px;height:38px;flex:none;border-radius:9px}
-.topbar .brand{font-weight:700;font-size:1.1rem;color:var(--text);text-decoration:none}
-.topbar .brand small{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
-.topbar .spacer{flex:1}
-.topbar .home{color:var(--muted);text-decoration:none;font-size:.92rem}
-.topbar .home:hover{color:var(--text)}
-.langbadge{border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--muted);font-size:.8rem;text-transform:uppercase}
-main{max-width:880px;margin:0 auto;padding:28px 16px 64px}
-.welcome{text-align:center;padding:26px 0 8px}
-.welcome .logo{width:84px;height:84px;border-radius:20px}
-.welcome h1{font-size:2.3rem;margin:16px 0 6px;letter-spacing:-.02em}
-.welcome p{color:var(--muted);max-width:560px;margin:0 auto;font-size:1.05rem}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;text-align:left}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:16px 0}
-.cards .card{margin:0}
-.card h2,.card h3{margin:0 0 8px}
-.card p{color:var(--muted);margin:0 0 16px}
-.card .icon{font-size:1.9rem;line-height:1;margin-bottom:12px}
-button{font:inherit;font-weight:600;border:1px solid transparent;border-radius:8px;padding:12px 20px;cursor:pointer;background:var(--blue);color:#fff;width:100%}
-button:hover{background:var(--blue2)}
-button.green{background:var(--green)}button.green:hover{background:var(--green2)}
-button.ghost{background:var(--panel2);border-color:var(--border);color:var(--text)}
-button.ghost:hover{border-color:var(--muted);background:var(--panel2)}
-button.small{width:auto;padding:8px 14px;font-size:.92rem}
-button:disabled{opacity:.5;cursor:default}
-.back{background:none;border:0;color:var(--blue2);width:auto;padding:6px 0;font-weight:400}
-.back:hover{background:none;text-decoration:underline}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.tabs button{flex:1;background:var(--panel2);border-color:var(--border);color:var(--muted)}
-.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.drop{border:2px dashed var(--border);border-radius:var(--radius);padding:34px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--bg)}
-.drop:hover,.drop.over{border-color:var(--blue2);color:var(--text)}
-.drop .icon{font-size:2.2rem;display:block;margin-bottom:8px}
-textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:13px;font:inherit}
-textarea{min-height:150px;resize:vertical}
-textarea:focus,input:focus{outline:2px solid var(--blue);outline-offset:1px}
-.hidden{display:none!important}
-.fileitem,.device,.recvitem{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0;text-align:left}
-.fileitem .meta,.recvitem .meta{flex:1;min-width:0;word-break:break-all}
-.fileitem .meta small,.recvitem .meta small,.device small{display:block;color:var(--muted)}
-.device{width:100%;color:var(--text);font-weight:600}
-.device:hover{border-color:var(--blue2);background:var(--panel2)}
-.device .dot{width:11px;height:11px;border-radius:50%;background:var(--green2);flex:none}
-.device .meta{flex:1}
-.remove{background:none;border:0;color:var(--red);width:auto;padding:6px;font-size:1.05rem}
-.remove:hover{background:none}
-#transferBtn{font-size:1.12rem;padding:16px;margin-top:16px}
-#status,#recvStatus{font-weight:600;margin:14px 0 0;min-height:1.4em}
-#status.err,#recvStatus.err{color:var(--red)}#status.ok,#recvStatus.ok{color:var(--green2)}
-progress{width:100%;height:18px;margin:10px 0 2px;accent-color:var(--blue)}
-.pct{font-weight:700;font-size:1.05rem;text-align:right;margin:0 0 6px}
-.conn{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem;margin-top:14px}
-.conn .dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
-.conn.on .dot{background:var(--green2)}
-.morewrap{border-top:1px solid var(--border);margin-top:20px;padding-top:18px}
-.linkrow{display:flex;gap:8px;margin:12px 0}.linkrow input{flex:1;min-width:0}.linkrow button{width:auto;flex:none}
-#qr{background:#fff;border-radius:12px;padding:14px;width:fit-content;margin:14px auto}
-#qr svg{display:block;width:220px;height:220px;max-width:70vw}
-.count{text-align:center;font-weight:700;font-size:1.1rem}
-.recvtext{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin:10px 0}
-.rowbtns{display:flex;gap:8px;flex-wrap:wrap}.rowbtns button{flex:1}
-footer{color:var(--muted);text-align:center;font-size:.9rem;padding:10px 16px 40px}
-@media(max-width:640px){.cards{grid-template-columns:1fr}.welcome h1{font-size:1.9rem}main{padding:18px 12px 48px}.card{padding:18px}.topbar{padding:10px 14px}button{padding:14px 16px}}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.langsel{appearance:none;background-color:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 28px 7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}.screen{animation:screenIn .18s ease-out}@keyframes screenIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.welcome-actions{max-width:440px;margin:28px auto 4px}.welcome-actions button{width:100%;font-size:1.08rem;padding:15px}.home-head{text-align:center;margin:14px 0 22px}.home-head h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 8px;letter-spacing:-.02em}.home-head p{color:var(--muted);margin:0}.cards{align-items:stretch}.card{min-width:0}.device{min-width:0}.device .meta{min-width:0;overflow-wrap:anywhere}.linkrow{flex-wrap:wrap}.linkrow input{flex:1 1 230px}.linkrow button{flex:0 1 auto}.rowbtns button{flex:1 1 150px}.recvitem img,.recvitem video{max-width:100%;height:auto}@media(max-width:640px){.topbar{gap:8px;padding:12px 14px}.brand{font-size:1rem;white-space:nowrap}.brand small{display:none}.langsel{padding:6px 24px 6px 10px}.home{font-size:.92rem}.welcome{padding:8px 0 20px}.welcome .logo{width:84px;height:84px}.welcome p{font-size:1.02rem}.linkrow button{width:100%}.rowbtns button{flex-basis:120px}}@media(prefers-reduced-motion:reduce){.screen{animation:none}}.home-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}.home-actions button{width:auto;flex:1 1 140px;max-width:270px;padding:17px 20px;font-size:1.18rem;font-weight:800;border-radius:14px}.home-actions button.receive{background:var(--blue);border:2px solid var(--blue2)}.card:has(#connWelcome){border-color:var(--blue2);box-shadow:0 0 0 1px var(--blue2)}.card.highlight{outline:3px solid var(--blue2);outline-offset:3px}html.et-returning #welcome{display:none!important}html.et-returning #home{display:block!important}</style><script>try{if(localStorage.getItem('easytransfer-welcomed')==='1')document.documentElement.classList.add('et-returning');}catch(e){}</script>
+:root{color-scheme:dark;--bg:#101512;--panel:#171f1a;--panel2:#1d2821;--line:#2c3a30;--text:#f1f7f2;--muted:#a9b8ad;--green:#78e08f;--green2:#49c96a;--danger:#ff7777;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#23412c 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a5f2b4;outline-offset:3px}a{color:var(--green)}.shell{width:min(760px,100%);margin:0 auto;padding:24px 18px 48px}.topbar{display:flex;align-items:center;gap:12px;margin:2px 0 28px}.brandmark{width:42px;height:42px;flex:none}.brand{font-weight:750;letter-spacing:-.04em;font-size:1.28rem}.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:500;letter-spacing:.02em}.screen{display:none;animation:appear .18s ease}.screen.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}h1{font-size:clamp(1.7rem,5vw,2.25rem);line-height:1.15;letter-spacing:-.045em;margin:0 0 10px}h2{font-size:1.25rem;letter-spacing:-.025em;margin:0 0 8px}p{color:var(--muted);margin:0 0 18px}.card{background:linear-gradient(145deg,#1b261f,#151d18);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:14px 0}.welcome{text-align:center;padding:42px 25px}.welcome .brandmark{width:76px;height:76px;margin:0 auto 18px}.welcome h1{font-size:2.4rem}.welcome p{max-width:430px;margin:0 auto 25px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:14px;padding:13px 18px;font-weight:650;transition:.15s;min-height:48px}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.primary{background:var(--green);border-color:var(--green);color:#102015}.btn.secondary{background:transparent}.btn.danger{border-color:#713b3b;color:#ffaaaa}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.big{width:100%;min-height:86px;font-size:1.18rem;display:flex;align-items:center;justify-content:center;gap:13px}.btnrow{display:flex;gap:10px;flex-wrap:wrap}.btnrow>.btn{flex:1}.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.choice{min-height:112px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}.choice .ico{font-size:1.8rem}.field{width:100%;border:1px solid var(--line);border-radius:13px;background:#0f1511;color:var(--text);padding:14px}.field::placeholder{color:#829187}textarea.field{min-height:180px;resize:vertical}.field-label{display:block;font-weight:650;margin:15px 0 8px}.muted{color:var(--muted)}.tiny{font-size:.85rem}.hidden{display:none!important}.back{background:none;border:0;color:var(--muted);padding:6px 0;margin:0 0 14px}.back:hover{color:var(--text)}.status{border:1px solid var(--line);background:#121a15;border-radius:13px;padding:12px 14px;color:var(--muted);margin:14px 0}.status.good{border-color:#396d47;color:#b9f4c5}.status.bad{border-color:#754141;color:#ffb5b5}.device-list{display:grid;gap:10px;margin:16px 0}.device{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#131b16}.device .device-icon{font-size:1.6rem;width:38px;text-align:center}.device .device-info{flex:1;min-width:0}.device .device-info strong{display:block;overflow-wrap:anywhere}.device .device-info span{font-size:.83rem;color:var(--muted)}.device .btn{padding:9px 13px;min-height:40px}.details{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}.details summary{cursor:pointer;color:var(--muted);font-weight:600}.dropzone{border:1px dashed #536b59;border-radius:16px;padding:24px;text-align:center;background:#111a14}.dropzone.drag{border-color:var(--green);background:#1b3021}.preview{max-width:100%;max-height:260px;object-fit:contain;border-radius:13px;display:block;margin:14px auto}.filemeta{padding:12px;border-radius:12px;background:#101712;color:var(--muted);overflow-wrap:anywhere}.progress-wrap{margin:22px 0}.progress-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.progress{height:12px;border-radius:20px;background:#0b100d;overflow:hidden;border:1px solid var(--line)}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),#a6efb3);transition:width .12s}.qr{display:block;width:220px;height:220px;margin:16px auto;background:#fff;padding:10px;border-radius:12px}.countdown{font-size:2.5rem;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.04em;color:var(--green);text-align:center}.linkbox{display:flex;gap:8px}.linkbox input{min-width:0;flex:1}.content-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#101712;border:1px solid var(--line);border-radius:13px;padding:15px;max-height:300px;overflow:auto}.footer{margin-top:34px;text-align:center;color:#728176;font-size:.8rem}.inline-icon{font-size:1.3rem}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:#24372a;color:#bdf2c7;padding:5px 10px;font-size:.8rem}.incoming{border-color:#4b8156}.center{text-align:center}.spacer{height:8px}
+@media(max-width:520px){.shell{padding:17px 14px 36px}.card{padding:18px;border-radius:18px}.home-actions{gap:10px}.btn.big{min-height:82px;padding:10px}.choice-grid{gap:8px}.choice{min-height:100px;padding:9px 5px}.linkbox{flex-direction:column}.linkbox .btn{width:100%}.device{flex-wrap:wrap}.device .device-info{flex-basis:calc(100% - 60px)}.device>.btn{margin-left:50px}.welcome{padding:35px 18px}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
+<main class="shell">
 <header class="topbar">
-<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Easy Transfer"><rect width="64" height="64" rx="14" fill="#1f6feb"/><path d="M14 24h28M36 16l8 8-8 8M50 42H22M28 34l-8 8 8 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<a class="brand" href="./">Easy Transfer<small>Smart Web Tools</small></a>
-<div class="spacer"></div>
-<label><span class="sr-only">Lingua / Language</span><select id="langSelect" class="langsel" aria-label="Lingua / Language"><option value="it">IT</option><option value="fr">FR</option><option value="de">DE</option><option value="es">ES</option></select></label>
-<a class="home" href="https://smartwebtools.dev/" data-i18n="home">Home</a>
+<svg class="brandmark" viewBox="0 0 64 64" role="img" aria-label="Easy Transfer"><path d="M7 22h42l-9-9m9 9-9 9M57 42H15l9-9m-9 9 9 9" fill="none" stroke="#78e08f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="brand">Easy Transfer<small>Smart Web Tools</small></div>
 </header>
-<main>
+
 <section id="welcome" class="screen">
-<div class="welcome">
-<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Easy Transfer"><rect width="64" height="64" rx="14" fill="#1f6feb"/><path d="M14 24h28M36 16l8 8-8 8M50 42H22M28 34l-8 8 8 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="card welcome">
+<svg class="brandmark" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 22h42l-9-9m9 9-9 9M57 42H15l9-9m-9 9 9 9" fill="none" stroke="#78e08f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <h1>Easy Transfer</h1>
-<p data-i18n="welcomeSub">Trasferisci file, foto e testo tra telefono e computer. Gratis, senza registrazione e senza installare app.</p>
-</div>
-<div class="welcome-actions"><button id="welcomeBtn" class="green" data-i18n="start">Inizia</button></div></section><section id="home" class="screen hidden"><div class="home-head"><h2 data-i18n="homeTitle">Invia o ricevi</h2><p data-i18n="homeSub">Scegli cosa vuoi fare: la ricezione resta attiva in questa schermata.</p><div class="home-actions"><button id="homeSendBtn" class="green" type="button">📤 <span data-i18n="sendTitle">Invia</span></button><button id="homeRecvBtn" class="receive" type="button">📥 <span data-i18n="recvTitle">Ricevi</span></button></div></div><div class="cards">
-<div class="card">
-<div class="icon">📤</div>
-<h2 data-i18n="sendTitle">Invia</h2>
-<p data-i18n="sendDesc">Scegli uno o più file, oppure scrivi un testo, e inviali a un dispositivo sulla stessa rete.</p>
-<button id="startBtn" class="green" data-i18n="sendTitle">Invia</button>
-</div>
-<div class="card">
-<div class="icon">📥</div>
-<h2 data-i18n="recvTitle">Ricevi</h2>
-<p><span data-i18n="recvDesc">Tieni aperta questa pagina: il tuo dispositivo è visibile come</span> <strong id="myNameWelcome"></strong>. <span data-i18n="recvDesc2">Ciò che ricevi comparirà qui sotto, pronto da scaricare o copiare.</span></p>
-<div class="conn" id="connWelcome"><span class="dot"></span><span data-i18n="connecting">Connessione in corso…</span></div>
-</div>
+<p data-i18n="welcomeText">Invia testo, file e immagini tra i tuoi dispositivi, senza registrazione.</p>
+<button id="startBtn" class="btn primary" data-i18n="start">Inizia</button>
 </div>
 </section>
-<section id="app" class="screen hidden">
-<button class="back" id="backBtn" data-i18n="back">← Indietro</button>
+
+<section id="home" class="screen">
+<h1 data-i18n="homeTitle">Invia o ricevi</h1>
+<p data-i18n="homeDesc">Scegli cosa vuoi fare. I dispositivi vicini compariranno automaticamente.</p>
+<div class="home-actions">
+<button id="goSend" class="btn primary big"><span class="inline-icon">↗</span><span data-i18n="send">Invia</span></button>
+<button id="goReceive" class="btn big"><span class="inline-icon">↙</span><span data-i18n="receive">Ricevi</span></button>
+</div>
+<div id="connectionStatus" class="status" role="status" aria-live="polite">Connessione in corso…</div>
+</section>
+
+<section id="send" class="screen">
+<button class="back" data-back="home">← <span data-i18n="back">Indietro</span></button>
+<h1 data-i18n="whatSend">Che cosa vuoi inviare?</h1>
+<p data-i18n="chooseType">Scegli il tipo di contenuto.</p>
+<div class="choice-grid">
+<button class="btn choice" data-kind="text"><span class="ico">✎</span><span data-i18n="text">Testo</span></button>
+<button class="btn choice" data-kind="file"><span class="ico">📄</span><span data-i18n="file">File</span></button>
+<button class="btn choice" data-kind="image"><span class="ico">▧</span><span data-i18n="image">Immagine</span></button>
+</div>
+<div id="textPanel" class="card hidden">
+<label class="field-label" for="textContent" data-i18n="writeText">Scrivi o incolla il testo</label>
+<textarea id="textContent" class="field" data-i18n-placeholder="textPlaceholder" placeholder="Scrivi qui il tuo testo…"></textarea>
+<div class="btnrow" style="margin-top:12px">
+<button id="cameraBtn" class="btn secondary">◎ <span data-i18n="scanText">Inquadra testo (OCR)</span></button>
+<button id="clearText" class="btn secondary" data-i18n="clear">Cancella</button>
+</div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden">
+<p id="ocrStatus" class="tiny" aria-live="polite"></p>
+</div>
+<div id="filePanel" class="card hidden">
+<label class="field-label" for="fileInput" data-i18n="chooseFile">Seleziona un file</label>
+<div id="fileDrop" class="dropzone"><p data-i18n="dropHint">Trascina qui un file oppure selezionalo dal dispositivo.</p><input id="fileInput" type="file" class="field" aria-label="Seleziona file"></div>
+<div id="fileMeta" class="filemeta hidden"></div>
+</div>
+<div id="imagePanel" class="card hidden">
+<label class="field-label" for="imageInput" data-i18n="chooseImage">Seleziona un'immagine</label>
+<input id="imageInput" type="file" accept="image/*" class="field">
+<img id="imagePreview" class="preview hidden" alt="Anteprima immagine">
+<div id="imageMeta" class="filemeta hidden"></div>
+</div>
+<div class="btnrow"><button id="transferBtn" class="btn primary hidden" data-i18n="transfer">Trasferisci</button></div>
+</section>
+
+<section id="devices" class="screen">
+<button class="back" data-back="send">← <span data-i18n="back">Indietro</span></button>
+<h1 data-i18n="chooseDevice">Scegli un dispositivo</h1>
+<p data-i18n="deviceDesc">I dispositivi con Easy Transfer aperto sulla tua rete appariranno qui.</p>
+<div id="peerStatus" class="status" role="status" aria-live="polite">Ricerca dispositivi…</div>
+<div id="deviceList" class="device-list"></div>
+<details class="details">
+<summary data-i18n="otherOptions">Altre opzioni</summary>
+<div class="spacer"></div>
+<p data-i18n="linkOptionDesc">Crea un link temporaneo da condividere con un altro dispositivo.</p>
+<button id="createLinkBtn" class="btn secondary" data-i18n="createLink">Crea link temporaneo</button>
+</details>
+</section>
+
+<section id="link" class="screen">
+<button class="back" data-back="devices">← <span data-i18n="back">Indietro</span></button>
+<h1 data-i18n="temporaryLink">Link temporaneo</h1>
+<p data-i18n="linkReady">Il link è pronto. Condividilo entro la scadenza.</p>
+<div class="card center">
+<div id="countdown" class="countdown" aria-live="off">3:00</div>
+<div class="tiny muted" data-i18n="expiresIn">Tempo rimanente</div>
+<div id="qrCode" class="qr" aria-label="QR code del link"></div>
+<div class="linkbox"><input id="shareUrl" class="field" readonly aria-label="Link temporaneo"><button id="copyLink" class="btn primary" data-i18n="copy">Copia</button></div>
+<p id="linkNotice" class="tiny" style="margin:15px 0 0" data-i18n="autoDelete">Dopo 3 minuti il link scade e il file viene cancellato automaticamente.</p>
+<div id="linkExpired" class="status bad hidden" role="status" data-i18n="expired">Link scaduto. Il file temporaneo non è più disponibile.</div>
+<button id="newLinkBtn" class="btn primary hidden" style="margin-top:12px" data-i18n="newLink">Crea un nuovo link</button>
+</div>
+</section>
+
+<section id="receive" class="screen">
+<button class="back" data-back="home">← <span data-i18n="back">Indietro</span></button>
+<h1 data-i18n="receiveTitle">Ricevi</h1>
+<p data-i18n="receiveDesc">Apri un link temporaneo oppure incollalo qui.</p>
+<div id="pasteLinkPanel" class="card">
+<label class="field-label" for="receiveUrl" data-i18n="pasteLink">Link temporaneo</label>
+<div class="linkbox"><input id="receiveUrl" class="field" type="url" data-i18n-placeholder="linkPlaceholder" placeholder="Incolla qui il link…"><button id="openLinkBtn" class="btn primary" data-i18n="open">Apri</button></div>
+</div>
+<div id="receivedContent" class="card hidden">
+<div id="receivedKind" class="pill"></div>
+<div id="receivedText" class="content-preview hidden"></div>
+<img id="receivedImage" class="preview hidden" alt="Immagine ricevuta">
+<div id="receivedFileMeta" class="filemeta hidden"></div>
+<div class="btnrow" style="margin-top:14px">
+<button id="copyReceived" class="btn primary hidden" data-i18n="copy">Copia</button>
+<button id="downloadReceived" class="btn primary hidden" data-i18n="download">Scarica</button>
+</div>
+</div>
+<div id="incomingRequest" class="card incoming hidden">
+<h2 data-i18n="incomingTitle">Richiesta di trasferimento</h2>
+<p id="incomingDescription"></p>
+<div class="btnrow"><button id="acceptBtn" class="btn primary" data-i18n="accept">Accetta</button><button id="rejectBtn" class="btn danger" data-i18n="reject">Rifiuta</button></div>
+</div>
+<div id="receiveStatus" class="status hidden" role="status" aria-live="polite"></div>
+</section>
+
+<section id="progress" class="screen">
+<h1 id="progressTitle" data-i18n="transferProgress">Trasferimento</h1>
+<p id="progressMessage" role="status" aria-live="polite">Preparazione…</p>
 <div class="card">
-<h2 data-i18n="appTitle">Cosa vuoi trasferire?</h2>
-<div class="tabs">
-<button id="tabFile" class="active" data-i18n="tabFile">📁 File</button>
-<button id="tabText" data-i18n="tabText">✏️ Testo</button>
+<div class="progress-wrap">
+<div class="progress-top"><strong id="progressLabel" data-i18n="progress">Avanzamento</strong><strong id="progressPercent">0%</strong></div>
+<div class="progress" role="progressbar" aria-label="Avanzamento trasferimento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div>
 </div>
-<div id="filePane">
-<div class="drop" id="drop" role="button" tabindex="0">
-<span class="icon">📁</span>
-<span data-i18n="dropText">Tocca per scegliere uno o più file, oppure trascinali qui</span>
-</div>
-<input type="file" id="fileInput" multiple class="hidden">
-<div id="fileList"></div>
-</div>
-<div id="textPane" class="hidden">
-<textarea id="textInput" data-i18n-ph="textPh" placeholder="Scrivi o incolla qui il testo da trasferire…"></textarea>
-</div>
-<button id="transferBtn" class="green hidden" data-i18n="transfer">Trasferisci</button>
-<p id="status" role="status"></p>
-<progress id="progress" class="hidden" value="0" max="100"></progress>
-<div class="pct hidden" id="progressPct">0%</div>
-<div class="conn" id="connApp"><span class="dot"></span><span data-i18n="connecting">Connessione in corso…</span></div>
-</div>
-<div class="card" id="devicesCard">
-<h3 data-i18n="chooseDevice">Scegli un dispositivo</h3>
-<p><span data-i18n="chooseHint">Apri Easy Transfer sull'altro dispositivo, collegato alla stessa rete, poi selezionalo qui.</span><br><span data-i18n="youAre">Questo dispositivo:</span> <strong id="myNameApp"></strong></p>
-<div id="deviceList"></div>
-<p id="noDevices" data-i18n="noDevices">Nessun dispositivo trovato per ora. Controlla che sull'altro dispositivo questa pagina sia aperta…</p>
-<div class="morewrap">
-<button id="moreBtn" class="ghost" data-i18n="moreOptions">Altre opzioni</button>
-<div id="morePanel" class="hidden">
-<p style="margin-top:16px" data-i18n="linkHint">Oppure crea un link temporaneo: chi lo apre entro 3 minuti può scaricare il file o copiare il testo.</p>
-<button id="linkBtn" data-i18n="createLink">Crea link</button>
-<div id="linkBox" class="hidden">
-<div class="linkrow"><input type="text" id="linkInput" readonly><button id="copyLinkBtn" class="small" data-i18n="copy">Copia</button></div>
-<div id="qr"></div>
-<p class="count" id="countdown"></p></div>
-</div>
-</div>
-</div>
+<div id="progressBytes" class="tiny muted"></div>
+<div id="progressActions" class="btnrow hidden"><button id="fallbackBtn" class="btn primary" data-i18n="useLink">Usa link temporaneo</button><button id="retryBtn" class="btn secondary" data-i18n="retry">Riprova</button></div>
 </div>
 </section>
-<section class="card hidden" id="receivedCard">
-<h3 data-i18n="receivedTitle">Ricevuto</h3>
-<p id="recvStatus" role="status"></p>
-<progress id="recvProgress" class="hidden" value="0" max="100"></progress>
-<div class="pct hidden" id="recvPct">0%</div>
-<div id="incomingBox"></div>
-<div id="receivedList"></div>
+
+<section id="complete" class="screen">
+<div class="card center">
+<div style="font-size:3rem;color:var(--green)">✓</div>
+<h1 data-i18n="completed">Trasferimento completato</h1>
+<p id="completeMessage" data-i18n="completedDesc">Il contenuto è stato ricevuto correttamente.</p>
+<button id="homeBtn" class="btn primary" data-i18n="backHome">Torna alla home</button>
+</div>
 </section>
+
+<section id="error" class="screen">
+<div class="card center">
+<div style="font-size:2.5rem;color:var(--danger)">!</div>
+<h1 data-i18n="errorTitle">Qualcosa è andato storto</h1>
+<p id="errorMessage"></p>
+<div class="btnrow"><button id="errorRetry" class="btn primary" data-i18n="retry">Riprova</button><button id="errorHome" class="btn secondary" data-i18n="backHome">Torna alla home</button></div>
+</div>
+</section>
+<footer class="footer">Easy Transfer · Smart Web Tools</footer>
 </main>
-<footer><span data-i18n="footer">Easy Transfer · Smart Web Tools · Gratis, senza registrazione</span></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
 <script>
-'use strict';
-var WS_URL='wss://a6pkrf7pwh.execute-api.eu-south-1.amazonaws.com/prod';
-var PRESENCE_ROOM='easytransfer-presence-v1';
-var I18N={
-it:{homeTitle:'Invia o ricevi',homeSub:'Scegli cosa vuoi fare: la ricezione resta attiva in questa schermata.',home:'Home',welcomeSub:'Trasferisci file, foto e testo tra telefono e computer. Gratis, senza registrazione e senza installare app.',sendTitle:'Invia',sendDesc:'Scegli uno o più file, oppure scrivi un testo, e inviali a un dispositivo sulla stessa rete.',start:'Inizia',recvTitle:'Ricevi',recvDesc:'Tieni aperta questa pagina: il tuo dispositivo è visibile come',recvDesc2:'Ciò che ricevi comparirà qui sotto, pronto da scaricare o copiare.',connecting:'Connessione in corso…',connected:'Connesso',back:'← Indietro',appTitle:'Cosa vuoi trasferire?',tabFile:'📁 File',tabText:'✏️ Testo',dropText:'Tocca per scegliere uno o più file, oppure trascinali qui',textPh:'Scrivi o incolla qui il testo da trasferire…',transfer:'Trasferisci',chooseDevice:'Scegli un dispositivo',chooseHint:"Apri Easy Transfer sull'altro dispositivo, collegato alla stessa rete, poi selezionalo qui.",youAre:'Questo dispositivo:',noDevices:"Nessun dispositivo trovato per ora. Controlla che sull'altro dispositivo questa pagina sia aperta…",moreOptions:'Altre opzioni',linkHint:'Oppure crea un link temporaneo: chi lo apre entro 3 minuti può scaricare il file o copiare il testo.',createLink:'Crea link',copy:'Copia',copied:'Copiato!',download:'Scarica',receivedTitle:'Ricevuto',footer:'Easy Transfer · Smart Web Tools · Gratis, senza registrazione',chooseFirst:'Scegli prima un file o scrivi un testo.',waitingAccept:'In attesa che {name} accetti…',declined:'{name} ha rifiutato il trasferimento.',sending:'Invio in corso…',sent:'Trasferimento completato ✔',waitingConfirm:'In attesa di conferma di ricezione…',transferFailed:'Trasferimento non riuscito: il file non è arrivato. Riprova.',receiving:'Ricezione in corso…',receivedOk:'Ricevuto ✔',incoming:'{name} vuole inviarti {what}.',accept:'Accetta',decline:'Rifiuta',fileWord:'{n} file',textWord:'un testo',creatingLink:'Creazione del link…',linkReady:'Link pronto: valido per {time}',linkExpired:'Link scaduto. Creane uno nuovo.',error:'Qualcosa è andato storto. Riprova.',expiredDownload:'Questo link è scaduto o non è più valido (validità 3 minuti).',loadingDownload:'Recupero del contenuto…',remove:'Rimuovi',title:'Easy Transfer – Trasferisci file e testo tra dispositivi | Smart Web Tools'},
-fr:{homeTitle:'Envoyer ou recevoir',homeSub:'Choisissez ce que vous voulez faire : la réception reste active sur cet écran.',home:'Accueil',welcomeSub:'Transférez fichiers, photos et texte entre téléphone et ordinateur. Gratuit, sans inscription et sans installer d’application.',sendTitle:'Envoyer',sendDesc:'Choisissez un ou plusieurs fichiers, ou écrivez un texte, et envoyez-les à un appareil sur le même réseau.',start:'Commencer',recvTitle:'Recevoir',recvDesc:'Gardez cette page ouverte : votre appareil est visible sous le nom',recvDesc2:'Ce que vous recevrez apparaîtra ci-dessous, prêt à télécharger ou à copier.',connecting:'Connexion en cours…',connected:'Connecté',back:'← Retour',appTitle:'Que voulez-vous transférer ?',tabFile:'📁 Fichiers',tabText:'✏️ Texte',dropText:'Touchez pour choisir un ou plusieurs fichiers, ou déposez-les ici',textPh:'Écrivez ou collez ici le texte à transférer…',transfer:'Transférer',chooseDevice:'Choisissez un appareil',chooseHint:'Ouvrez Easy Transfer sur l’autre appareil, connecté au même réseau, puis sélectionnez-le ici.',youAre:'Cet appareil :',noDevices:'Aucun appareil trouvé pour le moment. Vérifiez que cette page est ouverte sur l’autre appareil…',moreOptions:'Autres options',linkHint:'Ou créez un lien temporaire : qui l’ouvre dans les 3 minutes peut télécharger le fichier ou copier le texte.',createLink:'Créer le lien',copy:'Copier',copied:'Copié !',download:'Télécharger',receivedTitle:'Reçu',footer:'Easy Transfer · Smart Web Tools · Gratuit, sans inscription',chooseFirst:'Choisissez d’abord un fichier ou écrivez un texte.',waitingAccept:'En attente de l’acceptation de {name}…',declined:'{name} a refusé le transfert.',sending:'Envoi en cours…',sent:'Transfert terminé ✔',waitingConfirm:'En attente de confirmation de réception…',transferFailed:'Transfert échoué : le fichier n’est pas arrivé. Réessayez.',receiving:'Réception en cours…',receivedOk:'Reçu ✔',incoming:'{name} veut vous envoyer {what}.',accept:'Accepter',decline:'Refuser',fileWord:'{n} fichier(s)',textWord:'un texte',creatingLink:'Création du lien…',linkReady:'Lien prêt : valable encore {time}',linkExpired:'Lien expiré. Créez-en un nouveau.',error:'Une erreur s’est produite. Réessayez.',expiredDownload:'Ce lien a expiré ou n’est plus valable (validité 3 minutes).',loadingDownload:'Récupération du contenu…',remove:'Retirer',title:'Easy Transfer – Transférer fichiers et texte entre appareils | Smart Web Tools'},
-de:{homeTitle:'Senden oder empfangen',homeSub:'Wähle, was du tun möchtest: Der Empfang bleibt auf diesem Bildschirm aktiv.',home:'Start',welcomeSub:'Übertrage Dateien, Fotos und Text zwischen Handy und Computer. Kostenlos, ohne Registrierung und ohne App.',sendTitle:'Senden',sendDesc:'Wähle eine oder mehrere Dateien oder schreibe einen Text und sende sie an ein Gerät im selben Netzwerk.',start:'Starten',recvTitle:'Empfangen',recvDesc:'Lass diese Seite offen: Dein Gerät ist sichtbar als',recvDesc2:'Was du empfängst, erscheint unten – bereit zum Herunterladen oder Kopieren.',connecting:'Verbindung wird aufgebaut…',connected:'Verbunden',back:'← Zurück',appTitle:'Was möchtest du übertragen?',tabFile:'📁 Dateien',tabText:'✏️ Text',dropText:'Tippe, um eine oder mehrere Dateien zu wählen, oder ziehe sie hierher',textPh:'Schreibe oder füge hier den Text ein…',transfer:'Übertragen',chooseDevice:'Gerät auswählen',chooseHint:'Öffne Easy Transfer auf dem anderen Gerät im selben Netzwerk und wähle es hier aus.',youAre:'Dieses Gerät:',noDevices:'Noch kein Gerät gefunden. Prüfe, ob diese Seite auf dem anderen Gerät geöffnet ist…',moreOptions:'Weitere Optionen',linkHint:'Oder erstelle einen temporären Link: Wer ihn innerhalb von 3 Minuten öffnet, kann die Datei herunterladen oder den Text kopieren.',createLink:'Link erstellen',copy:'Kopieren',copied:'Kopiert!',download:'Herunterladen',receivedTitle:'Empfangen',footer:'Easy Transfer · Smart Web Tools · Kostenlos, ohne Registrierung',chooseFirst:'Wähle zuerst eine Datei oder schreibe einen Text.',waitingAccept:'Warte, bis {name} annimmt…',declined:'{name} hat die Übertragung abgelehnt.',sending:'Senden läuft…',sent:'Übertragung abgeschlossen ✔',waitingConfirm:'Warte auf Empfangsbestätigung…',transferFailed:'Übertragung fehlgeschlagen: Die Datei ist nicht angekommen. Bitte erneut versuchen.',receiving:'Empfang läuft…',receivedOk:'Empfangen ✔',incoming:'{name} möchte dir {what} senden.',accept:'Annehmen',decline:'Ablehnen',fileWord:'{n} Datei(en)',textWord:'einen Text',creatingLink:'Link wird erstellt…',linkReady:'Link bereit: noch {time} gültig',linkExpired:'Link abgelaufen. Erstelle einen neuen.',error:'Etwas ist schiefgelaufen. Bitte erneut versuchen.',expiredDownload:'Dieser Link ist abgelaufen oder ungültig (3 Minuten gültig).',loadingDownload:'Inhalt wird geladen…',remove:'Entfernen',title:'Easy Transfer – Dateien und Text zwischen Geräten übertragen | Smart Web Tools'},
-es:{homeTitle:'Enviar o recibir',homeSub:'Elige qué quieres hacer: la recepción sigue activa en esta pantalla.',home:'Inicio',welcomeSub:'Transfiere archivos, fotos y texto entre el teléfono y el ordenador. Gratis, sin registro y sin instalar aplicaciones.',sendTitle:'Enviar',sendDesc:'Elige uno o varios archivos, o escribe un texto, y envíalos a un dispositivo de la misma red.',start:'Empezar',recvTitle:'Recibir',recvDesc:'Mantén abierta esta página: tu dispositivo es visible como',recvDesc2:'Lo que recibas aparecerá abajo, listo para descargar o copiar.',connecting:'Conectando…',connected:'Conectado',back:'← Atrás',appTitle:'¿Qué quieres transferir?',tabFile:'📁 Archivos',tabText:'✏️ Texto',dropText:'Toca para elegir uno o varios archivos, o arrástralos aquí',textPh:'Escribe o pega aquí el texto a transferir…',transfer:'Transferir',chooseDevice:'Elige un dispositivo',chooseHint:'Abre Easy Transfer en el otro dispositivo, conectado a la misma red, y selecciónalo aquí.',youAre:'Este dispositivo:',noDevices:'Aún no se ha encontrado ningún dispositivo. Comprueba que esta página esté abierta en el otro dispositivo…',moreOptions:'Más opciones',linkHint:'O crea un enlace temporal: quien lo abra en 3 minutos podrá descargar el archivo o copiar el texto.',createLink:'Crear enlace',copy:'Copiar',copied:'¡Copiado!',download:'Descargar',receivedTitle:'Recibido',footer:'Easy Transfer · Smart Web Tools · Gratis, sin registro',chooseFirst:'Primero elige un archivo o escribe un texto.',waitingAccept:'Esperando a que {name} acepte…',declined:'{name} ha rechazado la transferencia.',sending:'Enviando…',sent:'Transferencia completada ✔',waitingConfirm:'Esperando confirmación de recepción…',transferFailed:'Transferencia fallida: el archivo no llegó. Inténtalo de nuevo.',receiving:'Recibiendo…',receivedOk:'Recibido ✔',incoming:'{name} quiere enviarte {what}.',accept:'Aceptar',decline:'Rechazar',fileWord:'{n} archivo(s)',textWord:'un texto',creatingLink:'Creando el enlace…',linkReady:'Enlace listo: válido durante {time}',linkExpired:'Enlace caducado. Crea uno nuevo.',error:'Algo salió mal. Inténtalo de nuevo.',expiredDownload:'Este enlace ha caducado o ya no es válido (validez de 3 minutos).',loadingDownload:'Recuperando el contenido…',remove:'Quitar',title:'Easy Transfer – Transfiere archivos y texto entre dispositivos | Smart Web Tools'}
+(() => {
+"use strict";
+const WS_URL = "wss://a6pkrf7pwh.execute-api.eu-south-1.amazonaws.com/prod";
+const ROOM_ID = "easytransfer";
+const LINK_MAX_BYTES = 100 * 1024 * 1024;
+const CHUNK_SIZE = 64 * 1024;
+const $ = id => document.getElementById(id);
+const translations = {
+it:{welcomeText:"Invia testo, file e immagini tra i tuoi dispositivi, senza registrazione.",start:"Inizia",homeTitle:"Invia o ricevi",homeDesc:"Scegli cosa vuoi fare. I dispositivi vicini compariranno automaticamente.",send:"Invia",receive:"Ricevi",back:"Indietro",whatSend:"Che cosa vuoi inviare?",chooseType:"Scegli il tipo di contenuto.",text:"Testo",file:"File",image:"Immagine",writeText:"Scrivi o incolla il testo",textPlaceholder:"Scrivi qui il tuo testo…",scanText:"Inquadra testo (OCR)",clear:"Cancella",chooseFile:"Seleziona un file",dropHint:"Trascina qui un file oppure selezionalo dal dispositivo.",chooseImage:"Seleziona un'immagine",transfer:"Trasferisci",chooseDevice:"Scegli un dispositivo",deviceDesc:"I dispositivi con Easy Transfer aperto sulla tua rete appariranno qui.",otherOptions:"Altre opzioni",linkOptionDesc:"Crea un link temporaneo da condividere con un altro dispositivo.",createLink:"Crea link temporaneo",temporaryLink:"Link temporaneo",linkReady:"Il link è pronto. Condividilo entro la scadenza.",expiresIn:"Tempo rimanente",copy:"Copia",autoDelete:"Dopo 3 minuti il link scade e il file viene cancellato automaticamente.",expired:"Link scaduto. Il file temporaneo non è più disponibile.",newLink:"Crea un nuovo link",receiveTitle:"Ricevi",receiveDesc:"Apri un link temporaneo oppure incollalo qui.",pasteLink:"Link temporaneo",linkPlaceholder:"Incolla qui il link…",open:"Apri",download:"Scarica",incomingTitle:"Richiesta di trasferimento",accept:"Accetta",reject:"Rifiuta",transferProgress:"Trasferimento",progress:"Avanzamento",useLink:"Usa link temporaneo",retry:"Riprova",completed:"Trasferimento completato",completedDesc:"Il contenuto è stato ricevuto correttamente.",backHome:"Torna alla home",errorTitle:"Qualcosa è andato storto",connected:"Connesso. Ricerca dispositivi sulla tua rete…",connecting:"Connessione in corso…",offline:"Connessione non disponibile. Riprovo automaticamente…",searching:"Ricerca dispositivi…",noDevices:"Nessun altro dispositivo rilevato. Apri Easy Transfer anche sull'altro dispositivo.",device:"Dispositivo",online:"Disponibile",waiting:"In attesa della ricezione…",sending:"Invio in corso…",confirming:"Invio completato. In attesa di conferma…",received:"Ricezione in corso…",accepted:"Richiesta accettata. Connessione in preparazione…",rejected:"La richiesta è stata rifiutata.",directFailed:"Connessione diretta non riuscita. Puoi usare il link temporaneo.",fileTooLarge:"Il file supera 100 MB. Per questo contenuto usa l'invio diretto al dispositivo.",linkCreating:"Creazione del link…",linkFailed:"Non è stato possibile creare il link. Riprova.",copyDone:"Link copiato.",textCopied:"Testo copiato.",cameraUnsupported:"La fotocamera non è disponibile in questo browser. Puoi selezionare una foto con il testo.",ocrLoading:"Lettura del testo nell'immagine…",ocrDone:"Testo riconosciuto. Controllalo prima di inviarlo.",ocrFailed:"Non è stato possibile leggere il testo. Prova con un'immagine più nitida.",noText:"Inserisci prima un testo.",noContent:"Seleziona prima un file o un'immagine.",incomingFrom:"Richiesta da",contentText:"Testo",contentFile:"File",contentImage:"Immagine",connectionLost:"Connessione interrotta. Riprova o usa un link temporaneo.",timeout:"Tempo scaduto senza conferma di ricezione.",refused:"Il dispositivo ha rifiutato il trasferimento.",uploading:"Caricamento del link…",downloading:"Download in corso…",linkNotFound:"Link non valido, scaduto o non più disponibile.",receivedLink:"Contenuto ricevuto tramite link.",waitingPeer:"In attesa che il mittente invii il contenuto…",nameUnknown:"Dispositivo vicino",retrying:"Riconnessione…",errorGeneric:"Si è verificato un errore. Riprova."},
+fr:{welcomeText:"Envoyez du texte, des fichiers et des images entre vos appareils, sans inscription.",start:"Commencer",homeTitle:"Envoyer ou recevoir",homeDesc:"Choisissez une action. Les appareils proches apparaîtront automatiquement.",send:"Envoyer",receive:"Recevoir",back:"Retour",whatSend:"Que souhaitez-vous envoyer ?",chooseType:"Choisissez le type de contenu.",text:"Texte",file:"Fichier",image:"Image",writeText:"Écrivez ou collez votre texte",textPlaceholder:"Écrivez votre texte ici…",scanText:"Scanner du texte (OCR)",clear:"Effacer",chooseFile:"Choisir un fichier",dropHint:"Déposez un fichier ici ou sélectionnez-le sur votre appareil.",chooseImage:"Choisir une image",transfer:"Transférer",chooseDevice:"Choisir un appareil",deviceDesc:"Les appareils ayant Easy Transfer ouvert sur votre réseau apparaîtront ici.",otherOptions:"Autres options",linkOptionDesc:"Créez un lien temporaire à partager avec un autre appareil.",createLink:"Créer un lien temporaire",temporaryLink:"Lien temporaire",linkReady:"Votre lien est prêt. Partagez-le avant son expiration.",expiresIn:"Temps restant",copy:"Copier",autoDelete:"Après 3 minutes, le lien expire et le fichier est automatiquement supprimé.",expired:"Lien expiré. Le fichier temporaire n'est plus disponible.",newLink:"Créer un nouveau lien",receiveTitle:"Recevoir",receiveDesc:"Ouvrez un lien temporaire ou collez-le ici.",pasteLink:"Lien temporaire",linkPlaceholder:"Collez le lien ici…",open:"Ouvrir",download:"Télécharger",incomingTitle:"Demande de transfert",accept:"Accepter",reject:"Refuser",transferProgress:"Transfert",progress:"Progression",useLink:"Utiliser un lien temporaire",retry:"Réessayer",completed:"Transfert terminé",completedDesc:"Le contenu a bien été reçu.",backHome:"Retour à l'accueil",errorTitle:"Une erreur s'est produite",connected:"Connecté. Recherche des appareils sur votre réseau…",connecting:"Connexion en cours…",offline:"Connexion indisponible. Nouvelle tentative automatique…",searching:"Recherche d'appareils…",noDevices:"Aucun autre appareil détecté. Ouvrez Easy Transfer sur l'autre appareil.",device:"Appareil",online:"Disponible",waiting:"En attente de réception…",sending:"Envoi en cours…",confirming:"Envoi terminé. En attente de confirmation…",received:"Réception en cours…",accepted:"Demande acceptée. Connexion en préparation…",rejected:"La demande a été refusée.",directFailed:"La connexion directe a échoué. Vous pouvez utiliser le lien temporaire.",fileTooLarge:"Le fichier dépasse 100 Mo. Utilisez l'envoi direct vers l'appareil.",linkCreating:"Création du lien…",linkFailed:"Impossible de créer le lien. Réessayez.",copyDone:"Lien copié.",textCopied:"Texte copié.",cameraUnsupported:"La caméra n'est pas disponible dans ce navigateur. Vous pouvez sélectionner une photo du texte.",ocrLoading:"Lecture du texte dans l'image…",ocrDone:"Texte reconnu. Vérifiez-le avant l'envoi.",ocrFailed:"Impossible de lire le texte. Essayez une image plus nette.",noText:"Saisissez d'abord du texte.",noContent:"Choisissez d'abord un fichier ou une image.",incomingFrom:"Demande de",contentText:"Texte",contentFile:"Fichier",contentImage:"Image",connectionLost:"Connexion interrompue. Réessayez ou utilisez un lien temporaire.",timeout:"Délai dépassé sans confirmation de réception.",refused:"L'appareil a refusé le transfert.",uploading:"Envoi du lien…",downloading:"Téléchargement en cours…",linkNotFound:"Lien invalide, expiré ou indisponible.",receivedLink:"Contenu reçu via le lien.",waitingPeer:"En attente de l'envoi du contenu…",nameUnknown:"Appareil proche",retrying:"Reconnexion…",errorGeneric:"Une erreur s'est produite. Réessayez."},
+de:{welcomeText:"Senden Sie Texte, Dateien und Bilder zwischen Ihren Geräten – ohne Registrierung.",start:"Starten",homeTitle:"Senden oder empfangen",homeDesc:"Wählen Sie eine Aktion. Geräte in der Nähe werden automatisch angezeigt.",send:"Senden",receive:"Empfangen",back:"Zurück",whatSend:"Was möchten Sie senden?",chooseType:"Wählen Sie den Inhaltstyp.",text:"Text",file:"Datei",image:"Bild",writeText:"Text schreiben oder einfügen",textPlaceholder:"Geben Sie hier Ihren Text ein…",scanText:"Text erfassen (OCR)",clear:"Löschen",chooseFile:"Datei auswählen",dropHint:"Datei hier ablegen oder auf Ihrem Gerät auswählen.",chooseImage:"Bild auswählen",transfer:"Übertragen",chooseDevice:"Gerät auswählen",deviceDesc:"Geräte mit geöffnetem Easy Transfer in Ihrem Netzwerk erscheinen hier.",otherOptions:"Weitere Optionen",linkOptionDesc:"Erstellen Sie einen temporären Link zum Teilen mit einem anderen Gerät.",createLink:"Temporären Link erstellen",temporaryLink:"Temporärer Link",linkReady:"Ihr Link ist bereit. Teilen Sie ihn vor Ablauf der Zeit.",expiresIn:"Verbleibende Zeit",copy:"Kopieren",autoDelete:"Nach 3 Minuten läuft der Link ab und die Datei wird automatisch gelöscht.",expired:"Link abgelaufen. Die temporäre Datei ist nicht mehr verfügbar.",newLink:"Neuen Link erstellen",receiveTitle:"Empfangen",receiveDesc:"Öffnen Sie einen temporären Link oder fügen Sie ihn hier ein.",pasteLink:"Temporärer Link",linkPlaceholder:"Link hier einfügen…",open:"Öffnen",download:"Herunterladen",incomingTitle:"Übertragungsanfrage",accept:"Annehmen",reject:"Ablehnen",transferProgress:"Übertragung",progress:"Fortschritt",useLink:"Temporären Link verwenden",retry:"Erneut versuchen",completed:"Übertragung abgeschlossen",completedDesc:"Der Inhalt wurde erfolgreich empfangen.",backHome:"Zur Startseite",errorTitle:"Ein Fehler ist aufgetreten",connected:"Verbunden. Suche Geräte in Ihrem Netzwerk…",connecting:"Verbindung wird hergestellt…",offline:"Verbindung nicht verfügbar. Automatischer neuer Versuch…",searching:"Suche nach Geräten…",noDevices:"Kein weiteres Gerät gefunden. Öffnen Sie Easy Transfer auch auf dem anderen Gerät.",device:"Gerät",online:"Verfügbar",waiting:"Warten auf Empfang…",sending:"Wird gesendet…",confirming:"Senden abgeschlossen. Warte auf Bestätigung…",received:"Empfang läuft…",accepted:"Anfrage angenommen. Verbindung wird vorbereitet…",rejected:"Die Anfrage wurde abgelehnt.",directFailed:"Direktverbindung fehlgeschlagen. Sie können den temporären Link verwenden.",fileTooLarge:"Die Datei ist größer als 100 MB. Verwenden Sie die direkte Geräteübertragung.",linkCreating:"Link wird erstellt…",linkFailed:"Der Link konnte nicht erstellt werden. Versuchen Sie es erneut.",copyDone:"Link kopiert.",textCopied:"Text kopiert.",cameraUnsupported:"Die Kamera ist in diesem Browser nicht verfügbar. Sie können ein Foto des Textes auswählen.",ocrLoading:"Text im Bild wird erkannt…",ocrDone:"Text erkannt. Prüfen Sie ihn vor dem Senden.",ocrFailed:"Der Text konnte nicht erkannt werden. Versuchen Sie ein schärferes Bild.",noText:"Geben Sie zuerst Text ein.",noContent:"Wählen Sie zuerst eine Datei oder ein Bild aus.",incomingFrom:"Anfrage von",contentText:"Text",contentFile:"Datei",contentImage:"Bild",connectionLost:"Verbindung unterbrochen. Versuchen Sie es erneut oder verwenden Sie einen temporären Link.",timeout:"Zeitüberschreitung ohne Empfangsbestätigung.",refused:"Das Gerät hat die Übertragung abgelehnt.",uploading:"Link wird hochgeladen…",downloading:"Download läuft…",linkNotFound:"Link ungültig, abgelaufen oder nicht mehr verfügbar.",receivedLink:"Inhalt über den Link empfangen.",waitingPeer:"Warten, bis der Absender den Inhalt sendet…",nameUnknown:"Gerät in der Nähe",retrying:"Verbindung wird erneut hergestellt…",errorGeneric:"Ein Fehler ist aufgetreten. Versuchen Sie es erneut."},
+es:{welcomeText:"Envía texto, archivos e imágenes entre tus dispositivos, sin registrarte.",start:"Empezar",homeTitle:"Enviar o recibir",homeDesc:"Elige qué quieres hacer. Los dispositivos cercanos aparecerán automáticamente.",send:"Enviar",receive:"Recibir",back:"Volver",whatSend:"¿Qué quieres enviar?",chooseType:"Elige el tipo de contenido.",text:"Texto",file:"Archivo",image:"Imagen",writeText:"Escribe o pega el texto",textPlaceholder:"Escribe aquí tu texto…",scanText:"Capturar texto (OCR)",clear:"Borrar",chooseFile:"Seleccionar un archivo",dropHint:"Arrastra un archivo aquí o selecciónalo en tu dispositivo.",chooseImage:"Seleccionar una imagen",transfer:"Transferir",chooseDevice:"Elegir un dispositivo",deviceDesc:"Los dispositivos con Easy Transfer abierto en tu red aparecerán aquí.",otherOptions:"Más opciones",linkOptionDesc:"Crea un enlace temporal para compartir con otro dispositivo.",createLink:"Crear enlace temporal",temporaryLink:"Enlace temporal",linkReady:"Tu enlace está listo. Compártelo antes de que caduque.",expiresIn:"Tiempo restante",copy:"Copiar",autoDelete:"Después de 3 minutos, el enlace caduca y el archivo se elimina automáticamente.",expired:"Enlace caducado. El archivo temporal ya no está disponible.",newLink:"Crear un enlace nuevo",receiveTitle:"Recibir",receiveDesc:"Abre un enlace temporal o pégalo aquí.",pasteLink:"Enlace temporal",linkPlaceholder:"Pega aquí el enlace…",open:"Abrir",download:"Descargar",incomingTitle:"Solicitud de transferencia",accept:"Aceptar",reject:"Rechazar",transferProgress:"Transferencia",progress:"Progreso",useLink:"Usar enlace temporal",retry:"Reintentar",completed:"Transferencia completada",completedDesc:"El contenido se ha recibido correctamente.",backHome:"Volver al inicio",errorTitle:"Algo ha salido mal",connected:"Conectado. Buscando dispositivos en tu red…",connecting:"Conectando…",offline:"Conexión no disponible. Reintentando automáticamente…",searching:"Buscando dispositivos…",noDevices:"No se detectan otros dispositivos. Abre Easy Transfer también en el otro dispositivo.",device:"Dispositivo",online:"Disponible",waiting:"Esperando la recepción…",sending:"Enviando…",confirming:"Envío terminado. Esperando confirmación…",received:"Recibiendo…",accepted:"Solicitud aceptada. Preparando conexión…",rejected:"La solicitud ha sido rechazada.",directFailed:"La conexión directa ha fallado. Puedes usar el enlace temporal.",fileTooLarge:"El archivo supera los 100 MB. Usa la transferencia directa al dispositivo.",linkCreating:"Creando enlace…",linkFailed:"No se ha podido crear el enlace. Inténtalo de nuevo.",copyDone:"Enlace copiado.",textCopied:"Texto copiado.",cameraUnsupported:"La cámara no está disponible en este navegador. Puedes seleccionar una foto del texto.",ocrLoading:"Leyendo el texto de la imagen…",ocrDone:"Texto reconocido. Revísalo antes de enviarlo.",ocrFailed:"No se ha podido leer el texto. Prueba con una imagen más nítida.",noText:"Escribe primero un texto.",noContent:"Selecciona primero un archivo o una imagen.",incomingFrom:"Solicitud de",contentText:"Texto",contentFile:"Archivo",contentImage:"Imagen",connectionLost:"Conexión interrumpida. Reintenta o usa un enlace temporal.",timeout:"Se agotó el tiempo sin confirmación de recepción.",refused:"El dispositivo ha rechazado la transferencia.",uploading:"Subiendo el enlace…",downloading:"Descargando…",linkNotFound:"Enlace no válido, caducado o no disponible.",receivedLink:"Contenido recibido mediante el enlace.",waitingPeer:"Esperando a que el remitente envíe el contenido…",nameUnknown:"Dispositivo cercano",retrying:"Reconectando…",errorGeneric:"Se ha producido un error. Inténtalo de nuevo."}
 };
-function detectLang(){var q=new URLSearchParams(location.search).get('lang');if(q&&I18N[q.slice(0,2)])return q.slice(0,2);var l=(navigator.language||'it').slice(0,2).toLowerCase();return I18N[l]?l:'it';}
-var LANG=detectLang(),T=I18N[LANG];
-function t(key,vars){var s=T[key]||I18N.it[key]||key;if(vars)for(var k in vars)s=s.split('{'+k+'}').join(vars[k]);return s;}
-document.documentElement.lang=LANG;
-document.title=t('title');
-var langSelect=document.getElementById('langSelect');langSelect.value=LANG;langSelect.onchange=function(){var u=new URL(location.href);u.searchParams.set('lang',langSelect.value);location.href=u.toString();};
-document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'));});
-document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.getAttribute('data-i18n-ph'));});
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function fmtSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
-function rand(n){var s='',c='abcdefghjkmnpqrstuvwxyz23456789';for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
-function deviceBase(){var ua=navigator.userAgent;if(/iPhone/.test(ua))return'iPhone';if(/iPad/.test(ua))return'iPad';if(/Android/.test(ua))return'Android';if(/Macintosh|Mac OS/.test(ua))return'Mac';if(/Windows/.test(ua))return'PC Windows';if(/Linux/.test(ua))return'Linux';return'Dispositivo';}
-var MY_ID=rand(10),MY_NAME=deviceBase()+'-'+rand(4).toUpperCase();
-$('myNameWelcome').textContent=MY_NAME;$('myNameApp').textContent=MY_NAME;
-var mode='file',selectedFiles=[],peers={},ws=null,wsReady=false,reconnectTimer=null;
-var uploadWaiter=null,downloadWaiter=null,outgoing=null,incomingPCs={},receivedKeys={};
-function setStatus(msg,kind){var el=$('status');el.textContent=msg||'';el.className=kind||'';}
-function setRecvStatus(msg,kind){var el=$('recvStatus');el.textContent=msg||'';el.className=kind||'';if(msg){showScreen('home');$('receivedCard').classList.remove('hidden');}}
-function setBar(barId,pctId,p){var bar=$(barId),pct=$(pctId);if(p==null){bar.classList.add('hidden');pct.classList.add('hidden');return;}p=Math.max(0,Math.min(1,p));bar.classList.remove('hidden');pct.classList.remove('hidden');bar.value=Math.round(p*100);pct.textContent=Math.round(p*100)+'%';}
-function setProgress(p){setBar('progress','progressPct',p);}
-function setRecvProgress(p){setBar('recvProgress','recvPct',p);}
-function setConn(on){['connWelcome','connApp'].forEach(function(id){var el=$(id);el.classList.toggle('on',on);el.querySelector('span:last-child').textContent=on?t('connected'):t('connecting');});}
-function wsSend(obj){if(ws&&ws.readyState===1)ws.send(JSON.stringify(obj));}
-function signal(data){wsSend({action:'signal',roomId:PRESENCE_ROOM,data:data});}
-function hello(){signal({kind:'hello',id:MY_ID,name:MY_NAME});}
-function connect(){
- try{ws=new WebSocket(WS_URL);}catch(e){scheduleReconnect();return;}
- ws.onopen=function(){wsReady=true;setConn(true);wsSend({action:'join',roomId:PRESENCE_ROOM});setTimeout(hello,300);};
- ws.onmessage=function(ev){var m;try{m=JSON.parse(ev.data);}catch(e){return;}handleMessage(m);};
- ws.onclose=function(){wsReady=false;setConn(false);rejectWaiters();scheduleReconnect();};
- ws.onerror=function(){try{ws.close();}catch(e){}};
+const langCode = (navigator.language||"it").slice(0,2).toLowerCase();
+const lang = translations[langCode] ? langCode : "it";
+const t = key => translations[lang][key] || translations.it[key] || key;
+document.documentElement.lang = lang;
+const pageTitles={it:"Easy Transfer — Trasferimenti semplici",fr:"Easy Transfer — Transferts simples",de:"Easy Transfer — Einfach übertragen",es:"Easy Transfer — Transferencias sencillas"};
+const pageDescs={it:"Easy Transfer: trasferisci testo, file e immagini tra dispositivi in modo semplice, senza registrazione.",fr:"Easy Transfer : transférez facilement du texte, des fichiers et des images entre appareils, sans inscription.",de:"Easy Transfer: Texte, Dateien und Bilder einfach und ohne Registrierung zwischen Geräten übertragen.",es:"Easy Transfer: transfiere texto, archivos e imágenes entre dispositivos fácilmente y sin registrarte."};
+document.title=pageTitles[lang];
+document.querySelector('meta[name="description"]').content=pageDescs[lang];
+document.querySelector('meta[property="og:title"]').content="Easy Transfer";
+document.querySelector('meta[property="og:description"]').content=pageDescs[lang];
+document.querySelector('meta[name="twitter:title"]').content="Easy Transfer";
+document.querySelector('meta[name="twitter:description"]').content=pageDescs[lang];
+document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+
+let ws=null, reconnectTimer=null, pingTimer=null, reconnectDelay=1000, manualClose=false;
+let peers=new Map(), currentKind=null, selectedFile=null, currentBlob=null, currentName="", currentMime="", currentText="";
+let activePeer=null, pc=null, dc=null, transferTimer=null, linkTimer=null, linkExpiresAt=0, currentKey=null, currentShareUrl="";
+let incoming=null, rxParts=[], rxBytes=0, rxMeta=null, pendingOffer=null, lastTransferAction=null, transferMode="";
+let receivedObjectUrl=null, currentLinkDownloadUrl=null;
+const clientId = (crypto.randomUUID ? crypto.randomUUID() : "et-"+Math.random().toString(36).slice(2)+Date.now());
+const deviceName = (() => {
+ const ua=navigator.userAgent;
+ if(/iPhone|iPod/.test(ua)) return "iPhone";
+ if(/iPad/.test(ua)) return "iPad";
+ if(/Android/.test(ua)) return /Mobile/.test(ua)?"Telefono Android":"Tablet Android";
+ if(/Macintosh|Mac OS/.test(ua)) return "Mac";
+ if(/Windows/.test(ua)) return "PC Windows";
+ if(/Linux/.test(ua)) return "PC Linux";
+ return "Dispositivo";
+})();
+function showScreen(name){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===name));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function scheduleReconnect(){if(reconnectTimer)return;reconnectTimer=setTimeout(function(){reconnectTimer=null;connect();},2500);}
-function rejectWaiters(){if(uploadWaiter){uploadWaiter.reject(new Error('ws'));uploadWaiter=null;}if(downloadWaiter){downloadWaiter.reject(new Error('ws'));downloadWaiter=null;}}
-setInterval(function(){if(wsReady)wsSend({action:'ping'});},25000);
-setInterval(function(){if(wsReady)hello();prunePeers();},4000);
-function handleMessage(m){
- if(m.type==='joined'||m.type==='peer-joined'){setTimeout(hello,150);return;}
- if(m.type==='pong')return;
- if(m.type==='upload-url'||(uploadWaiter&&(m.uploadUrl||m.downloadUrl))){if(uploadWaiter){var w=uploadWaiter;uploadWaiter=null;w.resolve(m);}return;}
- if(m.type==='download-url'||(downloadWaiter&&m.downloadUrl)){if(downloadWaiter){var w2=downloadWaiter;downloadWaiter=null;w2.resolve(m);}return;}
- if(m.type==='error'){if(uploadWaiter){var w3=uploadWaiter;uploadWaiter=null;w3.reject(new Error(m.message||'error'));}else if(downloadWaiter){var w4=downloadWaiter;downloadWaiter=null;w4.reject(new Error(m.message||'error'));}return;}
- if(m.type==='signal'&&m.data)handleSignal(m.data);
+function setStatus(id,msg,kind=""){
+ const el=$(id); if(!el)return; el.textContent=msg; el.className="status"+(kind?" "+kind:"");
 }
-function prunePeers(){var now=Date.now(),changed=false;for(var id in peers){if(now-peers[id].seen>13000){delete peers[id];changed=true;}}if(changed)renderDevices();}
-function renderDevices(){
- var list=$('deviceList');list.innerHTML='';var ids=Object.keys(peers);
- $('noDevices').classList.toggle('hidden',ids.length>0);
- ids.forEach(function(id){var p=peers[id];var b=document.createElement('button');b.className='device';b.innerHTML='<span class="dot"></span><span class="meta">'+esc(p.name)+'<small>'+esc(p.kind||'')+'</small></span><span>›</span>';b.onclick=function(){sendToDevice(p);};list.appendChild(b);});
+function formatBytes(n){
+ if(!Number.isFinite(n))return "";
+ if(n<1024)return n+" B";
+ const units=["KB","MB","GB","TB"];let v=n/1024,i=0;
+ while(v>=1024&&i<units.length-1){v/=1024;i++}
+ return v.toLocaleString(lang,{maximumFractionDigits:1})+" "+units[i];
 }
-function handleSignal(d){
- if(!d||d.id===MY_ID||d.from===MY_ID)return;
- if(d.kind==='hello'){var isNew=!peers[d.id];peers[d.id]={id:d.id,name:d.name||'Dispositivo',kind:deviceKind(d.name),seen:Date.now()};renderDevices();if(isNew)setTimeout(hello,100);return;}
- if(d.to&&d.to!==MY_ID)return;
- if(d.kind==='invite')showInvite(d);
- else if(d.kind==='accept'&&outgoing&&d.transferId===outgoing.transferId)startRtcSend(d.from);
- else if(d.kind==='decline'&&outgoing&&d.transferId===outgoing.transferId){setStatus(t('declined',{name:outgoing.peerName}),'err');outgoing=null;}
- else if(d.kind==='ack'&&outgoing&&d.transferId===outgoing.transferId)handleAck();
- else if(d.kind==='failed'&&outgoing&&d.transferId===outgoing.transferId)relayFallback();
- else if(d.kind==='rtc')handleRtc(d);
- else if(d.kind==='relay')receiveRelay(d);
+function safeFileName(name){return String(name||"trasferimento").replace(/[\\/:*?"<>|]/g,"_").slice(0,180)||"trasferimento"}
+function getKindLabel(kind){return kind==="text"?t("contentText"):kind==="image"?t("contentImage"):t("contentFile")}
+function clearTransferTimers(){clearTimeout(transferTimer);transferTimer=null}
+function cleanupPeerConnection(){
+ clearTransferTimers();
+ if(dc){try{dc.close()}catch{} dc=null}
+ if(pc){try{pc.onicecandidate=null;pc.onconnectionstatechange=null;pc.close()}catch{} pc=null}
 }
-function deviceKind(name){if(!name)return'';if(/iPhone|iPad|Android/.test(name))return'📱';return'💻';}
-function currentItems(){
- if(mode==='text'){var txt=$('textInput').value;if(!txt.trim())return null;return[{name:'testo.txt',type:'text/plain;charset=utf-8',blob:new Blob([txt],{type:'text/plain;charset=utf-8'}),isText:true,text:txt}];}
- if(!selectedFiles.length)return null;
- return selectedFiles.map(function(f){return{name:f.name,type:f.type||'application/octet-stream',blob:f,isText:false};});
+function setProgress(percent,bytes,total){
+ const p=Math.max(0,Math.min(100,Math.floor(percent||0)));
+ $("progressPercent").textContent=p+"%";$("progressFill").style.width=p+"%";
+ $("progressBar").setAttribute("aria-valuenow",String(p));
+ $("progressBytes").textContent=total!=null?formatBytes(bytes||0)+" / "+formatBytes(total):"";
 }
-function refreshTransferBtn(){var has=mode==='text'?$('textInput').value.trim().length>0:selectedFiles.length>0;$('transferBtn').classList.toggle('hidden',!has);}
-function renderFiles(){
- var list=$('fileList');list.innerHTML='';
- selectedFiles.forEach(function(f,i){var div=document.createElement('div');div.className='fileitem';div.innerHTML='<span>📄</span><span class="meta">'+esc(f.name)+'<small>'+fmtSize(f.size)+'</small></span>';var b=document.createElement('button');b.className='remove';b.textContent='✕';b.title=t('remove');b.onclick=function(){selectedFiles.splice(i,1);renderFiles();refreshTransferBtn();};div.appendChild(b);list.appendChild(div);});
+function showError(message){
+ cleanupPeerConnection();$("errorMessage").textContent=message||t("errorGeneric");showScreen("error");
 }
-function showScreen(id){['welcome','home','app'].forEach(function(s){$(s).classList.toggle('hidden',s!==id);});window.scrollTo(0,0);}function markWelcomed(){try{localStorage.setItem('easytransfer-welcomed','1');}catch(e){}}$('welcomeBtn').onclick=function(){markWelcomed();showScreen('home');};$('startBtn').onclick=function(){markWelcomed();showScreen('app');renderDevices();hello();};$('homeSendBtn').onclick=function(){showScreen('app');renderDevices();hello();};$('homeRecvBtn').onclick=function(){var c=$('connWelcome').closest('.card');c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('highlight');setTimeout(function(){c.classList.remove('highlight');},1800);};
-$('backBtn').onclick=function(){showScreen('home');};
-$('tabFile').onclick=function(){mode='file';$('tabFile').classList.add('active');$('tabText').classList.remove('active');$('filePane').classList.remove('hidden');$('textPane').classList.add('hidden');refreshTransferBtn();};
-$('tabText').onclick=function(){mode='text';$('tabText').classList.add('active');$('tabFile').classList.remove('active');$('textPane').classList.remove('hidden');$('filePane').classList.add('hidden');refreshTransferBtn();};
-$('drop').onclick=function(){$('fileInput').click();};
-$('drop').onkeydown=function(e){if(e.key==='Enter'||e.key===' ')$('fileInput').click();};
-$('fileInput').onchange=function(){selectedFiles=selectedFiles.concat(Array.prototype.slice.call(this.files));this.value='';renderFiles();refreshTransferBtn();};
-['dragover','dragleave','drop'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.toggle('over',ev==='dragover');if(ev==='drop'&&e.dataTransfer.files.length){selectedFiles=selectedFiles.concat(Array.prototype.slice.call(e.dataTransfer.files));renderFiles();refreshTransferBtn();}});});
-$('textInput').addEventListener('input',refreshTransferBtn);
-$('transferBtn').onclick=function(){
- if(!currentItems()){setStatus(t('chooseFirst'),'err');return;}
- $('devicesCard').classList.remove('hidden');renderDevices();hello();
- $('devicesCard').scrollIntoView({behavior:'smooth',block:'start'});
-};
-$('moreBtn').onclick=function(){$('morePanel').classList.toggle('hidden');};
-function sendToDevice(peer){
- var items=currentItems();if(!items){setStatus(t('chooseFirst'),'err');return;}
- var transferId=rand(12);
- outgoing={transferId:transferId,peerId:peer.id,peerName:peer.name,items:items,pc:null,dc:null,started:false,acked:false,relaying:false,relayAttempts:0,ackTimer:null};
- setStatus(t('waitingAccept',{name:peer.name}));setProgress(null);
- var what=items[0].isText?t('textWord'):t('fileWord',{n:items.length});
- signal({kind:'invite',from:MY_ID,fromName:MY_NAME,to:peer.id,transferId:transferId,what:what,count:items.length,isText:!!items[0].isText});
- setTimeout(function(){if(outgoing&&outgoing.transferId===transferId&&!outgoing.started){setStatus(t('error'),'err');outgoing=null;}},90000);
+function goHome(){cleanupPeerConnection();showScreen("home");}
+function parsePeer(raw){
+ if(typeof raw==="string")return {id:raw,name:t("nameUnknown"),deviceType:""};
+ const id=raw?.id||raw?.peerId||raw?.connectionId||raw?.clientId;
+ if(!id||id===clientId)return null;
+ return {id:String(id),name:String(raw.name||raw.deviceName||raw.device||t("nameUnknown")),deviceType:String(raw.deviceType||raw.platform||"")};
 }
-function showInvite(d){setTimeout(function(){var c=$('receivedCard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});},50);
- showScreen('home');$('receivedCard').classList.remove('hidden');
- var box=$('incomingBox');box.innerHTML='';
- var div=document.createElement('div');div.className='recvitem';
- div.innerHTML='<span>📥</span><span class="meta">'+esc(t('incoming',{name:d.fromName||'Dispositivo',what:d.what||t('fileWord',{n:d.count||1})}))+'</span>';
- var row=document.createElement('div');row.className='rowbtns';
- var ok=document.createElement('button');ok.className='green';ok.textContent=t('accept');
- var no=document.createElement('button');no.className='ghost';no.textContent=t('decline');
- ok.onclick=function(){box.innerHTML='';prepareReceive(d);signal({kind:'accept',from:MY_ID,to:d.from,transferId:d.transferId});setRecvStatus(t('receiving'));setRecvProgress(0);};
- no.onclick=function(){box.innerHTML='';signal({kind:'decline',from:MY_ID,to:d.from,transferId:d.transferId});};
- row.appendChild(ok);row.appendChild(no);box.appendChild(div);box.appendChild(row);
- $('receivedCard').scrollIntoView({behavior:'smooth',block:'start'});
+function renderPeers(){
+ const list=$("deviceList");list.replaceChildren();
+ if(!peers.size){setStatus("peerStatus",t("noDevices"));return}
+ setStatus("peerStatus",t("connected"),"good");
+ for(const peer of peers.values()){
+  const row=document.createElement("div");row.className="device";
+  const ico=document.createElement("div");ico.className="device-icon";ico.textContent=/phone|mobile|iphone|android/i.test(peer.deviceType+" "+peer.name)?"📱":"💻";
+  const info=document.createElement("div");info.className="device-info";
+  const name=document.createElement("strong");name.textContent=peer.name;
+  const state=document.createElement("span");state.textContent=t("online");
+  info.append(name,state);
+  const btn=document.createElement("button");btn.className="btn primary";btn.textContent=t("send");btn.addEventListener("click",()=>requestPeer(peer.id));
+  row.append(ico,info,btn);list.append(row);
+ }
 }
-function handleAck(){
- if(!outgoing||outgoing.acked)return;outgoing.acked=true;
- if(outgoing.ackTimer)clearTimeout(outgoing.ackTimer);
- setProgress(1);setStatus(t('sent'),'ok');
- setTimeout(function(){setProgress(null);},2500);
+function connectSocket(){
+ if(ws&&[WebSocket.OPEN,WebSocket.CONNECTING].includes(ws.readyState))return;
+ manualClose=false;setStatus("connectionStatus",t("connecting"));
+ try{ws=new WebSocket(WS_URL)}catch{scheduleReconnect();return}
+ ws.onopen=()=>{
+  reconnectDelay=1000;setStatus("connectionStatus",t("connected"),"good");
+  ws.send(JSON.stringify({action:"join",roomId:ROOM_ID,peer:{id:clientId,name:deviceName,deviceType:deviceName}}));
+  clearInterval(pingTimer);pingTimer=setInterval(()=>{if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify({action:"ping"}))},25000);
+ };
+ ws.onmessage=e=>{let msg;try{msg=JSON.parse(e.data)}catch{return}handleSocketMessage(msg)};
+ ws.onerror=()=>{};
+ ws.onclose=()=>{
+  clearInterval(pingTimer);pingTimer=null;ws=null;
+  if(!manualClose){setStatus("connectionStatus",t("offline"),"bad");setStatus("peerStatus",t("retrying"));scheduleReconnect()}
+ };
 }
-function armAckTimer(ms){
- if(!outgoing)return;
- if(outgoing.ackTimer)clearTimeout(outgoing.ackTimer);
- var tid=outgoing.transferId;
- outgoing.ackTimer=setTimeout(function(){
-  if(!outgoing||outgoing.transferId!==tid||outgoing.acked)return;
-  relayFallback();
- },ms);
+function scheduleReconnect(){
+ clearTimeout(reconnectTimer);
+ reconnectTimer=setTimeout(()=>{connectSocket();reconnectDelay=Math.min(reconnectDelay*1.8,30000)},reconnectDelay);
 }
-function newPC(){return new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});}
-function wireIce(pc,to,transferId){pc.onicecandidate=function(e){if(e.candidate)signal({kind:'rtc',from:MY_ID,to:to,transferId:transferId,ice:e.candidate});};}
-function startRtcSend(peerId){
- if(!outgoing||outgoing.started)return;outgoing.started=true;
- setStatus(t('sending'));setProgress(0);
- if(!window.RTCPeerConnection){relayFallback();return;}
- var pc=newPC();outgoing.pc=pc;wireIce(pc,peerId,outgoing.transferId);
- var dc=pc.createDataChannel('easytransfer');dc.binaryType='arraybuffer';dc.bufferedAmountLowThreshold=262144;outgoing.dc=dc;
- dc.onopen=function(){sendItemsOverDc(dc,outgoing.items);};
- dc.onclose=function(){if(outgoing&&!outgoing.acked&&!outgoing.dcDone)relayFallback();};
- pc.onconnectionstatechange=function(){if(pc.connectionState==='failed'&&outgoing&&!outgoing.acked)relayFallback();};
- setTimeout(function(){if(outgoing&&outgoing.pc===pc&&dc.readyState!=='open'&&!outgoing.acked)relayFallback();},20000);
- pc.createOffer().then(function(offer){return pc.setLocalDescription(offer);}).then(function(){
-  signal({kind:'rtc',from:MY_ID,to:peerId,transferId:outgoing.transferId,sdp:pc.localDescription});
- }).catch(function(){relayFallback();});
+function sendSignal(to,data){
+ if(ws?.readyState!==WebSocket.OPEN)throw new Error("WebSocket non connesso");
+ ws.send(JSON.stringify({action:"signal",roomId:ROOM_ID,data:{...data,to}}));
 }
-function sendItemsOverDc(dc,items){
- var total=items.reduce(function(a,i){return a+i.blob.size;},0),queued=0,idx=0,CH=16384;
- function report(){var drained=Math.max(0,queued-dc.bufferedAmount);setProgress(total?drained/total:1);}
- dc.onbufferedamountlow=report;
- try{dc.send(JSON.stringify({kind:'meta',transferId:outgoing.transferId,files:items.map(function(i){return{name:i.name,type:i.type,size:i.blob.size,isText:!!i.isText};})}));}catch(e){relayFallback();return;}
- function nextFile(){
-  if(!outgoing||outgoing.acked)return;
-  if(idx>=items.length){
-   try{dc.send(JSON.stringify({kind:'done'}));}catch(e){relayFallback();return;}
-   outgoing.dcDone=true;setProgress(total?Math.max(0,queued-dc.bufferedAmount)/total:1);
-   setStatus(t('waitingConfirm'));
-   var iv=setInterval(function(){report();if(!outgoing||outgoing.acked||dc.bufferedAmount===0){clearInterval(iv);if(outgoing&&!outgoing.acked)setProgress(1);}},300);
-   armAckTimer(45000);
-   return;
-  }
-  var item=items[idx],off=0;
-  try{dc.send(JSON.stringify({kind:'file-start',index:idx}));}catch(e){relayFallback();return;}
-  (function pump(){
-   if(!outgoing||outgoing.acked)return;
-   if(dc.readyState!=='open'){relayFallback();return;}
-   if(off>=item.blob.size){
-    try{dc.send(JSON.stringify({kind:'file-end',index:idx}));}catch(e){relayFallback();return;}
-    idx++;nextFile();return;
+function handleSocketMessage(msg){
+ if(msg.type==="joined"){
+  peers.clear();(msg.peers||[]).forEach(p=>{const x=parsePeer(p);if(x)peers.set(x.id,x)});renderPeers();
+ }else if(msg.type==="peer-joined"){
+  const p=parsePeer(msg.peer||msg);if(p){peers.set(p.id,p);renderPeers()}
+ }else if(msg.type==="peer-left"){
+  const id=msg.peerId||msg.id||msg.from;if(id){peers.delete(String(id));renderPeers();if(activePeer===String(id)&&transferMode==="direct")directFailure(t("connectionLost"))}
+ }else if(msg.type==="upload-url"){
+  handleUploadUrl(msg);
+ }else if(msg.type==="download-url"){
+  handleDownloadUrl(msg);
+ }else if(msg.type==="pong"){}
+ else if(msg.type==="signal"||msg.from){
+  const data=msg.data||msg;
+  if(data.to && String(data.to)!==clientId)return;
+  handleSignal(String(msg.from||data.from||""),data);
+ }
+}
+function requestPeer(peerId){
+ if(!peers.has(peerId)){setStatus("peerStatus",t("noDevices"));return}
+ activePeer=peerId;lastTransferAction=()=>requestPeer(peerId);transferMode="direct";
+ showScreen("progress");$("progressMessage").textContent=t("waiting");$("progressActions").classList.add("hidden");setProgress(0,0,currentBlob?.size||0);
+ try{
+  sendSignal(peerId,{type:"transfer-request",senderName:deviceName,kind:currentKind,fileName:currentName,size:currentBlob.size,mime:currentMime});
+  clearTransferTimers();transferTimer=setTimeout(()=>directFailure(t("timeout")),60000);
+ }catch{directFailure(t("connectionLost"))}
+}
+async function handleSignal(from,data){
+ if(!from||data.to&&String(data.to)!==clientId)return;
+ if(data.type==="transfer-request"){
+  incoming={from,meta:data};$("incomingDescription").textContent=t("incomingFrom")+" "+(data.senderName||t("nameUnknown"))+" · "+getKindLabel(data.kind)+" · "+safeFileName(data.fileName||"")+(data.size!=null?" · "+formatBytes(data.size):"");
+  $("incomingRequest").classList.remove("hidden");$("receivedContent").classList.add("hidden");$("pasteLinkPanel").classList.add("hidden");$("receiveStatus").classList.add("hidden");showScreen("receive");
+ }else if(data.type==="transfer-reject"){
+  if(from===activePeer)directFailure(t("refused"));
+ }else if(data.type==="transfer-accept"){
+  if(from===activePeer)startSenderOffer(from);
+ }else if(data.type==="offer"){
+  if(!incoming||incoming.from!==from)return;
+  pendingOffer=data.offer;await acceptOffer(from,data.offer);
+ }else if(data.type==="answer"){
+  if(pc&&from===activePeer){try{await pc.setRemoteDescription(data.answer)}catch{directFailure(t("directFailed"))}}
+ }else if(data.type==="ice-candidate"){
+  if(pc&&from===activePeer&&data.candidate){try{await pc.addIceCandidate(data.candidate)}catch{}}
+ }else if(data.type==="transfer-cancel"){
+  if(from===activePeer)showError(t("connectionLost"));
+ }
+}
+function makePeerConnection(peerId){
+ cleanupPeerConnection();activePeer=peerId;
+ pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+ pc.onicecandidate=e=>{if(e.candidate)try{sendSignal(peerId,{type:"ice-candidate",candidate:e.candidate})}catch{}};
+ pc.onconnectionstatechange=()=>{
+  if(!pc)return;
+  if(pc.connectionState==="failed"||pc.connectionState==="disconnected")directFailure(t("directFailed"));
+ };
+ pc.ondatachannel=e=>{dc=e.channel;setupDataChannel(false)};
+ return pc;
+}
+async function startSenderOffer(peerId){
+ clearTransferTimers();$("progressMessage").textContent=t("accepted");
+ try{
+  const conn=makePeerConnection(peerId);dc=conn.createDataChannel("easy-transfer",{ordered:true});setupDataChannel(true);
+  const offer=await conn.createOffer();await conn.setLocalDescription(offer);sendSignal(peerId,{type:"offer",offer:conn.localDescription});
+  transferTimer=setTimeout(()=>directFailure(t("timeout")),90000);
+ }catch{directFailure(t("directFailed"))}
+}
+async function acceptOffer(from,offer){
+ try{
+  const conn=makePeerConnection(from);await conn.setRemoteDescription(offer);
+  const answer=await conn.createAnswer();await conn.setLocalDescription(answer);sendSignal(from,{type:"answer",answer:conn.localDescription});
+  $("incomingRequest").classList.add("hidden");showScreen("progress");$("progressMessage").textContent=t("waitingPeer");$("progressActions").classList.add("hidden");setProgress(0,0,incoming?.meta?.size||0);
+  transferTimer=setTimeout(()=>showError(t("timeout")),90000);
+ }catch{showError(t("directFailed"))}
+}
+function setupDataChannel(isSender){
+ if(!dc)return;
+ dc.binaryType="arraybuffer";
+ dc.onopen=()=>{
+  clearTransferTimers();
+  if(isSender){sendBlobDirect()}else{$("progressMessage").textContent=t("received")}
+ };
+ dc.onmessage=e=>handleDataMessage(e.data);
+ dc.onerror=()=>directFailure(t("directFailed"));
+ dc.onclose=()=>{if(transferMode==="direct"&&$("progress").classList.contains("active"))directFailure(t("connectionLost"))};
+}
+async function sendBlobDirect(){
+ if(!currentBlob||!dc)return;
+ const meta={type:"meta",kind:currentKind,name:currentName,mime:currentMime,size:currentBlob.size};
+ dc.send(JSON.stringify(meta));$("progressMessage").textContent=t("sending");
+ const total=currentBlob.size;let offset=0;
+ try{
+  while(offset<total){
+   if(!dc||dc.readyState!=="open")throw new Error("channel-closed");
+   while(dc.bufferedAmount>2*1024*1024){
+    await new Promise(resolve=>setTimeout(resolve,35));
+    if(!dc||dc.readyState!=="open")throw new Error("channel-closed");
    }
-   if(dc.bufferedAmount>1048576){report();setTimeout(pump,50);return;}
-   var end=Math.min(off+CH,item.blob.size);
-   item.blob.slice(off,end).arrayBuffer().then(function(buf){
-    if(dc.readyState!=='open'){relayFallback();return;}
-    try{dc.send(buf);}catch(e){relayFallback();return;}
-    queued+=buf.byteLength;off=end;report();pump();
-   }).catch(function(){relayFallback();});
-  })();
- }
- nextFile();
-}
-function relayFallback(){
- if(!outgoing||outgoing.acked||outgoing.relaying)return;
- if(outgoing.relayAttempts>=3){setProgress(null);setStatus(t('transferFailed'),'err');return;}
- outgoing.relayAttempts++;outgoing.relaying=true;
- var o=outgoing;setStatus(t('sending'));setProgress(0);
- uploadItems(o.items,function(p){setProgress(p);}).then(function(uploaded){
-  var chain=Promise.resolve();
-  uploaded.forEach(function(u){chain=chain.then(function(){
-   if(!u.key)return;
-   return getDownloadUrl(u.key).then(function(fresh){u.downloadUrl=fresh;}).catch(function(){});
-  });});
-  return chain.then(function(){return uploaded;});
- }).then(function(uploaded){
-  o.relaying=false;
-  if(o.acked)return;
-  signal({kind:'relay',from:MY_ID,to:o.peerId,transferId:o.transferId,items:uploaded});
-  setProgress(1);setStatus(t('waitingConfirm'));
-  armAckTimer(120000);
- }).catch(function(){
-  o.relaying=false;
-  if(o.relayAttempts<3)setTimeout(relayFallback,2000);
-  else{setProgress(null);setStatus(t('transferFailed'),'err');}
- });
-}
-function prepareReceive(d){
- var state={pc:null,from:d.from,transferId:d.transferId,files:[],cur:null,buffers:[],iceQueue:[],remoteSet:false,total:0,received:0};
- incomingPCs[d.transferId]=state;
- if(!window.RTCPeerConnection)return;
- var pc=newPC();state.pc=pc;wireIce(pc,d.from,d.transferId);
- pc.ondatachannel=function(e){var dc=e.channel;dc.binaryType='arraybuffer';dc.onmessage=function(ev){onDcMessage(state,ev.data);};};
-}
-function sendAck(to,transferId){signal({kind:'ack',from:MY_ID,to:to,transferId:transferId});}
-function sendFailed(to,transferId){signal({kind:'failed',from:MY_ID,to:to,transferId:transferId});}
-function markReceived(transferId,meta){
- var k=transferId+'|'+meta.name+'|'+meta.size;
- if(receivedKeys[k])return false;receivedKeys[k]=true;return true;
-}
-function onDcMessage(state,data){
- if(typeof data==='string'){
-  var m;try{m=JSON.parse(data);}catch(e){return;}
-  if(m.kind==='meta'){state.files=m.files;state.total=m.files.reduce(function(a,f){return a+(f.size||0);},0);state.received=0;setRecvStatus(t('receiving'));setRecvProgress(0);}
-  else if(m.kind==='file-start'){state.cur=m.index;state.buffers=[];}
-  else if(m.kind==='file-end'){
-   var f=state.files[state.cur];
-   var blob=new Blob(state.buffers,{type:f.type||'application/octet-stream'});
-   state.buffers=[];
-   if(blob.size!==f.size){setRecvStatus(t('transferFailed'),'err');sendFailed(state.from,state.transferId);return;}
-   if(markReceived(state.transferId,f))addReceived(f,blob);
+   const end=Math.min(offset+CHUNK_SIZE,total);
+   const chunk=await currentBlob.slice(offset,end).arrayBuffer();
+   if(!dc||dc.readyState!=="open")throw new Error("channel-closed");
+   dc.send(chunk);offset=end;setProgress(total?offset/total*100:100,offset,total);
   }
-  else if(m.kind==='done'){setRecvProgress(1);setRecvStatus(t('receivedOk'),'ok');sendAck(state.from,state.transferId);setTimeout(function(){setRecvProgress(null);},2500);}
-  return;
+  while(dc&&dc.readyState==="open"&&dc.bufferedAmount>0)await new Promise(resolve=>setTimeout(resolve,50));
+  if(!dc||dc.readyState!=="open")throw new Error("channel-closed");
+  dc.send(JSON.stringify({type:"end",size:total}));
+  $("progressMessage").textContent=t("confirming");
+  clearTransferTimers();transferTimer=setTimeout(()=>directFailure(t("timeout")),60000);
+ }catch{directFailure(t("connectionLost"))}
+}
+function handleDataMessage(data){
+ if(typeof data==="string"){
+  let msg;try{msg=JSON.parse(data)}catch{return}
+  if(msg.type==="meta"){
+   rxMeta=msg;rxParts=[];rxBytes=0;$("progressMessage").textContent=t("received");setProgress(0,0,msg.size||0);
+  }else if(msg.type==="end"){
+   const blob=new Blob(rxParts,{type:rxMeta?.mime||"application/octet-stream"});
+   if(blob.size!==Number(msg.size)){showError(t("connectionLost"));return}
+   receiveDirectBlob(blob,rxMeta);
+  }else if(msg.type==="ack"&&msg.ok===true&&activePeer){
+   if(Number(msg.bytes)!==Number(currentBlob?.size)){directFailure(t("connectionLost"));return}
+   clearTransferTimers();$("progressMessage").textContent=t("completed");setProgress(100,msg.bytes,msg.bytes);cleanupPeerConnection();showScreen("complete");
+  }else if(msg.type==="ack-error"){directFailure(t("connectionLost"))}
+ }else if(data instanceof ArrayBuffer){
+  rxParts.push(data);rxBytes+=data.byteLength;setProgress(rxMeta?.size?rxBytes/rxMeta.size*100:0,rxBytes,rxMeta?.size||0);
  }
- var len=data.byteLength||data.size||0;
- state.received+=len;
- if(state.total)setRecvProgress(state.received/state.total);
- state.buffers.push(data);
 }
-function handleRtc(d){
- if(outgoing&&d.transferId===outgoing.transferId&&outgoing.pc){
-  var pc=outgoing.pc;
-  if(d.sdp&&d.sdp.type==='answer')pc.setRemoteDescription(d.sdp).catch(function(){});
-  else if(d.ice)pc.addIceCandidate(d.ice).catch(function(){});
-  return;
+function receiveDirectBlob(blob,meta){
+ const kind=meta?.kind||"file";
+ if(kind==="text"){
+  blob.text().then(text=>{
+   showReceivedText(text);try{dc?.send(JSON.stringify({type:"ack",ok:true,bytes:blob.size}))}catch{}cleanupPeerConnection();showScreen("receive");
+  });
+ }else{
+  const name=safeFileName(meta?.name||"file-ricevuto");
+  showReceivedFile(blob,name,meta?.mime||blob.type,kind);
+  try{dc?.send(JSON.stringify({type:"ack",ok:true,bytes:blob.size}))}catch{}
+  cleanupPeerConnection();showScreen("receive");
  }
- var state=incomingPCs[d.transferId];if(!state||!state.pc)return;
- if(d.sdp&&d.sdp.type==='offer'){
-  state.pc.setRemoteDescription(d.sdp).then(function(){state.remoteSet=true;state.iceQueue.forEach(function(c){state.pc.addIceCandidate(c).catch(function(){});});state.iceQueue=[];return state.pc.createAnswer();})
-  .then(function(ans){return state.pc.setLocalDescription(ans);})
-  .then(function(){signal({kind:'rtc',from:MY_ID,to:d.from,transferId:d.transferId,sdp:state.pc.localDescription});})
-  .catch(function(){});
- }else if(d.ice){if(state.remoteSet)state.pc.addIceCandidate(d.ice).catch(function(){});else state.iceQueue.push(d.ice);}
 }
-function receiveRelay(d){
- showScreen('home');$('receivedCard').classList.remove('hidden');setRecvStatus(t('receiving'));setRecvProgress(0);
- var items=d.items||[];
- var total=items.reduce(function(a,i){return a+(i.size||0);},0),doneBytes=0;
- var chain=Promise.resolve();
- items.forEach(function(item){
-  chain=chain.then(function(){
-   if(!markReceived(d.transferId,item)){doneBytes+=item.size||0;if(total)setRecvProgress(doneBytes/total);return;}
-   return fetchUploaded(item,function(got){if(total)setRecvProgress((doneBytes+got)/total);}).then(function(blob){
-    if(item.size&&blob.size!==item.size)throw new Error('size');
-    addReceived(item,blob);doneBytes+=item.size||blob.size;if(total)setRecvProgress(doneBytes/total);
-   });
-  });
- });
- chain.then(function(){
-  setRecvProgress(1);setRecvStatus(t('receivedOk'),'ok');sendAck(d.from,d.transferId);
-  setTimeout(function(){setRecvProgress(null);},2500);
- }).catch(function(){
-  setRecvProgress(null);setRecvStatus(t('transferFailed'),'err');sendFailed(d.from,d.transferId);
- });
+function sendFinalAck(bytes){
+ try{
+  if(dc?.readyState==="open"){
+   dc.send(JSON.stringify({type:"ack",ok:true,bytes}));
+   const channel=dc;
+   const waitDrain=()=>{
+    if(channel.readyState==="open"&&channel.bufferedAmount>0){setTimeout(waitDrain,40);return}
+    cleanupPeerConnection();
+   };
+   waitDrain();
+  }else cleanupPeerConnection();
+ }catch{cleanupPeerConnection()}
 }
-function addReceived(meta,blob){
- showScreen('home');$('receivedCard').classList.remove('hidden');
- var list=$('receivedList');
- if(meta.isText){
-  blob.text().then(function(txt){
-   var wrap=document.createElement('div');
-   var div=document.createElement('div');div.className='recvtext';div.textContent=txt;
-   var b=document.createElement('button');b.className='green';b.textContent='📋 '+t('copy');
-   b.onclick=function(){copyText(txt,b);};
-   wrap.appendChild(div);wrap.appendChild(b);list.prepend(wrap);
-  });
-  return;
+function showReceivedText(text){
+ $("receivedKind").textContent=t("contentText");$("receivedText").textContent=text;$("receivedText").classList.remove("hidden");
+ $("receivedImage").classList.add("hidden");$("receivedFileMeta").classList.add("hidden");$("copyReceived").classList.remove("hidden");$("downloadReceived").classList.add("hidden");
+ $("receivedContent").classList.remove("hidden");$("pasteLinkPanel").classList.add("hidden");$("incomingRequest").classList.add("hidden");
+ $("copyReceived").onclick=()=>navigator.clipboard?.writeText(text).then(()=>setStatus("receiveStatus",t("textCopied"),"good")).catch(()=>setStatus("receiveStatus",t("errorGeneric"),"bad"));
+}
+function showReceivedFile(blob,name,mime,kind){
+ if(receivedObjectUrl)URL.revokeObjectURL(receivedObjectUrl);receivedObjectUrl=URL.createObjectURL(blob);
+ $("receivedKind").textContent=getKindLabel(kind);$("receivedText").classList.add("hidden");$("receivedImage").classList.add("hidden");
+ $("receivedFileMeta").textContent=name+" · "+formatBytes(blob.size);$("receivedFileMeta").classList.remove("hidden");
+ if(kind==="image"||String(mime).startsWith("image/")){$("receivedImage").src=receivedObjectUrl;$("receivedImage").classList.remove("hidden")}
+ $("downloadReceived").classList.remove("hidden");$("copyReceived").classList.add("hidden");
+ $("downloadReceived").onclick=()=>downloadBlob(blob,name);
+ $("receivedContent").classList.remove("hidden");$("pasteLinkPanel").classList.add("hidden");$("incomingRequest").classList.add("hidden");
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=safeFileName(name);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function directFailure(message){
+ clearTransferTimers();cleanupPeerConnection();
+ $("progressMessage").textContent=message;$("progressActions").classList.remove("hidden");
+ $("fallbackBtn").onclick=()=>createTemporaryLink();
+ $("retryBtn").onclick=()=>{if(activePeer&&peers.has(activePeer))requestPeer(activePeer);else showScreen("devices")};
+}
+function acceptIncoming(){
+ if(!incoming)return;activePeer=incoming.from;transferMode="direct";const from=incoming.from;
+ $("incomingRequest").classList.add("hidden");$("receiveStatus").classList.remove("hidden");setStatus("receiveStatus",t("accepted"),"good");
+ try{sendSignal(from,{type:"transfer-accept"})}catch{setStatus("receiveStatus",t("connectionLost"),"bad")}
+}
+function rejectIncoming(){
+ if(!incoming)return;try{sendSignal(incoming.from,{type:"transfer-reject"})}catch{}
+ incoming=null;$("incomingRequest").classList.add("hidden");$("pasteLinkPanel").classList.remove("hidden");setStatus("receiveStatus",t("rejected"),"bad");$("receiveStatus").classList.remove("hidden");
+}
+function selectKind(kind){
+ currentKind=kind;selectedFile=null;currentBlob=null;currentName="";currentMime="";
+ ["textPanel","filePanel","imagePanel"].forEach(id=>$(id).classList.add("hidden"));
+ $(kind==="text"?"textPanel":kind==="file"?"filePanel":"imagePanel").classList.remove("hidden");
+ $("transferBtn").classList.add("hidden");
+ if(kind==="text")$("textContent").focus();
+}
+function updateSelectedFile(file,kind){
+ if(!file)return;
+ selectedFile=file;currentKind=kind;currentBlob=file;currentName=safeFileName(file.name||"immagine");currentMime=file.type||"application/octet-stream";
+ if(kind==="file"){$("fileMeta").textContent=currentName+" · "+formatBytes(file.size);$("fileMeta").classList.remove("hidden")}
+ else{$("imageMeta").textContent=currentName+" · "+formatBytes(file.size);$("imageMeta").classList.remove("hidden");$("imagePreview").src=URL.createObjectURL(file);$("imagePreview").classList.remove("hidden")}
+ $("transferBtn").classList.remove("hidden");
+}
+function prepareTransfer(){
+ if(currentKind==="text"){
+  currentText=$("textContent").value;if(!currentText.trim()){setStatus("ocrStatus",t("noText"),"bad");return}
+  currentBlob=new Blob([currentText],{type:"text/plain;charset=utf-8"});currentName="testo.txt";currentMime="text/plain;charset=utf-8";
+ }else if(!currentBlob){return}
+ showScreen("devices");setStatus("peerStatus",peers.size?t("connected"):t("searching"),peers.size?"good":"");
+}
+function createTemporaryLink(){
+ if(!currentBlob)return;
+ if(currentBlob.size>LINK_MAX_BYTES){setStatus("peerStatus",t("fileTooLarge"),"bad");return}
+ if(ws?.readyState!==WebSocket.OPEN){showError(t("connectionLost"));return}
+ showScreen("progress");$("progressMessage").textContent=t("linkCreating");$("progressActions").classList.add("hidden");setProgress(0,0,currentBlob.size);
+ lastTransferAction=()=>createTemporaryLink();
+ ws.send(JSON.stringify({action:"create-upload",fileName:currentName}));
+ transferMode="link-upload";
+ transferTimer=setTimeout(()=>showError(t("timeout")),30000);
+}
+function handleUploadUrl(msg){
+ if(transferMode!=="link-upload")return;
+ clearTransferTimers();
+ if(!msg.uploadUrl||!msg.key){showError(t("linkFailed"));return}
+ const xhr=new XMLHttpRequest();xhr.open("PUT",msg.uploadUrl,true);xhr.setRequestHeader("Content-Type",currentMime||"application/octet-stream");
+ xhr.upload.onprogress=e=>{if(e.lengthComputable){setProgress(e.loaded/e.total*100,e.loaded,e.total);$("progressMessage").textContent=t("uploading")}};
+ xhr.onerror=()=>showError(t("linkFailed"));
+ xhr.onload=()=>{
+  if(xhr.status<200||xhr.status>=300){showError(t("linkFailed"));return}
+  currentKey=msg.key;linkExpiresAt=Date.now()+Math.min(Number(msg.expiresIn)||180,180)*1000;
+  const base=location.href.split("#")[0].split("?")[0];
+  const params=new URLSearchParams({key:String(msg.key),name:currentName,mime:currentMime,kind:currentKind,size:String(currentBlob.size)});
+  currentShareUrl=base+"?"+params.toString();
+  $("shareUrl").value=currentShareUrl;$("qrCode").replaceChildren();
+  if(window.QRCode){new QRCode($("qrCode"),{text:currentShareUrl,width:200,height:200,colorDark:"#101512",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}
+  else{$("qrCode").textContent="QR non disponibile"}
+  $("linkExpired").classList.add("hidden");$("newLinkBtn").classList.add("hidden");$("linkNotice").classList.remove("hidden");
+  showScreen("link");startCountdown();
+ };
+ xhr.send(currentBlob);
+}
+function startCountdown(){
+ clearInterval(linkTimer);
+ const tick=()=>{
+  const remain=Math.max(0,Math.ceil((linkExpiresAt-Date.now())/1000));
+  $("countdown").textContent=Math.floor(remain/60)+":"+String(remain%60).padStart(2,"0");
+  if(remain<=0){clearInterval(linkTimer);$("linkExpired").classList.remove("hidden");$("linkNotice").classList.add("hidden");$("newLinkBtn").classList.remove("hidden");$("copyLink").disabled=true}
+ };
+ $("copyLink").disabled=false;tick();linkTimer=setInterval(tick,250);
+}
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);return true}catch{
+  const input=document.createElement("textarea");input.value=value;document.body.append(input);input.select();const ok=document.execCommand("copy");input.remove();return ok;
  }
- var url=URL.createObjectURL(blob);
- var div=document.createElement('div');div.className='recvitem';
- var isImg=/^image\//.test(meta.type||'');
- div.innerHTML='<span>'+(isImg?'🖼️':'📄')+'</span><span class="meta">'+esc(meta.name)+'<small>'+fmtSize(blob.size)+'</small></span>';
- var a=document.createElement('a');a.href=url;a.download=meta.name;
- var b=document.createElement('button');b.className='green small';b.textContent='⬇ '+t('download');
- a.appendChild(b);div.appendChild(a);list.prepend(div);
- if(isImg){var img=document.createElement('img');img.src=url;img.alt=meta.name;img.style.cssText='max-width:100%;border-radius:10px;margin:6px 0 14px;display:block';list.insertBefore(img,div.nextSibling);}
 }
-function copyText(txt,btn){
- function done(){if(btn){var old=btn.textContent;btn.textContent=t('copied');setTimeout(function(){btn.textContent=old;},1600);}}
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(function(){fallbackCopy(txt);done();});
- else{fallbackCopy(txt);done();}
+async function openReceivedLink(value){
+ let url;try{url=new URL(value,location.href)}catch{setStatus("receiveStatus",t("linkNotFound"),"bad");$("receiveStatus").classList.remove("hidden");return}
+ const key=url.searchParams.get("key");
+ if(!key){setStatus("receiveStatus",t("linkNotFound"),"bad");$("receiveStatus").classList.remove("hidden");return}
+ const meta={key,name:safeFileName(url.searchParams.get("name")||"file-ricevuto"),mime:url.searchParams.get("mime")||"application/octet-stream",kind:url.searchParams.get("kind")||"file",size:Number(url.searchParams.get("size")||0)};
+ $("pasteLinkPanel").classList.add("hidden");$("receivedContent").classList.add("hidden");showScreen("receive");
+ setStatus("receiveStatus",t("downloading"),"");$("receiveStatus").classList.remove("hidden");
+ currentLinkDownloadUrl=null;window.__pendingDownloadMeta=meta;
+ if(ws?.readyState!==WebSocket.OPEN){setStatus("receiveStatus",t("connectionLost"),"bad");return}
+ ws.send(JSON.stringify({action:"get-download-url",key}));
+ transferTimer=setTimeout(()=>setStatus("receiveStatus",t("linkNotFound"),"bad"),20000);
 }
-function fallbackCopy(txt){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
-function waitUpload(){return new Promise(function(resolve,reject){uploadWaiter={resolve:resolve,reject:reject};setTimeout(function(){if(uploadWaiter){uploadWaiter=null;reject(new Error('timeout'));}},20000);});}
-function waitDownload(){return new Promise(function(resolve,reject){downloadWaiter={resolve:resolve,reject:reject};setTimeout(function(){if(downloadWaiter){downloadWaiter=null;reject(new Error('timeout'));}},6000);});}
-function ensureWs(){return new Promise(function(resolve,reject){var n=0;(function check(){if(wsReady)return resolve();if(++n>40)return reject(new Error('ws'));setTimeout(check,250);})();});}
-function extractKey(m){
- var k=m.key||m.fileKey||m.id||m.fileId;if(k)return k;
- try{var u=new URL(m.downloadUrl);var path=decodeURIComponent(u.pathname.replace(/^\//,''));var parts=path.split('/');
-  if(/s3[.-]/.test(u.hostname)&&parts.length>1)return parts.slice(1).join('/');
-  return path;}catch(e){return null;}
+function handleDownloadUrl(msg){
+ const meta=window.__pendingDownloadMeta;if(!meta)return;
+ clearTransferTimers();
+ const url=msg.downloadUrl||msg.url;if(!url){setStatus("receiveStatus",t("linkNotFound"),"bad");return}
+ const xhr=new XMLHttpRequest();xhr.open("GET",url,true);xhr.responseType="blob";
+ xhr.onprogress=e=>{if(e.lengthComputable)setStatus("receiveStatus",t("downloading")+" "+Math.floor(e.loaded/e.total*100)+"%")};
+ xhr.onerror=()=>setStatus("receiveStatus",t("linkNotFound"),"bad");
+ xhr.onload=()=>{
+  if(xhr.status<200||xhr.status>=300){setStatus("receiveStatus",t("linkNotFound"),"bad");return}
+  const blob=xhr.response;
+  if(meta.kind==="text"||meta.mime.startsWith("text/")){
+   blob.text().then(text=>showReceivedText(text));
+  }else showReceivedFile(blob,meta.name,meta.mime,meta.kind);
+  setStatus("receiveStatus",t("receivedLink"),"good");window.__pendingDownloadMeta=null;
+ };
+ xhr.send();
 }
-function putWithProgress(url,blob,onProgress){
- return new Promise(function(resolve,reject){
-  var xhr=new XMLHttpRequest();
-  xhr.open('PUT',url,true);
-  if(xhr.upload&&onProgress)xhr.upload.onprogress=function(e){if(e.lengthComputable)onProgress(e.loaded/e.total);};
-  xhr.onload=function(){if(xhr.status>=200&&xhr.status<300)resolve();else reject(new Error('PUT '+xhr.status));};
-  xhr.onerror=function(){reject(new Error('PUT network'));};
-  xhr.send(blob);
- });
+function onCamera(){
+ const input=$("cameraInput");
+ if(!("capture" in document.createElement("input"))){$("ocrStatus").textContent=t("cameraUnsupported");return}
+ input.click();
 }
-function uploadOne(item,onProgress){
- return ensureWs().then(function(){
-  var p=waitUpload();
-  wsSend({action:'create-upload',fileName:item.name});
-  return p;
- }).then(function(m){
-  var uploadUrl=m.uploadUrl||m.url;
-  if(!uploadUrl)throw new Error('no upload url');
-  return putWithProgress(uploadUrl,item.blob,onProgress).then(function(){
-   return{name:item.name,type:item.type,size:item.blob.size,isText:!!item.isText,key:extractKey(m),downloadUrl:m.downloadUrl||null,expiresIn:m.expiresIn||180};
-  });
- });
+async function runOCR(file){
+ $("ocrStatus").textContent=t("ocrLoading");
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=resolve;s.onerror=reject;document.head.append(s)})}
+  const result=await Tesseract.recognize(file,"ita+eng+fra+deu+spa");
+  $("textContent").value=(result.data.text||"").trim();$("ocrStatus").textContent=t("ocrDone");
+ }catch{$("ocrStatus").textContent=t("ocrFailed")}
 }
-function uploadItems(items,onProgress){
- var out=[],chain=Promise.resolve();
- var total=items.reduce(function(a,i){return a+i.blob.size;},0),doneBytes=0;
- items.forEach(function(item){
-  chain=chain.then(function(){
-   return uploadOne(item,function(frac){if(onProgress&&total)onProgress((doneBytes+frac*item.blob.size)/total);})
-   .then(function(u){out.push(u);doneBytes+=item.blob.size;if(onProgress&&total)onProgress(doneBytes/total);});
-  });
- });
- return chain.then(function(){return out;});
+function init(){
+ $("startBtn").onclick=()=>{localStorage.setItem("easytransfer-welcomed","1");showScreen("home")};
+ $("goSend").onclick=()=>showScreen("send");
+ $("goReceive").onclick=()=>showScreen("receive");
+ document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>showScreen(b.dataset.back));
+ document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>selectKind(b.dataset.kind));
+ $("textContent").addEventListener("input",()=>{$("transferBtn").classList.toggle("hidden",!$("textContent").value.trim())});
+ $("clearText").onclick=()=>{$("textContent").value="";$("transferBtn").classList.add("hidden")};
+ $("cameraBtn").onclick=onCamera;$("cameraInput").onchange=e=>{if(e.target.files[0])runOCR(e.target.files[0])};
+ $("fileInput").onchange=e=>updateSelectedFile(e.target.files[0],"file");
+ $("imageInput").onchange=e=>updateSelectedFile(e.target.files[0],"image");
+ const drop=$("fileDrop");
+ ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag")}));
+ ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag")}));
+ drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f){$("fileInput").files=e.dataTransfer.files;updateSelectedFile(f,"file")}});
+ $("transferBtn").onclick=prepareTransfer;
+ $("createLinkBtn").onclick=createTemporaryLink;
+ $("copyLink").onclick=async()=>{if(await copyText(currentShareUrl))setStatus("linkNotice",t("copyDone"),"good")};
+ $("newLinkBtn").onclick=()=>{if(currentBlob)createTemporaryLink();else showScreen("send")};
+ $("openLinkBtn").onclick=()=>openReceivedLink($("receiveUrl").value.trim());
+ $("acceptBtn").onclick=acceptIncoming;$("rejectBtn").onclick=rejectIncoming;
+ $("homeBtn").onclick=goHome;$("errorHome").onclick=goHome;
+ $("errorRetry").onclick=()=>{if(lastTransferAction)lastTransferAction();else showScreen("devices")};
+ $("fallbackBtn").onclick=createTemporaryLink;
+ $("retryBtn").onclick=()=>{if(activePeer&&peers.has(activePeer))requestPeer(activePeer);else showScreen("devices")};
+ const params=new URLSearchParams(location.search);
+ if(params.has("key")){showScreen("receive");$("pasteLinkPanel").classList.add("hidden");connectSocket();openReceivedLink(location.href)}
+ else if(!localStorage.getItem("easytransfer-welcomed"))showScreen("welcome");
+ else showScreen("home");
+ connectSocket();
 }
-function getDownloadUrl(key){
- var candidates=[];[key,decodeURIComponent(key),key.split('/').slice(1).join('/'),key.split('/').pop()].forEach(function(c){if(c&&candidates.indexOf(c)<0)candidates.push(c);});
- var chain=Promise.reject(new Error('start'));
- candidates.forEach(function(c){chain=chain.catch(function(){
-  return ensureWs().then(function(){var p=waitDownload();wsSend({action:'get-download-url',key:c,fileKey:c,id:c});return p;})
-  .then(function(m){var u=m.downloadUrl||m.url;if(!u)throw new Error('no url');return u;});
- });});
- return chain;
-}
-function fetchBlobWithProgress(url,item,onProgress){
- return fetch(url).then(function(r){
-  if(!r.ok)throw new Error('GET '+r.status);
-  if(!r.body||!r.body.getReader)return r.blob();
-  var reader=r.body.getReader(),chunks=[],got=0;
-  function read(){
-   return reader.read().then(function(res){
-    if(res.done)return new Blob(chunks,{type:item.type||'application/octet-stream'});
-    chunks.push(res.value);got+=res.value.byteLength;
-    if(onProgress)onProgress(got);
-    return read();
-   });
-  }
-  return read();
- });
-}
-function fetchUploaded(item,onProgress){
- var first=item.downloadUrl?Promise.resolve(item.downloadUrl):getDownloadUrl(item.key);
- return first.then(function(u){return fetchBlobWithProgress(u,item,onProgress);})
- .catch(function(err){
-  if(!item.key)throw err;
-  return getDownloadUrl(item.key).then(function(fresh){return fetchBlobWithProgress(fresh,item,onProgress);});
- })
- .then(function(b){return new Blob([b],{type:item.type||b.type||'application/octet-stream'});});
-}
-function b64urlEncode(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function b64urlDecode(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
-var countdownTimer=null;
-$('linkBtn').onclick=function(){
- var items=currentItems();if(!items){setStatus(t('chooseFirst'),'err');return;}
- $('linkBtn').disabled=true;setStatus(t('creatingLink'));setProgress(0);
- uploadItems(items,function(p){setProgress(p);}).then(function(uploaded){
-  var payload={v:1,items:uploaded.map(function(u){return{k:u.key,n:u.name,t:u.type,s:u.size,x:u.isText?1:0};})};
-  var link=location.origin+location.pathname+'#d='+b64urlEncode(JSON.stringify(payload));
-  $('linkInput').value=link;$('linkBox').classList.remove('hidden');
-  var qrEl=$('qr');qrEl.innerHTML='';
-  try{if(window.qrcode){var qr=qrcode(0,'M');qr.addData(link);qr.make();qrEl.innerHTML=qr.createSvgTag({cellSize:6,margin:8,scalable:true});}else qrEl.classList.add('hidden');}catch(e){qrEl.classList.add('hidden');}
-  var left=Math.min.apply(null,uploaded.map(function(u){return u.expiresIn||180;}));
-  clearInterval(countdownTimer);
-  function tick(){if(left<=0){$('countdown').textContent=t('linkExpired');clearInterval(countdownTimer);return;}
-   var mm=Math.floor(left/60),ss=('0'+(left%60)).slice(-2);
-   $('countdown').textContent=t('linkReady',{time:mm+':'+ss});left--;}
-  tick();countdownTimer=setInterval(tick,1000);
-  setProgress(null);setStatus('');
- }).catch(function(){setProgress(null);setStatus(t('error'),'err');})
- .then(function(){$('linkBtn').disabled=false;});
-};
-$('copyLinkBtn').onclick=function(){copyText($('linkInput').value,$('copyLinkBtn'));};
-function loadFromLink(){
- var items=null;
- if(location.hash.indexOf('#d=')===0){try{var data=JSON.parse(b64urlDecode(location.hash.slice(3)));items=data.items.map(function(i){return{key:i.k,name:i.n,type:i.t,size:i.s,isText:!!i.x};});}catch(e){}}
- if(!items){var q=new URLSearchParams(location.search);var dl=q.get('dl'),k=q.get('k');
-  if(dl||k)items=[{downloadUrl:dl,key:k,name:q.get('name')||'file',type:q.get('type')||'',isText:q.get('t')==='text'||/\.txt$/i.test(q.get('name')||'')}];}
- if(!items||!items.length)return;
- showScreen('home');$('receivedCard').classList.remove('hidden');
- setRecvStatus(t('loadingDownload'));setRecvProgress(0);
- var total=items.reduce(function(a,i){return a+(i.size||0);},0),doneBytes=0;
- var chain=Promise.resolve(),failed=false;
- items.forEach(function(item){chain=chain.then(function(){
-  return fetchUploaded(item,function(got){if(total)setRecvProgress((doneBytes+got)/total);})
-  .then(function(blob){addReceived(item,blob);doneBytes+=item.size||blob.size;if(total)setRecvProgress(doneBytes/total);})
-  .catch(function(){failed=true;});
- });});
- chain.then(function(){
-  setRecvProgress(failed?null:1);
-  setRecvStatus(failed?t('expiredDownload'):t('receivedOk'),failed?'err':'ok');
-  if(!failed)setTimeout(function(){setRecvProgress(null);},2500);
- });
- $('receivedCard').scrollIntoView({behavior:'smooth',block:'start'});
-}
-connect();
-$('home').appendChild($('receivedCard'));var welcomed=false;try{welcomed=localStorage.getItem('easytransfer-welcomed')==='1';}catch(e){}if(welcomed||location.hash.indexOf('#d=')===0||/[?&](dl|k)=/.test(location.search)){showScreen('home');}else{showScreen('welcome');markWelcomed();}document.documentElement.classList.remove('et-returning');loadFromLink();
+window.addEventListener("beforeunload",()=>{manualClose=true;clearInterval(pingTimer);clearInterval(linkTimer);clearTimeout(reconnectTimer);cleanupPeerConnection();try{ws?.close()}catch{}});
+init();
+})();
 </script>
 </body>
 </html>
