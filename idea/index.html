@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proponi un'idea · Smart Web Tools</title>
+<meta name="description" content="Hai un&#x27;idea per un nuovo strumento o per migliorarne uno esistente? Raccontacela: la prossima novità potrebbe nascere da te.">
+<meta name="author" content="Matteo Altamura">
+<meta property="og:title" content="Proponi un'idea · Smart Web Tools">
+<meta property="og:description" content="Hai un&#x27;idea per un nuovo strumento o per migliorarne uno esistente? Raccontacela: la prossima novità potrebbe nascere da te.">
+<meta property="og:url" content="https://smartwebtools.dev/idea/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a4fd6">
+<link rel="canonical" href="https://smartwebtools.dev/idea/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4fd6'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-title="idea_title">
+
+<div class="top">
+<header class="hero">
+  <div class="wrap hero-in">
+    <a href="/" class="hero-brand" aria-label="Smart Web Tools">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span class="h1">Smart Web Tools</span>
+    </a>
+    <p data-i="hero_sub">Strumenti web semplici, gratuiti e accessibili a tutti, pensati per la vita di tutti i giorni.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="mini-brand" href="/" aria-label="Smart Web Tools">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span>Smart Web Tools</span>
+    </a>
+    <div class="links" id="links">
+      <a href="/"><span data-i="nav_home">Home</span></a>
+      <a href="/siti/"><span data-i="nav_sites">I nostri siti</span></a>
+      <a href="/programmi/"><span data-i="nav_prog">Programmi</span></a>
+      <a href="/idea/" class="active" aria-current="page"><span data-i="nav_idea">Proponi un'idea</span></a>
+      <a href="/chi-siamo/"><span data-i="nav_about">Chi siamo</span></a>
+      <a href="/assistenza/"><span data-i="nav_help">Assistenza</span></a>
+    </div>
+    <select class="lang" id="lang" aria-label="Lingua / Language">
+      <option value="it">🇮🇹 IT</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+</div>
+
+<main>
+<section id="idea" class="view">
+  <div class="wrap">
+    <h1 class="t" data-i="idea_title">Proponi un'idea</h1>
+    <p class="sub" data-i="idea_sub">Hai un'idea per un nuovo strumento o per migliorarne uno esistente? Raccontacela: la prossima novità potrebbe nascere da te.</p>
+    <form class="panel" id="ideaForm">
+      <label for="i_name"><span data-i="f_name">Il tuo nome</span> <span class="opt" data-i="optional">(facoltativo)</span></label>
+      <input id="i_name" name="entry.1909535111" maxlength="100">
+      <label for="i_title" data-i="f_title">Titolo dell'idea</label>
+      <input id="i_title" name="entry.1939140948" required maxlength="150">
+      <label for="i_desc" data-i="f_desc">Descrivi la tua idea</label>
+      <textarea id="i_desc" name="entry.1412051720" required></textarea>
+      <label for="i_use"><span data-i="f_use">Come si potrebbe usare nella vita di tutti i giorni?</span> <span class="opt" data-i="optional">(facoltativo)</span></label>
+      <textarea id="i_use" name="entry.1451912537"></textarea>
+      <input type="hidden" name="entry.1855586208" class="langField">
+      <button class="btn" type="submit" data-i="send_idea">Invia la proposta</button>
+      <p class="note"><span data-i="idea_note">Leggiamo tutte le proposte. Il modulo non chiede l'email, quindi non riceverai una risposta personale.</span> <a href="/privacy/" data-i="priv_note">Leggi come trattiamo i dati</a>.</p>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><div class="foot-links"><a href="/privacy/" data-i="f_priv">Privacy</a><a href="/termini/" data-i="f_terms">Termini</a></div>© <span id="year">2026</span> Smart Web Tools · <span data-i="footer">Ideato e sviluppato da Matteo Altamura</span></div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

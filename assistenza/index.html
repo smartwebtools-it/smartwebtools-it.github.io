@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistenza · Smart Web Tools</title>
+<meta name="description" content="Trova una risposta alle domande più frequenti o segnalaci un problema.">
+<meta name="author" content="Matteo Altamura">
+<meta property="og:title" content="Assistenza · Smart Web Tools">
+<meta property="og:description" content="Trova una risposta alle domande più frequenti o segnalaci un problema.">
+<meta property="og:url" content="https://smartwebtools.dev/assistenza/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a4fd6">
+<link rel="canonical" href="https://smartwebtools.dev/assistenza/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4fd6'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-title="help_title">
+
+<div class="top">
+<header class="hero">
+  <div class="wrap hero-in">
+    <a href="/" class="hero-brand" aria-label="Smart Web Tools">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span class="h1">Smart Web Tools</span>
+    </a>
+    <p data-i="hero_sub">Strumenti web semplici, gratuiti e accessibili a tutti, pensati per la vita di tutti i giorni.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="mini-brand" href="/" aria-label="Smart Web Tools">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span>Smart Web Tools</span>
+    </a>
+    <div class="links" id="links">
+      <a href="/"><span data-i="nav_home">Home</span></a>
+      <a href="/siti/"><span data-i="nav_sites">I nostri siti</span></a>
+      <a href="/programmi/"><span data-i="nav_prog">Programmi</span></a>
+      <a href="/idea/"><span data-i="nav_idea">Proponi un'idea</span></a>
+      <a href="/chi-siamo/"><span data-i="nav_about">Chi siamo</span></a>
+      <a href="/assistenza/" class="active" aria-current="page"><span data-i="nav_help">Assistenza</span></a>
+    </div>
+    <select class="lang" id="lang" aria-label="Lingua / Language">
+      <option value="it">🇮🇹 IT</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+</div>
+
+<main>
+<section id="assistenza" class="view">
+  <div class="wrap">
+    <h1 class="t" data-i="help_title">Assistenza</h1>
+    <p class="sub" data-i="help_sub">Trova una risposta alle domande più frequenti o segnalaci un problema.</p>
+    <div class="faq">
+      <details><summary data-i="q1">I siti sono davvero gratuiti?</summary><p data-i="a1">Sì. Tutti i siti di Smart Web Tools sono completamente gratuiti, senza abbonamenti e senza costi nascosti.</p></details>
+      <details><summary data-i="q2">Dove vengono salvati i miei dati?</summary><p data-i="a2">I tuoi dati restano nel tuo browser, sul tuo dispositivo. Su OutfitDay, se accedi con Google, vengono salvati nel tuo Google Drive, in una cartella riservata che solo tu puoi vedere.</p></details>
+      <details><summary data-i="q3">Devo creare un account?</summary><p data-i="a3">No. Puoi usare tutti i siti senza registrarti. Su OutfitDay l'accesso con Google è facoltativo e serve solo a non perdere i dati. Un account serve solo per i programmi Partner e Student.</p></details>
+      <details><summary data-i="q4">Funzionano su telefono e tablet?</summary><p data-i="a4">Sì, tutti i siti funzionano su computer, smartphone e tablet, direttamente dal browser.</p></details>
+      <details><summary data-i="q5">In quali lingue sono disponibili?</summary><p data-i="a5">I siti si aprono nella lingua del tuo browser oppure in quella che scegli dal menu di questa pagina. Le lingue disponibili variano da sito a sito, e se la tua non è presente il sito si apre in inglese.</p></details>
+    </div>
+    <p class="contact"><span data-i="write_us">Non hai trovato la risposta? Scrivici:</span><br><a href="mailto:assistenza@smartwebtools.dev">assistenza@smartwebtools.dev</a></p>
+    <h3 class="center" data-i="report_title">Segnala un problema</h3>
+    <form class="panel" id="bugForm">
+      <label for="b_site" data-i="f_site">Su quale sito hai trovato il problema?</label>
+      <select class="f" id="b_site" name="entry.146510624" required>
+        <option value="" data-i="choose">Scegli un sito…</option>
+        <option value="OutfitDay">OutfitDay</option>
+        <option value="EasyStudy">EasyStudy</option>
+        <option value="Easyboard">Easyboard</option>
+        <option value="Pagina principale Smart Web Tools" data-i="main_page">Pagina principale Smart Web Tools</option>
+      </select>
+      <label for="b_desc" data-i="f_problem">Descrivi il problema</label>
+      <textarea id="b_desc" name="entry.315392666" required></textarea>
+      <label for="b_dev"><span data-i="f_device">Dispositivo e browser che usi</span> <span class="opt" data-i="optional">(facoltativo)</span></label>
+      <input id="b_dev" name="entry.1905404831" maxlength="150">
+      <label for="b_mail"><span data-i="f_email">La tua email, se vuoi una risposta</span> <span class="opt" data-i="optional">(facoltativo)</span></label>
+      <input id="b_mail" type="email" name="entry.2062843970" maxlength="150">
+      <input type="hidden" name="entry.1397264830" class="langField">
+      <button class="btn" type="submit" data-i="send_report">Invia la segnalazione</button>
+      <p class="note"><span data-i="bug_note">Se lasci la tua email, cerchiamo di risponderti entro 24 ore.</span> <a href="/privacy/" data-i="priv_note">Leggi come trattiamo i dati</a>.</p>
+      <div class="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><div class="foot-links"><a href="/privacy/" data-i="f_priv">Privacy</a><a href="/termini/" data-i="f_terms">Termini</a></div>© <span id="year">2026</span> Smart Web Tools · <span data-i="footer">Ideato e sviluppato da Matteo Altamura</span></div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>
