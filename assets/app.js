@@ -65,6 +65,12 @@ const T = {
 "es_4": "Correzione ortografica e dettatura vocale",
 "es_5": "Modalità esame per ripassare e metterti alla prova",
 "eb_desc": "Una lavagna digitale per disegnare, scrivere e spiegare.",
+"eag_desc": "Una tastiera per scrivere in greco antico, con spiriti e accenti.",
+"eag_1": "Clicchi la vocale e scegli la variante",
+"eag_2": "Spiriti, accenti e iota sottoscritta",
+"eag_3": "Maiuscole e minuscole, con σ e ς",
+"eag_4": "Copia il testo e incollalo dove vuoi",
+"eag_5": "Salva in Word, PDF, ODT, TXT e PNG",
 "eb_6": "Lavagna musicale avanzata: terzine, accordi, testo sotto le note, più strumenti, trasporto, metronomo ed esportazione MusicXML",
 "eb_1": "Lavagna infinita",
 "eb_2": "Disegna e scrivi liberamente",
@@ -300,6 +306,12 @@ const T = {
 "es_4": "Spell check and voice dictation",
 "es_5": "Exam mode to revise and test yourself",
 "eb_desc": "A digital whiteboard to draw, write and explain.",
+"eag_desc": "A keyboard for writing ancient Greek, with breathings and accents.",
+"eag_1": "Click the vowel and pick the variant",
+"eag_2": "Breathings, accents and iota subscript",
+"eag_3": "Upper and lower case, with σ and ς",
+"eag_4": "Copy the text and paste it anywhere",
+"eag_5": "Save as Word, PDF, ODT, TXT and PNG",
 "eb_6": "Advanced music whiteboard: triplets, chords, lyrics under the notes, multiple instruments, transpose, metronome and MusicXML export",
 "eb_1": "Infinite whiteboard",
 "eb_2": "Draw and write freely",
@@ -535,6 +547,12 @@ const T = {
 "es_4": "Corrección ortográfica y dictado por voz",
 "es_5": "Modo examen para repasar y ponerte a prueba",
 "eb_desc": "Una pizarra digital para dibujar, escribir y explicar.",
+"eag_desc": "Un teclado para escribir en griego antiguo, con espíritus y acentos.",
+"eag_1": "Haz clic en la vocal y elige la variante",
+"eag_2": "Espíritus, acentos e iota suscrita",
+"eag_3": "Mayúsculas y minúsculas, con σ y ς",
+"eag_4": "Copia el texto y pégalo donde quieras",
+"eag_5": "Guarda en Word, PDF, ODT, TXT y PNG",
 "eb_6": "Pizarra musical avanzada: tresillos, acordes, letra bajo las notas, varios instrumentos, transposición, metrónomo y exportación MusicXML",
 "eb_1": "Pizarra infinita",
 "eb_2": "Dibuja y escribe libremente",
@@ -770,6 +788,12 @@ const T = {
 "es_4": "Correction orthographique et dictée vocale",
 "es_5": "Mode examen pour réviser et te tester",
 "eb_desc": "Un tableau numérique pour dessiner, écrire et expliquer.",
+"eag_desc": "Un clavier pour écrire en grec ancien, avec esprits et accents.",
+"eag_1": "Clique sur la voyelle et choisis la variante",
+"eag_2": "Esprits, accents et iota souscrit",
+"eag_3": "Majuscules et minuscules, avec σ et ς",
+"eag_4": "Copie le texte et colle-le où tu veux",
+"eag_5": "Enregistre en Word, PDF, ODT, TXT et PNG",
 "eb_6": "Tableau musical avancé : triolets, accords, paroles sous les notes, plusieurs instruments, transposition, métronome et export MusicXML",
 "eb_1": "Tableau infini",
 "eb_2": "Dessine et écris librement",
@@ -1005,6 +1029,12 @@ const T = {
 "es_4": "Rechtschreibprüfung und Spracheingabe",
 "es_5": "Prüfungsmodus zum Wiederholen und Selbsttest",
 "eb_desc": "Eine digitale Tafel zum Zeichnen, Schreiben und Erklären.",
+"eag_desc": "Eine Tastatur zum Schreiben auf Altgriechisch, mit Spiritus und Akzenten.",
+"eag_1": "Vokal anklicken und Variante wählen",
+"eag_2": "Spiritus, Akzente und Iota subscriptum",
+"eag_3": "Groß- und Kleinbuchstaben, mit σ und ς",
+"eag_4": "Text kopieren und überall einfügen",
+"eag_5": "Als Word, PDF, ODT, TXT und PNG speichern",
 "eb_6": "Erweiterte Musiktafel: Triolen, Akkorde, Liedtext unter den Noten, mehrere Instrumente, Transponieren, Metronom und MusicXML-Export",
 "eb_1": "Unendliche Tafel",
 "eb_2": "Frei zeichnen und schreiben",
@@ -1217,10 +1247,11 @@ document.getElementById("lang").addEventListener("change", e => {
   apply(e.target.value);
 });
 
-/* La lingua scelta qui vale anche per OutfitDay, EasyStudy ed Easyboard */
+/* La lingua scelta qui vale anche per OutfitDay, EasyStudy, Easyboard ed Easy Ancient Greek */
 function shareLang(l){
   try {
     localStorage.setItem("eb_lang", l);
+    localStorage.setItem("eag_lang", l);
     localStorage.setItem("lingua", JSON.stringify(l));
     const s = JSON.parse(localStorage.getItem("easynotes-settings") || "{}") || {};
     s.lang = l;
