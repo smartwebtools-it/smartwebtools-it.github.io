@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effettua una donazione · Smart Web Tools</title>
+<meta name="description" content="Questi sono i progetti che vogliamo realizzare e che hanno bisogno di fondi. Ogni donazione ci avvicina al prossimo.">
+<meta name="author" content="Matteo Altamura">
+<meta property="og:title" content="Effettua una donazione · Smart Web Tools">
+<meta property="og:description" content="Questi sono i progetti che vogliamo realizzare e che hanno bisogno di fondi. Ogni donazione ci avvicina al prossimo.">
+<meta property="og:url" content="https://smartwebtools.dev/donazioni/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a4fd6">
+<link rel="canonical" href="https://smartwebtools.dev/donazioni/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4fd6'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-title="nav_donate">
+
+<div class="top">
+<header class="hero">
+  <div class="wrap hero-in">
+    <a href="/" class="hero-brand" aria-label="Smart Web Tools">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span class="h1">Smart Web Tools</span>
+    </a>
+    <p data-i="hero_sub">Strumenti web semplici, gratuiti e accessibili a tutti, pensati per la vita di tutti i giorni.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="mini-brand" href="/" aria-label="Smart Web Tools">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span>Smart Web Tools</span>
+    </a>
+    <div class="links" id="links">
+      <a href="/"><span data-i="nav_home">Home</span></a>
+      <a href="/siti/"><span data-i="nav_sites">I nostri siti</span></a>
+      <a href="/software/"><span data-i="nav_soft">Software</span></a>
+      <a href="/programmi/"><span data-i="nav_prog">Programmi</span></a>
+      <a href="/idea/"><span data-i="nav_idea">Proponi un'idea</span></a>
+      <a href="/chi-siamo/"><span data-i="nav_about">Chi siamo</span></a>
+      <a href="/assistenza/"><span data-i="nav_help">Assistenza</span></a>
+      <a href="/donazioni/" class="donate active" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.300 2 4.500 5.700 4.100 8.200 3.800 10.500 5.100 12 7.300c1.500-2.200 3.800-3.500 6.300-3.200C22 4.500 23.700 8.300 22 11.700 19.500 16.400 12 21 12 21z"/></svg><span data-i="nav_donate">Effettua una donazione</span></a>
+    </div>
+    <select class="lang" id="lang" aria-label="Lingua / Language">
+      <option value="it">🇮🇹 IT</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+</div>
+
+<main>
+<section id="donazioni" class="view">
+  <div class="wrap">
+    <h1 class="t" data-i="don_title">Che cosa stai sostenendo?</h1>
+    <p class="sub" data-i="don_sub">Questi sono i progetti che vogliamo realizzare e che hanno bisogno di fondi. Ogni donazione ci avvicina al prossimo.</p>
+    <div class="goals" id="goals">
+      <article class="card goal" data-goal="app">
+        <h2 data-i="don_app_t">I nostri siti diventano app</h2>
+        <p class="desc" data-i="don_app_d">Vogliamo trasformare i nostri siti in vere app per computer e cellulare, da scaricare dagli store. I fondi servono per gli account sviluppatore degli store e per il certificato che firma le app su Windows.</p>
+        <div class="fund"><div><span data-i="don_req">Richiesti</span> <b class="need">500 €</b></div><progress max="500" value="0" aria-label="Fondi raccolti"></progress><div class="left">Mancano 500 €</div></div>
+      </article>
+      <article class="card goal" data-goal="computer">
+        <h2 data-i="don_pc_t">Computer online a noleggio</h2>
+        <p class="desc" data-i="don_pc_d">Una piattaforma per prenotare un computer Windows online e usarlo dal browser, completamente gratuita per i primi utenti. Scegli un orario libero, ricevi il link per email e, a fine sessione, il computer si azzera e cancella tutti i dati. I fondi servono a pagare i server.</p>
+        <div class="fund"><div><span data-i="don_req">Richiesti</span> <b class="need">2.000 €</b></div><progress max="2000" value="0" aria-label="Fondi raccolti"></progress><div class="left">Mancano 2.000 €</div></div>
+      </article>
+      <article class="card goal" data-goal="easyai">
+        <h2 data-i="don_ai_t">Easy AI</h2>
+        <p class="desc" data-i="don_ai_d">Oggi esistono tantissime intelligenze artificiali, ognuna brava in cose diverse, e capire quale usare non è facile. Easy AI le riunirà in un'unica chat: tu scrivi la richiesta e l'app sceglie in pochi secondi i modelli più adatti.</p><p class="desc" data-i="don_ai_d2">Vogliamo portarla su computer, telefono e TV, aggiungere i nuovi modelli man mano che escono e collegarla ai servizi che usi ogni giorno, come Google, GitHub e Dropbox. Avrà anche una memoria, per ricordare ciò che le chiedi di ricordare.</p><p class="desc" data-i="don_ai_d3">Ci sarà un piano gratuito con un limite giornaliero di richieste e piani a pagamento per chi la usa molto. I fondi servono a pagare l'uso dei modelli durante lo sviluppo e per i primi utenti.</p>
+        <div class="fund"><div><span data-i="don_req">Richiesti</span> <b class="need">1.500 €</b></div><progress max="1500" value="0" aria-label="Fondi raccolti"></progress><div class="left">Mancano 1.500 €</div></div>
+      </article>
+      <article class="card goal" data-goal="aios">
+        <h2 data-i="don_os_t">AIOS</h2>
+        <p class="desc" data-i="don_os_d">Un sistema operativo per computer con l'intelligenza artificiale al suo interno. Potrai chiederle di aprire programmi e siti, riordinare le cartelle o cambiare i colori, e lo farà lei direttamente sul computer.</p><p class="desc" data-i="don_os_d2">Avrà un'interfaccia moderna e semplice, un browser con l'IA e gli strumenti di Smart Web Tools già inclusi. Vogliamo che si possa provare da una chiavetta USB, senza toccare il sistema già installato, e che funzioni anche su computer vecchi, con una versione a 32 bit.</p>
+        <div class="fund"><div><span data-i="don_req">Richiesti</span> <b class="need">3.200 €</b></div><progress max="3200" value="0" aria-label="Fondi raccolti"></progress><div class="left">Mancano 3.200 €</div></div>
+      </article>
+    </div>
+    <div class="give">
+      <a class="btn" href="https://paypal.me/FLGrazie" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.300 2 4.500 5.700 4.100 8.200 3.800 10.500 5.100 12 7.300c1.500-2.200 3.800-3.500 6.300-3.200C22 4.500 23.700 8.300 22 11.700 19.500 16.400 12 21 12 21z"/></svg><span data-i="nav_donate">Effettua una donazione</span></a>
+      <p data-i="don_txt1">Se ti fa piacere sostenerci, hai un modo pratico per aiutare Smart Web Tools a realizzare i suoi progetti: effettua una donazione.</p>
+      <p><b data-i="don_txt2">Basta anche solo un piccolo importo: per noi fa la differenza.</b></p>
+      <p class="note" data-i="don_note">Il pagamento avviene su PayPal. Il conto è intestato a un familiare di Matteo Altamura, che riceve le donazioni per conto del progetto: su PayPal vedrai il suo nome. Le donazioni sono libere e non danno diritto a servizi o vantaggi. Gli importi raccolti vengono aggiornati a mano.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><div class="foot-links"><a href="/privacy/" data-i="f_priv">Privacy</a><a href="/termini/" data-i="f_terms">Termini</a></div>© <span id="year">2026</span> Smart Web Tools · <span data-i="footer">Ideato e sviluppato da Matteo Altamura</span></div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>
