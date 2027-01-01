@@ -2,6 +2,27 @@
 (function(){var m={"#siti":"/siti/","#idea":"/idea/","#chi-siamo":"/chi-siamo/","#assistenza":"/assistenza/"}[location.hash];if(m&&location.pathname==="/")location.replace(m)})();
 const T = {
 "it": {
+"nav_donate": "Effettua una donazione",
+"don_title": "Che cosa stai sostenendo?",
+"don_sub": "Questi sono i progetti che vogliamo realizzare e che hanno bisogno di fondi. Ogni donazione ci avvicina al prossimo.",
+"don_req": "Richiesti",
+"don_miss": "Mancano",
+"don_done": "Obiettivo raggiunto!",
+"don_bar": "Fondi raccolti",
+"don_app_t": "I nostri siti diventano app",
+"don_app_d": "Vogliamo trasformare i nostri siti in vere app per computer e cellulare, da scaricare dagli store. I fondi servono per gli account sviluppatore degli store e per il certificato che firma le app su Windows.",
+"don_pc_t": "Computer online a noleggio",
+"don_pc_d": "Una piattaforma per prenotare un computer Windows online e usarlo dal browser, completamente gratuita per i primi utenti. Scegli un orario libero, ricevi il link per email e, a fine sessione, il computer si azzera e cancella tutti i dati. I fondi servono a pagare i server.",
+"don_ai_t": "Easy AI",
+"don_ai_d": "Oggi esistono tantissime intelligenze artificiali, ognuna brava in cose diverse, e capire quale usare non è facile. Easy AI le riunirà in un'unica chat: tu scrivi la richiesta e l'app sceglie in pochi secondi i modelli più adatti.",
+"don_ai_d2": "Vogliamo portarla su computer, telefono e TV, aggiungere i nuovi modelli man mano che escono e collegarla ai servizi che usi ogni giorno, come Google, GitHub e Dropbox. Avrà anche una memoria, per ricordare ciò che le chiedi di ricordare.",
+"don_ai_d3": "Ci sarà un piano gratuito con un limite giornaliero di richieste e piani a pagamento per chi la usa molto. I fondi servono a pagare l'uso dei modelli durante lo sviluppo e per i primi utenti.",
+"don_os_t": "AIOS",
+"don_os_d": "Un sistema operativo per computer con l'intelligenza artificiale al suo interno. Potrai chiederle di aprire programmi e siti, riordinare le cartelle o cambiare i colori, e lo farà lei direttamente sul computer.",
+"don_os_d2": "Avrà un'interfaccia moderna e semplice, un browser con l'IA e gli strumenti di Smart Web Tools già inclusi. Vogliamo che si possa provare da una chiavetta USB, senza toccare il sistema già installato, e che funzioni anche su computer vecchi, con una versione a 32 bit.",
+"don_txt1": "Se ti fa piacere sostenerci, hai un modo pratico per aiutare Smart Web Tools a realizzare i suoi progetti: effettua una donazione.",
+"don_txt2": "Basta anche solo un piccolo importo: per noi fa la differenza.",
+"don_note": "Il pagamento avviene su PayPal. Il conto è intestato a un familiare di Matteo Altamura, che riceve le donazioni per conto del progetto: su PayPal vedrai il suo nome. Le donazioni sono libere e non danno diritto a servizi o vantaggi. Gli importi raccolti vengono aggiornati a mano.",
 "home_title": "Benvenuto su Smart Web Tools",
 "home_sub": "Strumenti web gratuiti, semplici e rispettosi della privacy, pensati per lo studio, il lavoro e la vita di tutti i giorni.",
 "v1_t": "Sempre gratuiti",
@@ -243,6 +264,27 @@ const T = {
 "pt_r": "Revisione delle proposte"
 },
 "en": {
+"nav_donate": "Make a donation",
+"don_title": "What are you supporting?",
+"don_sub": "These are the projects we want to build that need funding. Every donation brings us closer to the next one.",
+"don_req": "Needed",
+"don_miss": "Still missing",
+"don_done": "Goal reached!",
+"don_bar": "Funds raised",
+"don_app_t": "Our sites become apps",
+"don_app_d": "We want to turn our sites into real apps for computers and phones, available in the app stores. The funds cover the stores' developer accounts and the certificate used to sign Windows apps.",
+"don_pc_t": "Online computers to book",
+"don_pc_d": "A platform to book an online Windows computer and use it from your browser, completely free for the first users. Pick a free slot, get the link by email and, when the session ends, the computer resets and deletes all data. The funds pay for the servers.",
+"don_ai_t": "Easy AI",
+"don_ai_d": "There are countless AI models today, each good at different things, and knowing which one to use isn't easy. Easy AI will bring them together in a single chat: you write your request and the app picks the most suitable models in a few seconds.",
+"don_ai_d2": "We want to bring it to computers, phones and TVs, add new models as they come out and connect it to the services you use every day, such as Google, GitHub and Dropbox. It will also have a memory, to remember what you ask it to remember.",
+"don_ai_d3": "There will be a free plan with a daily request limit, and paid plans for heavy users. The funds pay for using the models during development and for the first users.",
+"don_os_t": "AIOS",
+"don_os_d": "A computer operating system with artificial intelligence built in. You'll be able to ask it to open programs and websites, tidy up folders or change colours, and it will do it directly on the computer.",
+"don_os_d2": "It will have a modern, simple interface, a browser with AI and the Smart Web Tools already included. We want you to be able to try it from a USB stick, without touching the system already installed, and to have it run on old computers too, with a 32-bit version.",
+"don_txt1": "If you'd like to support us, there's a practical way to help Smart Web Tools bring its projects to life: make a donation.",
+"don_txt2": "Even a small amount is enough: it makes a difference to us.",
+"don_note": "Payment takes place on PayPal. The account belongs to a relative of Matteo Altamura, who receives donations on behalf of the project: you will see their name on PayPal. Donations are voluntary and give no right to services or benefits. The amounts raised are updated by hand.",
 "home_title": "Welcome to Smart Web Tools",
 "home_sub": "Free, simple, privacy-friendly web tools for studying, working and everyday life.",
 "v1_t": "Always free",
@@ -484,6 +526,27 @@ const T = {
 "pt_r": "Revisione delle proposte"
 },
 "es": {
+"nav_donate": "Haz una donación",
+"don_title": "¿Qué estás apoyando?",
+"don_sub": "Estos son los proyectos que queremos realizar y que necesitan fondos. Cada donación nos acerca al siguiente.",
+"don_req": "Necesarios",
+"don_miss": "Faltan",
+"don_done": "¡Objetivo alcanzado!",
+"don_bar": "Fondos recaudados",
+"don_app_t": "Nuestros sitios se convierten en apps",
+"don_app_d": "Queremos convertir nuestros sitios en verdaderas apps para ordenador y móvil, disponibles en las tiendas. Los fondos sirven para las cuentas de desarrollador de las tiendas y para el certificado que firma las apps en Windows.",
+"don_pc_t": "Ordenadores en línea para reservar",
+"don_pc_d": "Una plataforma para reservar un ordenador Windows en línea y usarlo desde el navegador, completamente gratuita para los primeros usuarios. Eliges un horario libre, recibes el enlace por correo y, al terminar la sesión, el ordenador se restablece y borra todos los datos. Los fondos sirven para pagar los servidores.",
+"don_ai_t": "Easy AI",
+"don_ai_d": "Hoy existen muchísimas inteligencias artificiales, cada una buena en cosas distintas, y no es fácil saber cuál usar. Easy AI las reunirá en un único chat: tú escribes la petición y la app elige en pocos segundos los modelos más adecuados.",
+"don_ai_d2": "Queremos llevarla al ordenador, al teléfono y a la TV, añadir los nuevos modelos a medida que salgan y conectarla a los servicios que usas cada día, como Google, GitHub y Dropbox. También tendrá memoria, para recordar lo que le pidas que recuerde.",
+"don_ai_d3": "Habrá un plan gratuito con un límite diario de peticiones y planes de pago para quien la use mucho. Los fondos sirven para pagar el uso de los modelos durante el desarrollo y para los primeros usuarios.",
+"don_os_t": "AIOS",
+"don_os_d": "Un sistema operativo para ordenador con la inteligencia artificial integrada. Podrás pedirle que abra programas y sitios, ordene las carpetas o cambie los colores, y lo hará directamente en el ordenador.",
+"don_os_d2": "Tendrá una interfaz moderna y sencilla, un navegador con IA y las herramientas de Smart Web Tools ya incluidas. Queremos que se pueda probar desde una memoria USB, sin tocar el sistema ya instalado, y que funcione también en ordenadores antiguos, con una versión de 32 bits.",
+"don_txt1": "Si te apetece apoyarnos, tienes una forma práctica de ayudar a Smart Web Tools a realizar sus proyectos: haz una donación.",
+"don_txt2": "Basta con una pequeña cantidad: para nosotros marca la diferencia.",
+"don_note": "El pago se realiza en PayPal. La cuenta está a nombre de un familiar de Matteo Altamura, que recibe las donaciones por cuenta del proyecto: en PayPal verás su nombre. Las donaciones son voluntarias y no dan derecho a servicios ni ventajas. Las cantidades recaudadas se actualizan a mano.",
 "home_title": "Bienvenido a Smart Web Tools",
 "home_sub": "Herramientas web gratuitas, sencillas y respetuosas con la privacidad, para estudiar, trabajar y el día a día.",
 "v1_t": "Siempre gratuitas",
@@ -725,6 +788,27 @@ const T = {
 "pt_r": "Revisione delle proposte"
 },
 "fr": {
+"nav_donate": "Faire un don",
+"don_title": "Que soutenez-vous ?",
+"don_sub": "Voici les projets que nous voulons réaliser et qui ont besoin de fonds. Chaque don nous rapproche du prochain.",
+"don_req": "Nécessaires",
+"don_miss": "Il manque",
+"don_done": "Objectif atteint !",
+"don_bar": "Fonds récoltés",
+"don_app_t": "Nos sites deviennent des applis",
+"don_app_d": "Nous voulons transformer nos sites en véritables applis pour ordinateur et mobile, disponibles dans les stores. Les fonds servent aux comptes développeur des stores et au certificat qui signe les applis sous Windows.",
+"don_pc_t": "Des ordinateurs en ligne à réserver",
+"don_pc_d": "Une plateforme pour réserver un ordinateur Windows en ligne et l'utiliser depuis le navigateur, entièrement gratuite pour les premiers utilisateurs. Vous choisissez un créneau libre, recevez le lien par e-mail et, à la fin de la session, l'ordinateur se réinitialise et efface toutes les données. Les fonds servent à payer les serveurs.",
+"don_ai_t": "Easy AI",
+"don_ai_d": "Il existe aujourd'hui d'innombrables intelligences artificielles, chacune douée pour des choses différentes, et savoir laquelle utiliser n'est pas facile. Easy AI les réunira dans un seul chat : vous écrivez votre demande et l'appli choisit en quelques secondes les modèles les plus adaptés.",
+"don_ai_d2": "Nous voulons la proposer sur ordinateur, téléphone et TV, ajouter les nouveaux modèles au fur et à mesure de leur sortie et la relier aux services que vous utilisez chaque jour, comme Google, GitHub et Dropbox. Elle aura aussi une mémoire, pour retenir ce que vous lui demandez de retenir.",
+"don_ai_d3": "Il y aura une offre gratuite avec une limite quotidienne de demandes et des offres payantes pour un usage intensif. Les fonds servent à payer l'utilisation des modèles pendant le développement et pour les premiers utilisateurs.",
+"don_os_t": "AIOS",
+"don_os_d": "Un système d'exploitation pour ordinateur avec l'intelligence artificielle intégrée. Vous pourrez lui demander d'ouvrir des programmes et des sites, de ranger les dossiers ou de changer les couleurs, et elle le fera directement sur l'ordinateur.",
+"don_os_d2": "Il aura une interface moderne et simple, un navigateur avec IA et les outils de Smart Web Tools déjà inclus. Nous voulons qu'on puisse l'essayer depuis une clé USB, sans toucher au système déjà installé, et qu'il fonctionne aussi sur de vieux ordinateurs, avec une version 32 bits.",
+"don_txt1": "Si vous avez envie de nous soutenir, il existe un moyen pratique d'aider Smart Web Tools à réaliser ses projets : faites un don.",
+"don_txt2": "Même un petit montant suffit : pour nous, il fait la différence.",
+"don_note": "Le paiement s'effectue sur PayPal. Le compte est au nom d'un proche de Matteo Altamura, qui reçoit les dons pour le compte du projet : son nom s'affichera sur PayPal. Les dons sont libres et ne donnent droit à aucun service ni avantage. Les montants récoltés sont mis à jour à la main.",
 "home_title": "Bienvenue sur Smart Web Tools",
 "home_sub": "Des outils web gratuits, simples et respectueux de la vie privée, pour étudier, travailler et le quotidien.",
 "v1_t": "Toujours gratuits",
@@ -966,6 +1050,27 @@ const T = {
 "pt_r": "Revisione delle proposte"
 },
 "de": {
+"nav_donate": "Jetzt spenden",
+"don_title": "Was unterstützt du?",
+"don_sub": "Das sind die Projekte, die wir verwirklichen möchten und für die wir Geld brauchen. Jede Spende bringt uns dem nächsten näher.",
+"don_req": "Benötigt",
+"don_miss": "Es fehlen",
+"don_done": "Ziel erreicht!",
+"don_bar": "Gesammelte Spenden",
+"don_app_t": "Unsere Websites werden zu Apps",
+"don_app_d": "Wir möchten unsere Websites in echte Apps für Computer und Handy verwandeln, die es in den Stores gibt. Das Geld ist für die Entwicklerkonten der Stores und für das Zertifikat, mit dem Windows-Apps signiert werden.",
+"don_pc_t": "Online-Computer zum Buchen",
+"don_pc_d": "Eine Plattform, auf der du einen Windows-Computer online buchen und im Browser nutzen kannst, für die ersten Nutzer völlig kostenlos. Du wählst eine freie Zeit, bekommst den Link per E-Mail und am Ende der Sitzung setzt sich der Computer zurück und löscht alle Daten. Mit dem Geld bezahlen wir die Server.",
+"don_ai_t": "Easy AI",
+"don_ai_d": "Heute gibt es unzählige künstliche Intelligenzen, jede mit anderen Stärken, und es ist nicht leicht zu wissen, welche man nutzen soll. Easy AI vereint sie in einem einzigen Chat: Du schreibst deine Anfrage und die App wählt in wenigen Sekunden die passendsten Modelle aus.",
+"don_ai_d2": "Wir möchten sie auf Computer, Handy und TV bringen, neue Modelle nach und nach hinzufügen und sie mit den Diensten verbinden, die du täglich nutzt, etwa Google, GitHub und Dropbox. Sie bekommt auch ein Gedächtnis und merkt sich, was sie sich merken soll.",
+"don_ai_d3": "Es wird einen kostenlosen Tarif mit einer täglichen Grenze an Anfragen geben und kostenpflichtige Tarife für alle, die sie viel nutzen. Mit dem Geld bezahlen wir die Nutzung der Modelle während der Entwicklung und für die ersten Nutzer.",
+"don_os_t": "AIOS",
+"don_os_d": "Ein Betriebssystem für Computer mit eingebauter künstlicher Intelligenz. Du kannst sie bitten, Programme und Websites zu öffnen, Ordner aufzuräumen oder Farben zu ändern, und sie erledigt es direkt auf dem Computer.",
+"don_os_d2": "Es bekommt eine moderne, einfache Oberfläche, einen Browser mit KI und die Tools von Smart Web Tools sind schon dabei. Man soll es von einem USB-Stick ausprobieren können, ohne das installierte System anzutasten, und dank einer 32-Bit-Version soll es auch auf alten Computern laufen.",
+"don_txt1": "Wenn du uns gern unterstützen möchtest, gibt es einen praktischen Weg, Smart Web Tools bei seinen Projekten zu helfen: mit einer Spende.",
+"don_txt2": "Schon ein kleiner Betrag genügt: Für uns macht er einen Unterschied.",
+"don_note": "Die Zahlung läuft über PayPal. Das Konto gehört einem Verwandten von Matteo Altamura, der die Spenden im Namen des Projekts entgegennimmt: Auf PayPal siehst du seinen Namen. Spenden sind freiwillig und geben keinen Anspruch auf Leistungen oder Vorteile. Die gesammelten Beträge werden von Hand aktualisiert.",
 "home_title": "Willkommen bei Smart Web Tools",
 "home_sub": "Kostenlose, einfache und datenschutzfreundliche Web-Tools für Lernen, Arbeit und Alltag.",
 "v1_t": "Immer kostenlos",
@@ -1239,6 +1344,7 @@ function apply(l){
   document.getElementById("lang").value = l;
   document.querySelectorAll("img[data-shot]").forEach(i => { i.src = "/assets/img/" + i.dataset.shot + "-" + l + ".webp"; i.alt = d.shot + " " + i.dataset.name; });
   document.querySelectorAll("[data-doc]").forEach(e => { e.hidden = e.dataset.doc !== l; });
+  renderGoals();
 }
 
 document.getElementById("lang").addEventListener("change", e => {
@@ -1306,6 +1412,25 @@ if (dlg) {
   document.getElementById("getWW").addEventListener("click", e => { if (dlg.showModal) { e.preventDefault(); dlg.showModal(); } });
   dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
 }
+
+/* Donazioni: le cifre si cambiano in /assets/donazioni.json */
+function renderGoals(){
+  const box = document.getElementById("goals");
+  if (!box || !box.goals) return;
+  const eur = n => new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: "always" }).format(n);
+  box.querySelectorAll("[data-goal]").forEach(c => {
+    const g = box.goals[c.dataset.goal];
+    if (!g) return;
+    const left = Math.max(0, g.richiesti - g.raccolti);
+    c.querySelector(".need").textContent = eur(g.richiesti);
+    c.querySelector(".left").textContent = left ? T[lang].don_miss + " " + eur(left) : T[lang].don_done;
+    const p = c.querySelector("progress");
+    p.max = g.richiesti; p.value = Math.min(g.raccolti, g.richiesti);
+    p.setAttribute("aria-label", T[lang].don_bar);
+  });
+}
+const goalsBox = document.getElementById("goals");
+if (goalsBox) fetch("/assets/donazioni.json", { cache: "no-cache" }).then(r => r.json()).then(j => { goalsBox.goals = j; renderGoals(); }).catch(() => {});
 
 document.getElementById("year").textContent = new Date().getFullYear();
 apply(pickLang());

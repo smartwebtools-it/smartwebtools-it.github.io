@@ -1,0 +1,6 @@
+{
+  "app": { "richiesti": 500, "raccolti": 0 },
+  "computer": { "richiesti": 2000, "raccolti": 0 },
+  "easyai": { "richiesti": 1500, "raccolti": 0 },
+  "aios": { "richiesti": 3200, "raccolti": 0 }
+}
