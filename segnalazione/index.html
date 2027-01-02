@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modulo di segnalazione · Smart Web Tools</title>
+<meta name="description" content="Modulo per segnalare problemi di privacy, account o sicurezza a Smart Web Tools.">
+<meta name="author" content="Matteo Altamura">
+<meta property="og:title" content="Modulo di segnalazione · Smart Web Tools">
+<meta property="og:description" content="Modulo per segnalare problemi di privacy, account o sicurezza a Smart Web Tools.">
+<meta property="og:url" content="https://smartwebtools.dev/segnalazione/">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a4fd6">
+<link rel="canonical" href="https://smartwebtools.dev/segnalazione/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4fd6'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-title="sg_title">
+
+<div class="top">
+<header class="hero">
+  <div class="wrap hero-in">
+    <a href="/" class="hero-brand" aria-label="Smart Web Tools">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="11" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span class="h1">Smart Web Tools</span>
+    </a>
+    <p data-i="hero_sub">Strumenti web semplici, gratuiti e accessibili a tutti, pensati per la vita di tutti i giorni.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="mini-brand" href="/" aria-label="Smart Web Tools">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a4fd6"/><text x="32" y="46" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg>
+      <span>Smart Web Tools</span>
+    </a>
+    <div class="links" id="links">
+      <a href="/"><span data-i="nav_home">Home</span></a>
+      <a href="/siti/"><span data-i="nav_sites">I nostri siti</span></a>
+      <a href="/software/"><span data-i="nav_soft">Software</span></a>
+      <a href="/programmi/"><span data-i="nav_prog">Programmi</span></a>
+      <a href="/idea/"><span data-i="nav_idea">Proponi un'idea</span></a>
+      <a href="/chi-siamo/"><span data-i="nav_about">Chi siamo</span></a>
+      <a href="/assistenza/"><span data-i="nav_help">Assistenza</span></a>
+      <a href="/donazioni/" class="donate"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.300 2 4.500 5.700 4.100 8.200 3.800 10.500 5.100 12 7.300c1.500-2.200 3.800-3.500 6.300-3.200C22 4.500 23.700 8.300 22 11.700 19.500 16.400 12 21 12 21z"/></svg><span data-i="nav_donate">Effettua una donazione</span></a>
+    </div>
+    <select class="lang" id="lang" aria-label="Lingua / Language">
+      <option value="it">🇮🇹 IT</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+</div>
+
+<main>
+<section id="segnalazione" class="view">
+  <div class="wrap">
+    <h1 class="t" data-i="sg_title">Modulo di segnalazione</h1>
+    <p class="sub" data-i="sg_sub">Aiutaci a identificare e risolvere il tuo problema. Una persona leggerà la tua segnalazione.</p>
+    <form class="panel" id="segnForm">
+      <label for="s_nome" data-i="sg_name" style="margin-top:0">Nome e cognome</label>
+      <input id="s_nome" name="nome" autocomplete="name" maxlength="100" required>
+      <label for="s_mail" data-i="sg_mail">Indirizzo email</label>
+      <input id="s_mail" type="email" name="email" autocomplete="email" maxlength="150" required>
+      <label for="s_tipo" data-i="sg_type">Tipologia di problema</label>
+      <select class="f" id="s_tipo" name="tipo" required>
+        <option value="" data-i="sg_pick">Scegli il tipo di problema…</option>
+        <option value="privacy" data-i="sg_t_privacy">Violazione della privacy</option>
+        <option value="cancella" data-i="sg_t_cancella">Accesso o cancellazione dei miei dati</option>
+        <option value="furto" data-i="sg_t_furto">Furto di account</option>
+        <option value="accesso" data-i="sg_t_accesso">Accesso non autorizzato o sospetto hackeraggio</option>
+        <option value="truffa" data-i="sg_t_truffa">Truffa o phishing</option>
+        <option value="legale" data-i="sg_t_legale">Questione legale</option>
+        <option value="altro" data-i="sg_t_altro">Altro</option>
+      </select>
+      <label for="s_desc" data-i="sg_desc">Descrivi in dettaglio il tuo problema</label>
+      <textarea id="s_desc" name="descrizione" maxlength="4000" style="min-height:170px" aria-describedby="s_warn" required></textarea>
+      <p class="note" id="s_warn" data-i="sg_warn" style="text-align:left;margin-top:8px">Non scrivere password, codici di accesso o numeri di carte: non te li chiederemo mai.</p>
+      <div hidden><input name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+      <button class="btn" type="submit" data-i="sg_send">Invia la segnalazione</button>
+      <div class="msg" role="status"></div>
+      <p class="note"><span data-i="sg_priv">Usiamo questi dati solo per gestire la tua segnalazione. Passano da Cloudflare e Zoho e arrivano alla nostra casella Gmail. Per bloccare lo spam conserviamo per un giorno un codice ricavato dal tuo indirizzo IP.</span> <a href="/privacy/" data-i="sg_link">Leggi l'informativa sulla privacy</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><div class="foot-links"><a href="/privacy/" data-i="f_priv">Privacy</a><a href="/termini/" data-i="f_terms">Termini</a></div>© <span id="year">2026</span> Smart Web Tools · <span data-i="footer">Ideato e sviluppato da Matteo Altamura</span></div>
+</footer>
+<script src="/assets/app.js"></script>
+<script>
+Object.entries({
+"it": {
+"sg_title": "Modulo di segnalazione",
+"sg_sub": "Aiutaci a identificare e risolvere il tuo problema. Una persona leggerà la tua segnalazione.",
+"sg_name": "Nome e cognome",
+"sg_mail": "Indirizzo email",
+"sg_type": "Tipologia di problema",
+"sg_pick": "Scegli il tipo di problema…",
+"sg_desc": "Descrivi in dettaglio il tuo problema",
+"sg_warn": "Non scrivere password, codici di accesso o numeri di carte: non te li chiederemo mai.",
+"sg_send": "Invia la segnalazione",
+"sg_priv": "Usiamo questi dati solo per gestire la tua segnalazione. Passano da Cloudflare e Zoho e arrivano alla nostra casella Gmail. Per bloccare lo spam conserviamo per un giorno un codice ricavato dal tuo indirizzo IP.",
+"sg_link": "Leggi l'informativa sulla privacy",
+"sg_ok": "Grazie! La tua segnalazione è stata inviata. Ti risponderemo via email entro 12 ore.",
+"sg_err": "Invio non riuscito. Riprova, oppure scrivi ad assistenza@smartwebtools.dev.",
+"sg_many": "Hai già inviato diverse segnalazioni oggi. Per aggiungere altro, scrivi ad assistenza@smartwebtools.dev.",
+"sg_t_privacy": "Violazione della privacy",
+"sg_t_cancella": "Accesso o cancellazione dei miei dati",
+"sg_t_furto": "Furto di account",
+"sg_t_accesso": "Accesso non autorizzato o sospetto hackeraggio",
+"sg_t_truffa": "Truffa o phishing",
+"sg_t_legale": "Questione legale",
+"sg_t_altro": "Altro"
+},
+"en": {
+"sg_title": "Report form",
+"sg_sub": "Help us identify and solve your problem. A person will read your report.",
+"sg_name": "Full name",
+"sg_mail": "Email address",
+"sg_type": "Type of problem",
+"sg_pick": "Choose the type of problem…",
+"sg_desc": "Describe your problem in detail",
+"sg_warn": "Don't write passwords, access codes or card numbers: we will never ask for them.",
+"sg_send": "Send the report",
+"sg_priv": "We use this data only to handle your report. It passes through Cloudflare and Zoho and arrives in our Gmail mailbox. To block spam, we keep a code derived from your IP address for one day.",
+"sg_link": "Read the privacy policy",
+"sg_ok": "Thank you! Your report has been sent. We will reply by email within 12 hours.",
+"sg_err": "Sending failed. Try again, or write to assistenza@smartwebtools.dev.",
+"sg_many": "You have already sent several reports today. To add more, write to assistenza@smartwebtools.dev.",
+"sg_t_privacy": "Privacy violation",
+"sg_t_cancella": "Access to or deletion of my data",
+"sg_t_furto": "Account theft",
+"sg_t_accesso": "Unauthorised access or suspected hacking",
+"sg_t_truffa": "Scam or phishing",
+"sg_t_legale": "Legal matter",
+"sg_t_altro": "Other"
+},
+"es": {
+"sg_title": "Formulario de aviso",
+"sg_sub": "Ayúdanos a identificar y resolver tu problema. Una persona leerá tu aviso.",
+"sg_name": "Nombre y apellidos",
+"sg_mail": "Correo electrónico",
+"sg_type": "Tipo de problema",
+"sg_pick": "Elige el tipo de problema…",
+"sg_desc": "Describe tu problema en detalle",
+"sg_warn": "No escribas contraseñas, códigos de acceso ni números de tarjeta: nunca te los pediremos.",
+"sg_send": "Enviar el aviso",
+"sg_priv": "Usamos estos datos solo para gestionar tu aviso. Pasan por Cloudflare y Zoho y llegan a nuestro buzón de Gmail. Para bloquear el spam, guardamos durante un día un código derivado de tu dirección IP.",
+"sg_link": "Lee la política de privacidad",
+"sg_ok": "¡Gracias! Tu aviso ha sido enviado. Te responderemos por correo en un plazo de 12 horas.",
+"sg_err": "No se ha podido enviar. Inténtalo de nuevo o escribe a assistenza@smartwebtools.dev.",
+"sg_many": "Ya has enviado varios avisos hoy. Para añadir algo más, escribe a assistenza@smartwebtools.dev.",
+"sg_t_privacy": "Violación de la privacidad",
+"sg_t_cancella": "Acceso o eliminación de mis datos",
+"sg_t_furto": "Robo de cuenta",
+"sg_t_accesso": "Acceso no autorizado o sospecha de hackeo",
+"sg_t_truffa": "Estafa o phishing",
+"sg_t_legale": "Asunto legal",
+"sg_t_altro": "Otro"
+},
+"fr": {
+"sg_title": "Formulaire de signalement",
+"sg_sub": "Aide-nous à identifier et à résoudre ton problème. Une personne lira ton signalement.",
+"sg_name": "Nom et prénom",
+"sg_mail": "Adresse e-mail",
+"sg_type": "Type de problème",
+"sg_pick": "Choisis le type de problème…",
+"sg_desc": "Décris ton problème en détail",
+"sg_warn": "N'écris pas de mots de passe, de codes d'accès ni de numéros de carte : nous ne te les demanderons jamais.",
+"sg_send": "Envoyer le signalement",
+"sg_priv": "Nous utilisons ces données uniquement pour traiter ton signalement. Elles passent par Cloudflare et Zoho et arrivent dans notre boîte Gmail. Pour bloquer le spam, nous conservons pendant un jour un code dérivé de ton adresse IP.",
+"sg_link": "Lire la politique de confidentialité",
+"sg_ok": "Merci ! Ton signalement a été envoyé. Nous te répondrons par e-mail sous 12 heures.",
+"sg_err": "L'envoi a échoué. Réessaie ou écris à assistenza@smartwebtools.dev.",
+"sg_many": "Tu as déjà envoyé plusieurs signalements aujourd'hui. Pour ajouter quelque chose, écris à assistenza@smartwebtools.dev.",
+"sg_t_privacy": "Violation de la vie privée",
+"sg_t_cancella": "Accès à mes données ou suppression",
+"sg_t_furto": "Vol de compte",
+"sg_t_accesso": "Accès non autorisé ou piratage présumé",
+"sg_t_truffa": "Arnaque ou phishing",
+"sg_t_legale": "Question juridique",
+"sg_t_altro": "Autre"
+},
+"de": {
+"sg_title": "Meldeformular",
+"sg_sub": "Hilf uns, dein Problem zu erkennen und zu lösen. Ein Mensch liest deine Meldung.",
+"sg_name": "Vor- und Nachname",
+"sg_mail": "E-Mail-Adresse",
+"sg_type": "Art des Problems",
+"sg_pick": "Art des Problems auswählen…",
+"sg_desc": "Beschreibe dein Problem im Detail",
+"sg_warn": "Schreibe keine Passwörter, Zugangscodes oder Kartennummern: Wir fragen nie danach.",
+"sg_send": "Meldung senden",
+"sg_priv": "Wir verwenden diese Daten nur, um deine Meldung zu bearbeiten. Sie laufen über Cloudflare und Zoho und kommen in unserem Gmail-Postfach an. Um Spam zu blockieren, speichern wir einen Tag lang einen aus deiner IP-Adresse abgeleiteten Code.",
+"sg_link": "Datenschutzerklärung lesen",
+"sg_ok": "Danke! Deine Meldung wurde gesendet. Wir antworten dir innerhalb von 12 Stunden per E-Mail.",
+"sg_err": "Senden fehlgeschlagen. Versuche es erneut oder schreibe an assistenza@smartwebtools.dev.",
+"sg_many": "Du hast heute schon mehrere Meldungen gesendet. Für Ergänzungen schreibe an assistenza@smartwebtools.dev.",
+"sg_t_privacy": "Verletzung der Privatsphäre",
+"sg_t_cancella": "Auskunft über meine Daten oder Löschung",
+"sg_t_furto": "Kontodiebstahl",
+"sg_t_accesso": "Unbefugter Zugriff oder Verdacht auf Hacking",
+"sg_t_truffa": "Betrug oder Phishing",
+"sg_t_legale": "Rechtliche Angelegenheit",
+"sg_t_altro": "Sonstiges"
+}
+}).forEach(([l, t]) => Object.assign(T[l], t));
+apply(lang);
+(() => {
+  const form = document.getElementById("segnForm"), msg = form.querySelector(".msg"), btn = form.querySelector("button");
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    btn.disabled = true;
+    btn.textContent = T[lang].sending;
+    msg.className = "msg";
+    let esito = "sg_err";
+    try {
+      const r = await fetch("https://smart-web-mail.mattez2012.workers.dev/segnalazione", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), lingua: lang })
+      });
+      if (r.ok) esito = "sg_ok"; else if (r.status === 429) esito = "sg_many";
+    } catch (e) {}
+    msg.textContent = T[lang][esito];
+    msg.className = esito === "sg_ok" ? "msg ok" : "msg err";
+    if (esito === "sg_ok") form.reset();
+    btn.disabled = false;
+    btn.textContent = T[lang].sg_send;
+  });
+})();
+</script>
+</body>
+</html>
